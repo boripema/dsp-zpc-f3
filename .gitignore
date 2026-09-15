@@ -1,0 +1,5 @@
+# Collected data belongs on SURFdrive / UvA Research Drive, never in git
+data/
+.env
+.DS_Store
+__pycache__/
