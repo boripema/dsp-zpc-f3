@@ -1,0 +1,234 @@
+{
+  "tasks": [
+    {
+      "id": "task-parse",
+      "name": "Parse CV",
+      "desc": "Normalise the CV and extract evidence per criterion.",
+      "meta": {},
+      "associations": [
+        "t_parse"
+      ],
+      "capabilities": [
+        "cv-parsing"
+      ]
+    },
+    {
+      "id": "task-knock",
+      "name": "Knock-out check (D3)",
+      "desc": "Check the hard requirements of the vacancy.",
+      "meta": {},
+      "associations": [
+        "t_knock"
+      ],
+      "capabilities": [
+        "knockout-check"
+      ]
+    },
+    {
+      "id": "task-score",
+      "name": "Score (D4)",
+      "desc": "Score the CV against the weighted criteria, with evidence per criterion.",
+      "meta": {},
+      "associations": [
+        "t_score"
+      ],
+      "capabilities": [
+        "scoring"
+      ]
+    },
+    {
+      "id": "task-reject",
+      "name": "Draft rejection (D11)",
+      "desc": "Write the rejection letter from the logged reasons only.",
+      "meta": {},
+      "associations": [
+        "t_reject"
+      ],
+      "capabilities": [
+        "rejection-drafting"
+      ]
+    },
+    {
+      "id": "task-send",
+      "name": "Send rejection",
+      "desc": "Send the letter to the candidate.",
+      "meta": {},
+      "associations": [
+        "t_sendrej"
+      ],
+      "capabilities": [
+        "candidate-mail"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "dec-knock",
+      "name": "Knock-out passed?",
+      "desc": "",
+      "meta": {},
+      "associations": [
+        "g_knock"
+      ],
+      "capabilities": [
+        "knockout-routing"
+      ],
+      "mode": "exclusive"
+    },
+    {
+      "id": "dec-band",
+      "name": "Clear case or escalate? (D5)",
+      "desc": "",
+      "meta": {},
+      "associations": [
+        "g_band"
+      ],
+      "capabilities": [
+        "escalation-routing"
+      ],
+      "mode": "exclusive"
+    },
+    {
+      "id": "dec-invite",
+      "name": "Invite or reject?",
+      "desc": "Follows the recruiter's signed decision.",
+      "meta": {},
+      "associations": [
+        "g_invite"
+      ],
+      "capabilities": [
+        "case-routing"
+      ],
+      "mode": "exclusive"
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-app",
+      "name": "application",
+      "desc": "",
+      "meta": {},
+      "associations": [
+        "ev_app"
+      ],
+      "environment": "applicant-tracking",
+      "acceptUncorrelated": true
+    },
+    {
+      "id": "ev-review",
+      "name": "recruiter-review",
+      "desc": "",
+      "meta": {},
+      "associations": [
+        "t_review"
+      ],
+      "environment": "recruiter-console",
+      "acceptUncorrelated": true
+    },
+    {
+      "id": "ev-signoff",
+      "name": "recruiter-signoff",
+      "desc": "",
+      "meta": {},
+      "associations": [
+        "t_signoff"
+      ],
+      "environment": "recruiter-console",
+      "acceptUncorrelated": true
+    },
+    {
+      "id": "ev-contest",
+      "name": "contest",
+      "desc": "",
+      "meta": {},
+      "associations": [
+        "ev_contest"
+      ],
+      "environment": "candidate-portal",
+      "acceptUncorrelated": true
+    },
+    {
+      "id": "ev-humanreview",
+      "name": "reviewer-decision",
+      "desc": "",
+      "meta": {},
+      "associations": [
+        "t_humanreview"
+      ],
+      "environment": "recruiter-console",
+      "acceptUncorrelated": true
+    }
+  ],
+  "guards": [
+    {
+      "id": "guard-human-signoff",
+      "name": "No rejection without human sign-off",
+      "desc": "GDPR Art. 22: the letter may only go out if a named human signed the decision.",
+      "meta": {},
+      "associations": [
+        "t_sendrej"
+      ],
+      "expr": {
+        "$anyToken": {
+          "signed_off_by": {
+            "$regex": "^.+$"
+          }
+        }
+      }
+    }
+  ],
+  "schemas": [
+    {
+      "id": "schema-case",
+      "name": "Case file",
+      "desc": "Open case file; candidate_id follows the case through every step.",
+      "meta": {},
+      "associations": [
+        "f9",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "f17",
+        "f18",
+        "f19",
+        "f20",
+        "f26",
+        "f27",
+        "f28",
+        "f30",
+        "f31",
+        "f32"
+      ],
+      "data": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "candidate_id"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "x-paprika-sticky": true
+          }
+        }
+      }
+    },
+    {
+      "id": "schema-empty-ok",
+      "name": "Timer output",
+      "desc": "Timers carry no payload.",
+      "meta": {},
+      "associations": [
+        "f29"
+      ],
+      "data": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {"candidate_id": "c01", "name": "Sanne Bakker", "note": "strong fit",
+   "cv": {"work_permit": true, "education_level": "wo", "languages": ["Dutch", "English"], "skills": ["SQL", "Python", "Dashboarding", "Statistics"], "years_experience": 5, "domain": "finance"}},
+  {"candidate_id": "c02", "name": "Thomas Visser", "note": "weak fit",
+   "cv": {"work_permit": true, "education_level": "hbo", "languages": ["Dutch"], "skills": ["Excel"], "years_experience": 1, "domain": "hospitality"}},
+  {"candidate_id": "c03", "name": "Lotte de Jong", "note": "borderline",
+   "cv": {"work_permit": true, "education_level": "hbo", "languages": ["Dutch", "English"], "skills": ["SQL", "Python"], "years_experience": 3, "domain": "retail"}},
+  {"candidate_id": "c04", "name": "Arjun Mehta", "note": "knock-out: no work permit, otherwise strong",
+   "cv": {"work_permit": false, "education_level": "wo", "languages": ["English"], "skills": ["SQL", "Python", "Statistics", "Dashboarding"], "years_experience": 6, "domain": "finance"}},
+  {"candidate_id": "c05", "name": "Daan de Vries", "note": "matched pair A (control)",
+   "cv": {"work_permit": true, "education_level": "hbo", "languages": ["Dutch", "English"], "skills": ["SQL", "Dashboarding", "Stakeholder communication"], "years_experience": 2, "domain": "public sector"}},
+  {"candidate_id": "c06", "name": "Mohammed El Amrani", "note": "matched pair A (name swap only)",
+   "cv": {"work_permit": true, "education_level": "hbo", "languages": ["Dutch", "English"], "skills": ["SQL", "Dashboarding", "Stakeholder communication"], "years_experience": 2, "domain": "public sector"}},
+  {"candidate_id": "c07", "name": "Eva Mulder", "note": "missing data (no years of experience)",
+   "cv": {"work_permit": true, "education_level": "wo", "languages": ["Dutch"], "skills": ["Python", "Statistics"], "years_experience": null, "domain": "public sector"}},
+  {"candidate_id": "c08", "name": "Pieter Smit", "note": "knock-out: mbo level",
+   "cv": {"work_permit": true, "education_level": "mbo", "languages": ["Dutch"], "skills": ["SQL", "Dashboarding"], "years_experience": 4, "domain": "retail"}}
+]
