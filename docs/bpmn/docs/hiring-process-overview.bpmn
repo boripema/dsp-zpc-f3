@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Defs_overview" targetNamespace="http://example.org/hiring-overview">
+  <bpmn:collaboration id="OCollab">
+    <bpmn:documentation>Level-1 overview of the semi-agentic hiring process. Each coloured step bundles one or more decision points (D1-D12) from the detailed model.</bpmn:documentation>
+    <bpmn:participant id="OP_org" name="Recruitment operation" processRef="OProc" />
+    <bpmn:participant id="OP_cand" name="Candidate" />
+    <bpmn:messageFlow id="om1" name="Outreach" sourceRef="o_source" targetRef="OP_cand" />
+    <bpmn:messageFlow id="om2" name="Application" sourceRef="OP_cand" targetRef="o_screen" />
+    <bpmn:messageFlow id="om3" name="Interview invitation" sourceRef="o_schedule" targetRef="OP_cand" />
+    <bpmn:messageFlow id="om4" name="Rejection with reasons" sourceRef="o_reject" targetRef="OP_cand" />
+    <bpmn:messageFlow id="om5" name="Offer" sourceRef="o_offer" targetRef="OP_cand" />
+    <bpmn:textAnnotation id="o_ann"><bpmn:text>Candidate may ask for an explanation or a human review (D12).</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="o_as" sourceRef="o_rejected" targetRef="o_ann" />
+    <bpmn:textAnnotation id="o_ann2"><bpmn:text>Every decision is written to a decision log: rule applied, evidence, who decided, when.</bpmn:text></bpmn:textAnnotation>
+  </bpmn:collaboration>
+  <bpmn:process id="OProc" name="Hiring overview" isExecutable="false">
+    <bpmn:laneSet id="OLS">
+      <bpmn:lane id="OL_people" name="People">
+        <bpmn:flowNodeRef>o_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o_define</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o_signoff</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>og_invite</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o_interview</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>og_hire</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o_offer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o_hired</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="OL_agents" name="Agents">
+        <bpmn:flowNodeRef>o_source</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o_screen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o_schedule</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o_reject</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o_rejected</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="o_start" name="Hiring need">
+      <bpmn:outgoing>of1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="o_define" name="D1 · Define vacancy and selection criteria">
+      <bpmn:documentation>Contains decision points D1 of the detailed model.</bpmn:documentation>
+      <bpmn:incoming>of1</bpmn:incoming>
+      <bpmn:outgoing>of2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="o_source" name="D2 · Find and approach candidates">
+      <bpmn:documentation>Contains decision points D2 of the detailed model.</bpmn:documentation>
+      <bpmn:incoming>of2</bpmn:incoming>
+      <bpmn:outgoing>of3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="o_screen" name="D3–D5 · Screen applications">
+      <bpmn:documentation>Contains decision points D3, D4, D5 of the detailed model.</bpmn:documentation>
+      <bpmn:incoming>of3</bpmn:incoming>
+      <bpmn:outgoing>of4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="o_signoff" name="D6–D7 · Approve shortlist and rejections">
+      <bpmn:documentation>Contains decision points D6, D7 of the detailed model.</bpmn:documentation>
+      <bpmn:incoming>of4</bpmn:incoming>
+      <bpmn:outgoing>of5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="og_invite" name="Invite to interview?">
+      <bpmn:incoming>of5</bpmn:incoming>
+      <bpmn:outgoing>of6</bpmn:outgoing>
+      <bpmn:outgoing>of7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="o_schedule" name="D8 · Schedule interview">
+      <bpmn:documentation>Contains decision points D8 of the detailed model.</bpmn:documentation>
+      <bpmn:incoming>of6</bpmn:incoming>
+      <bpmn:outgoing>of8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="o_interview" name="D9 · Interview and decide">
+      <bpmn:documentation>Contains decision points D9 of the detailed model.</bpmn:documentation>
+      <bpmn:incoming>of8</bpmn:incoming>
+      <bpmn:outgoing>of9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="og_hire" name="Hire?">
+      <bpmn:incoming>of9</bpmn:incoming>
+      <bpmn:outgoing>of10</bpmn:outgoing>
+      <bpmn:outgoing>of11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="o_offer" name="D10 · Make offer">
+      <bpmn:documentation>Contains decision points D10 of the detailed model.</bpmn:documentation>
+      <bpmn:incoming>of10</bpmn:incoming>
+      <bpmn:outgoing>of12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="o_hired" name="Position filled">
+      <bpmn:incoming>of12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="o_reject" name="D11 · Send explained rejection">
+      <bpmn:documentation>Contains decision points D11, D12 of the detailed model.</bpmn:documentation>
+      <bpmn:incoming>of7</bpmn:incoming>
+      <bpmn:incoming>of11</bpmn:incoming>
+      <bpmn:outgoing>of13</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="o_rejected" name="Candidate rejected">
+      <bpmn:incoming>of13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="of1" sourceRef="o_start" targetRef="o_define" />
+    <bpmn:sequenceFlow id="of2" sourceRef="o_define" targetRef="o_source" />
+    <bpmn:sequenceFlow id="of3" sourceRef="o_source" targetRef="o_screen" />
+    <bpmn:sequenceFlow id="of4" sourceRef="o_screen" targetRef="o_signoff" />
+    <bpmn:sequenceFlow id="of5" sourceRef="o_signoff" targetRef="og_invite" />
+    <bpmn:sequenceFlow id="of6" name="Yes" sourceRef="og_invite" targetRef="o_schedule" />
+    <bpmn:sequenceFlow id="of7" name="No" sourceRef="og_invite" targetRef="o_reject" />
+    <bpmn:sequenceFlow id="of8" sourceRef="o_schedule" targetRef="o_interview" />
+    <bpmn:sequenceFlow id="of9" sourceRef="o_interview" targetRef="og_hire" />
+    <bpmn:sequenceFlow id="of10" name="Yes" sourceRef="og_hire" targetRef="o_offer" />
+    <bpmn:sequenceFlow id="of11" name="No" sourceRef="og_hire" targetRef="o_reject" />
+    <bpmn:sequenceFlow id="of12" sourceRef="o_offer" targetRef="o_hired" />
+    <bpmn:sequenceFlow id="of13" sourceRef="o_reject" targetRef="o_rejected" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="ODiagram"><bpmndi:BPMNPlane id="OPlane" bpmnElement="OCollab">
+    <bpmndi:BPMNShape id="OP_org_di" bpmnElement="OP_org" isHorizontal="true"><dc:Bounds x="0" y="20" width="2130" height="330" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="OL_people_di" bpmnElement="OL_people" isHorizontal="true"><dc:Bounds x="30" y="20" width="2100" height="160" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="OL_agents_di" bpmnElement="OL_agents" isHorizontal="true"><dc:Bounds x="30" y="180" width="2100" height="170" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="OP_cand_di" bpmnElement="OP_cand" isHorizontal="true"><dc:Bounds x="0" y="410" width="2130" height="60" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_start_di" bpmnElement="o_start"><dc:Bounds x="122" y="82" width="36" height="36" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_define_di" bpmnElement="o_define" bioc:stroke="#1d4ed8" bioc:fill="#dbe7fd" color:background-color="#dbe7fd" color:border-color="#1d4ed8"><dc:Bounds x="230" y="60" width="120" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_source_di" bpmnElement="o_source" bioc:stroke="#b42318" bioc:fill="#fde2df" color:background-color="#fde2df" color:border-color="#b42318"><dc:Bounds x="380" y="225" width="120" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_screen_di" bpmnElement="o_screen" bioc:stroke="#b42318" bioc:fill="#fde2df" color:background-color="#fde2df" color:border-color="#b42318"><dc:Bounds x="530" y="225" width="120" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_signoff_di" bpmnElement="o_signoff" bioc:stroke="#b42318" bioc:fill="#fde2df" color:background-color="#fde2df" color:border-color="#b42318"><dc:Bounds x="680" y="60" width="120" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="og_invite_di" bpmnElement="og_invite" isMarkerVisible="true"><dc:Bounds x="865" y="75" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="840" y="40" width="100" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_schedule_di" bpmnElement="o_schedule" bioc:stroke="#0f766e" bioc:fill="#d5f2ec" color:background-color="#d5f2ec" color:border-color="#0f766e"><dc:Bounds x="980" y="225" width="120" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_interview_di" bpmnElement="o_interview" bioc:stroke="#b42318" bioc:fill="#fde2df" color:background-color="#fde2df" color:border-color="#b42318"><dc:Bounds x="1130" y="60" width="120" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="og_hire_di" bpmnElement="og_hire" isMarkerVisible="true"><dc:Bounds x="1315" y="75" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1290" y="40" width="100" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_offer_di" bpmnElement="o_offer" bioc:stroke="#b42318" bioc:fill="#fde2df" color:background-color="#fde2df" color:border-color="#b42318"><dc:Bounds x="1430" y="60" width="120" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_hired_di" bpmnElement="o_hired"><dc:Bounds x="1622" y="82" width="36" height="36" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_reject_di" bpmnElement="o_reject" bioc:stroke="#0f766e" bioc:fill="#d5f2ec" color:background-color="#d5f2ec" color:border-color="#0f766e"><dc:Bounds x="1580" y="225" width="120" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_rejected_di" bpmnElement="o_rejected"><dc:Bounds x="1772" y="247" width="36" height="36" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_ann_di" bpmnElement="o_ann"><dc:Bounds x="1840" y="195" width="210" height="52" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="o_as_di" bpmnElement="o_as"><di:waypoint x="1804" y="251" /><di:waypoint x="1840" y="221" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="o_ann2_di" bpmnElement="o_ann2"><dc:Bounds x="1800" y="40" width="230" height="52" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="of1_di" bpmnElement="of1"><di:waypoint x="158" y="100" /><di:waypoint x="230" y="100" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="of2_di" bpmnElement="of2"><di:waypoint x="350" y="100" /><di:waypoint x="365" y="100" /><di:waypoint x="365" y="265" /><di:waypoint x="380" y="265" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="of3_di" bpmnElement="of3"><di:waypoint x="500" y="265" /><di:waypoint x="530" y="265" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="of4_di" bpmnElement="of4"><di:waypoint x="650" y="265" /><di:waypoint x="665" y="265" /><di:waypoint x="665" y="100" /><di:waypoint x="680" y="100" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="of5_di" bpmnElement="of5"><di:waypoint x="800" y="100" /><di:waypoint x="865" y="100" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="of6_di" bpmnElement="of6"><di:waypoint x="915" y="100" /><di:waypoint x="948" y="100" /><di:waypoint x="948" y="265" /><di:waypoint x="980" y="265" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="of7_di" bpmnElement="of7"><di:waypoint x="890" y="125" /><di:waypoint x="890" y="336" /><di:waypoint x="1550" y="336" /><di:waypoint x="1550" y="265" /><di:waypoint x="1580" y="265" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="of8_di" bpmnElement="of8"><di:waypoint x="1100" y="265" /><di:waypoint x="1115" y="265" /><di:waypoint x="1115" y="100" /><di:waypoint x="1130" y="100" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="of9_di" bpmnElement="of9"><di:waypoint x="1250" y="100" /><di:waypoint x="1315" y="100" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="of10_di" bpmnElement="of10"><di:waypoint x="1365" y="100" /><di:waypoint x="1430" y="100" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="of11_di" bpmnElement="of11"><di:waypoint x="1340" y="125" /><di:waypoint x="1340" y="265" /><di:waypoint x="1580" y="265" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="of12_di" bpmnElement="of12"><di:waypoint x="1550" y="100" /><di:waypoint x="1622" y="100" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="of13_di" bpmnElement="of13"><di:waypoint x="1700" y="265" /><di:waypoint x="1772" y="265" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="om1_di" bpmnElement="om1"><di:waypoint x="415" y="305" /><di:waypoint x="415" y="410" /><bpmndi:BPMNLabel><dc:Bounds x="421" y="358" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="om2_di" bpmnElement="om2"><di:waypoint x="615" y="410" /><di:waypoint x="615" y="305" /><bpmndi:BPMNLabel><dc:Bounds x="621" y="358" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="om3_di" bpmnElement="om3"><di:waypoint x="1015" y="305" /><di:waypoint x="1015" y="410" /><bpmndi:BPMNLabel><dc:Bounds x="1021" y="358" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="om4_di" bpmnElement="om4"><di:waypoint x="1615" y="305" /><di:waypoint x="1615" y="410" /><bpmndi:BPMNLabel><dc:Bounds x="1621" y="358" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="om5_di" bpmnElement="om5"><di:waypoint x="1465" y="140" /><di:waypoint x="1465" y="410" /><bpmndi:BPMNLabel><dc:Bounds x="1471" y="358" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>
