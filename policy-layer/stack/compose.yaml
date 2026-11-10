@@ -1,0 +1,28 @@
+# Local Paprika for the policy layer. Build the two images first (see ../README.md).
+# Same set-up as prototype/paprika-stack, on port 3100 and without published database ports.
+name: dsp-policy-layer
+services:
+  neo4j:
+    image: neo4j:5.26.17-ubi9
+    env_file: neo4j.env
+    volumes: [neo4j_data:/data]
+    healthcheck: {test: "neo4j-admin server status", interval: 10s, timeout: 5s, retries: 12, start_period: 10s}
+  redis:
+    image: redis:8.4.0
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 5}
+  migrate:
+    image: paprika-migrate:local
+    command: ["up"]
+    env_file: core.env
+    depends_on: {neo4j: {condition: service_healthy}}
+  core:
+    image: paprika:local
+    env_file: core.env
+    environment: [ENV=development, HOST=0.0.0.0, PORT=3000]
+    ports: ["3100:3000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+volumes:
+  neo4j_data:

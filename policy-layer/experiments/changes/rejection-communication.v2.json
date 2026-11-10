@@ -1,0 +1,22 @@
+{
+  "id": "rejection-communication",
+  "version": 2,
+  "title": "Telling a candidate about a rejection",
+  "summary": "What a rejection letter must contain and how long a candidate has to object.",
+  "owner": "Recruitment lead",
+  "source": {
+    "document": "Hiring policy handbook (synthetic example for this project)",
+    "section": "6.1"
+  },
+  "effective_from": "SET-AT-PUBLICATION",
+  "in_flight": "keep",
+  "change_note": "Objection period extended from 14 to 28 days.",
+  "applies_to": [
+    "t_reject",
+    "t_sendrej"
+  ],
+  "rules": {
+    "objection_days": 28,
+    "max_reasons": 2
+  }
+}

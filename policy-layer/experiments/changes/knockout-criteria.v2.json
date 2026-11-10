@@ -1,0 +1,25 @@
+{
+  "id": "knockout-criteria",
+  "version": 2,
+  "title": "Knock-out criteria for the data analyst vacancy",
+  "summary": "Hard requirements a candidate must meet before scoring.",
+  "owner": "Recruitment lead",
+  "source": {
+    "document": "Hiring policy handbook (synthetic example for this project)",
+    "section": "2.1"
+  },
+  "effective_from": "SET-AT-PUBLICATION",
+  "in_flight": "keep",
+  "change_note": "Vacancy opened to candidates with an mbo diploma.",
+  "applies_to": [
+    "t_knock"
+  ],
+  "rules": {
+    "work_permit_required": true,
+    "min_education": "mbo",
+    "languages_any": [
+      "Dutch",
+      "English"
+    ]
+  }
+}

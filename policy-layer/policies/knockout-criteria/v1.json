@@ -1,0 +1,25 @@
+{
+  "id": "knockout-criteria",
+  "version": 1,
+  "title": "Knock-out criteria for the data analyst vacancy",
+  "summary": "Hard requirements a candidate must meet before scoring.",
+  "owner": "Recruitment lead",
+  "source": {
+    "document": "Hiring policy handbook (synthetic example for this project)",
+    "section": "2.1"
+  },
+  "effective_from": "2026-11-01T00:00:00+01:00",
+  "in_flight": "keep",
+  "change_note": "First version, taken over from the rules in the 29 Sep prototype.",
+  "applies_to": [
+    "t_knock"
+  ],
+  "rules": {
+    "work_permit_required": true,
+    "min_education": "hbo",
+    "languages_any": [
+      "Dutch",
+      "English"
+    ]
+  }
+}

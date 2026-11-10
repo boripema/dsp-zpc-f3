@@ -1,0 +1,22 @@
+{
+  "id": "escalation-rules",
+  "version": 1,
+  "title": "When a case goes to a recruiter for review",
+  "summary": "Score bands for clear cases, and when a case must be reviewed individually.",
+  "owner": "Recruitment lead",
+  "source": {
+    "document": "Hiring policy handbook (synthetic example for this project)",
+    "section": "3.1"
+  },
+  "effective_from": "2026-11-01T00:00:00+01:00",
+  "in_flight": "keep",
+  "change_note": "First version, taken over from the rules in the 29 Sep prototype.",
+  "applies_to": [
+    "g_band"
+  ],
+  "rules": {
+    "pass_score": 70,
+    "fail_score": 40,
+    "escalate_on_missing_data": true
+  }
+}

@@ -1,0 +1,1012 @@
+{
+  "results": {
+    "Flag everything": {
+      "recall": 1.0,
+      "precision": 0.093,
+      "steps_per_change": 14.0,
+      "nothing_missed": 1.0,
+      "interval": {
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "steps_per_change": [
+          14.0,
+          14.0
+        ]
+      }
+    },
+    "Keyword search": {
+      "recall": 0.718,
+      "precision": 0.235,
+      "steps_per_change": 3.967,
+      "nothing_missed": 0.733,
+      "interval": {
+        "recall": [
+          0.556,
+          0.879
+        ],
+        "steps_per_change": [
+          3.0,
+          5.0
+        ]
+      }
+    },
+    "Laya": {
+      "recall": 0.923,
+      "precision": 0.117,
+      "steps_per_change": 10.267,
+      "nothing_missed": 0.9,
+      "interval": {
+        "recall": [
+          0.837,
+          1.0
+        ],
+        "steps_per_change": [
+          9.433,
+          11.067
+        ]
+      }
+    }
+  },
+  "verdict": {
+    "usable": false,
+    "beats_baseline": false,
+    "recall_gain": 0.205,
+    "steps_saved": -6.3
+  },
+  "seconds": 9.7,
+  "pairs": 420,
+  "per_change": {
+    "t01": {
+      "text": "We will sponsor visas, so lacking the right to work in the EU no longer ends an application.",
+      "missed": [],
+      "extra": [
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_notify",
+        "t_rebase",
+        "t_reject",
+        "t_review",
+        "t_signoff"
+      ]
+    },
+    "t02": {
+      "text": "Applicants with a completed mbo diploma can now apply for this role.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_gate",
+        "g_invite",
+        "g_knock",
+        "t_notify",
+        "t_rebase",
+        "t_review",
+        "t_signoff"
+      ]
+    },
+    "t03": {
+      "text": "English alone is no longer sufficient: candidates must also speak Dutch.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_notify",
+        "t_rebase",
+        "t_reject",
+        "t_review",
+        "t_score",
+        "t_sendrej",
+        "t_signoff"
+      ]
+    },
+    "t04": {
+      "text": "Domain knowledge of healthcare now counts as relevant background.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_knock",
+        "t_notify",
+        "t_rebase",
+        "t_reject",
+        "t_review",
+        "t_signoff"
+      ]
+    },
+    "t05": {
+      "text": "Work experience should weigh more heavily than skills when we rank people.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_knock",
+        "t_humanreview",
+        "t_knock",
+        "t_notify",
+        "t_rebase",
+        "t_reject",
+        "t_review",
+        "t_signoff"
+      ]
+    },
+    "t06": {
+      "text": "Add machine learning to the list of skills we look for in a CV.",
+      "missed": [
+        "t_parse"
+      ],
+      "extra": [
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_knock",
+        "t_notify",
+        "t_rebase",
+        "t_reject",
+        "t_review",
+        "t_signoff"
+      ]
+    },
+    "t07": {
+      "text": "Stop ignoring years of experience after five; the cap is raised to eight years.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_gate",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_knock",
+        "t_notify",
+        "t_parse",
+        "t_rebase",
+        "t_reject",
+        "t_review",
+        "t_sendrej",
+        "t_signoff"
+      ]
+    },
+    "t08": {
+      "text": "Anyone scoring 65 or more may now be treated as a clear case.",
+      "missed": [],
+      "extra": [
+        "g_knock",
+        "t_humanreview",
+        "t_knock",
+        "t_rebase",
+        "t_reject",
+        "t_review",
+        "t_sendrej",
+        "t_signoff"
+      ]
+    },
+    "t09": {
+      "text": "When a CV lacks some information, it no longer has to go to a person as long as the score is high.",
+      "missed": [],
+      "extra": [
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_knock",
+        "t_notify",
+        "t_parse",
+        "t_rebase",
+        "t_reject",
+        "t_review",
+        "t_score",
+        "t_sendrej",
+        "t_signoff"
+      ]
+    },
+    "t10": {
+      "text": "Nobody reviewing an application may learn the applicant's name until after the decision.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_invite",
+        "t_notify",
+        "t_parse",
+        "t_rebase",
+        "t_reject"
+      ]
+    },
+    "t11": {
+      "text": "Date of birth must be hidden from screening.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "t_notify",
+        "t_rebase",
+        "t_reject",
+        "t_signoff"
+      ]
+    },
+    "t12": {
+      "text": "A postcode can say something about origin, so the agents may not use it.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_invite",
+        "g_knock",
+        "t_knock",
+        "t_notify",
+        "t_rebase",
+        "t_reject",
+        "t_score",
+        "t_signoff"
+      ]
+    },
+    "t13": {
+      "text": "The person who turned someone down can never handle that person's objection.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_invite",
+        "g_knock",
+        "t_knock",
+        "t_notify",
+        "t_rebase",
+        "t_reject",
+        "t_review",
+        "t_sendrej",
+        "t_signoff"
+      ]
+    },
+    "t14": {
+      "text": "A rejection needs two signatures from now on.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_knock",
+        "t_notify",
+        "t_parse",
+        "t_rebase",
+        "t_reject",
+        "t_review",
+        "t_score",
+        "t_sendrej"
+      ]
+    },
+    "t15": {
+      "text": "Temporary staff are no longer allowed to approve rejections.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_knock",
+        "t_humanreview",
+        "t_knock",
+        "t_notify",
+        "t_rebase",
+        "t_reject",
+        "t_review"
+      ]
+    },
+    "t16": {
+      "text": "Candidates must be told about their right to a human review in the first paragraph.",
+      "missed": [],
+      "extra": [
+        "g_invite",
+        "t_notify",
+        "t_rebase",
+        "t_review",
+        "t_sendrej",
+        "t_signoff"
+      ]
+    },
+    "t17": {
+      "text": "People have six weeks instead of two to challenge our decision.",
+      "missed": [
+        "t_sendrej"
+      ],
+      "extra": [
+        "g_band",
+        "g_gate",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_knock",
+        "t_notify",
+        "t_rebase",
+        "t_review",
+        "t_signoff"
+      ]
+    },
+    "t18": {
+      "text": "Every rejection letter must list all reasons, not just the main ones.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_gate",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_knock",
+        "t_notify",
+        "t_parse",
+        "t_rebase",
+        "t_review",
+        "t_score",
+        "t_sendrej"
+      ]
+    },
+    "t19": {
+      "text": "Letters may only go out on working days.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_gate",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_notify",
+        "t_rebase",
+        "t_reject",
+        "t_review",
+        "t_signoff"
+      ]
+    },
+    "t20": {
+      "text": "Send the letter by registered post as well as by e-mail.",
+      "missed": [
+        "t_sendrej"
+      ],
+      "extra": [
+        "g_gate",
+        "g_invite",
+        "t_notify",
+        "t_reject",
+        "t_signoff"
+      ]
+    },
+    "t21": {
+      "text": "If a case is stopped before the letter goes out, the recruiter must be told within one hour.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_gate",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_rebase",
+        "t_reject",
+        "t_review",
+        "t_sendrej",
+        "t_signoff"
+      ]
+    },
+    "t22": {
+      "text": "Cases that are stopped must also be reported to the data protection officer.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_invite",
+        "t_humanreview",
+        "t_reject",
+        "t_review",
+        "t_sendrej"
+      ]
+    },
+    "t23": {
+      "text": "A running case must restart from the CV when a rule that protects candidates changes.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_knock",
+        "t_notify",
+        "t_parse",
+        "t_reject",
+        "t_review",
+        "t_score",
+        "t_sendrej",
+        "t_signoff"
+      ]
+    },
+    "t24": {
+      "text": "When we move a case to new rules, the earlier rejection must be deleted from the file.",
+      "missed": [],
+      "extra": [
+        "g_gate",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_knock",
+        "t_notify",
+        "t_parse",
+        "t_reject",
+        "t_review",
+        "t_sendrej",
+        "t_signoff"
+      ]
+    },
+    "t25": {
+      "text": "An interview invitation may only be made after a second recruiter has agreed.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_gate",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_notify",
+        "t_rebase",
+        "t_review"
+      ]
+    },
+    "t26": {
+      "text": "Knock-out failures may no longer be approved in a batch; each one needs its own look.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_notify",
+        "t_rebase",
+        "t_reject",
+        "t_review"
+      ]
+    },
+    "t27": {
+      "text": "A recruiter must give a written reason when overturning an agent's proposal.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_gate",
+        "g_invite",
+        "t_humanreview",
+        "t_notify",
+        "t_rebase",
+        "t_reject",
+        "t_score",
+        "t_sendrej"
+      ]
+    },
+    "t28": {
+      "text": "The final check before a letter leaves must also confirm that the letter states at least one reason.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_notify",
+        "t_rebase",
+        "t_reject",
+        "t_review",
+        "t_sendrej",
+        "t_signoff"
+      ]
+    },
+    "t29": {
+      "text": "Reviewers must see the evidence for each criterion next to the score.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_invite",
+        "g_knock",
+        "t_humanreview",
+        "t_knock",
+        "t_notify",
+        "t_parse",
+        "t_rebase",
+        "t_reject",
+        "t_score"
+      ]
+    },
+    "t30": {
+      "text": "Screening must record which parts of a CV it could not read.",
+      "missed": [],
+      "extra": [
+        "g_band",
+        "g_knock",
+        "t_humanreview",
+        "t_notify",
+        "t_rebase",
+        "t_review",
+        "t_score"
+      ]
+    }
+  },
+  "scores": {
+    "t01": {
+      "t_parse": 0.0771,
+      "t_knock": 0.1844,
+      "g_knock": 0.2578,
+      "t_score": 0.1098,
+      "g_band": 0.1171,
+      "t_review": 0.1748,
+      "t_signoff": 0.2681,
+      "g_invite": 0.2248,
+      "t_reject": 0.1921,
+      "g_gate": 0.1454,
+      "t_notify": 0.2457,
+      "t_rebase": 0.3063,
+      "t_sendrej": 0.1217,
+      "t_humanreview": 0.1905
+    },
+    "t02": {
+      "t_parse": 0.082,
+      "t_knock": 0.2786,
+      "g_knock": 0.3737,
+      "t_score": 0.1509,
+      "g_band": 0.3609,
+      "t_review": 0.3701,
+      "t_signoff": 0.2872,
+      "g_invite": 0.1811,
+      "t_reject": 0.1365,
+      "g_gate": 0.644,
+      "t_notify": 0.2787,
+      "t_rebase": 0.4815,
+      "t_sendrej": 0.0708,
+      "t_humanreview": 0.0904
+    },
+    "t03": {
+      "t_parse": 0.1336,
+      "t_knock": 0.4008,
+      "g_knock": 0.2705,
+      "t_score": 0.7308,
+      "g_band": 0.444,
+      "t_review": 0.2224,
+      "t_signoff": 0.1796,
+      "g_invite": 0.433,
+      "t_reject": 0.3046,
+      "g_gate": 0.0711,
+      "t_notify": 0.2953,
+      "t_rebase": 0.4789,
+      "t_sendrej": 0.397,
+      "t_humanreview": 0.1965
+    },
+    "t04": {
+      "t_parse": 0.1298,
+      "t_knock": 0.3374,
+      "g_knock": 0.3658,
+      "t_score": 0.7663,
+      "g_band": 0.5203,
+      "t_review": 0.2896,
+      "t_signoff": 0.2714,
+      "g_invite": 0.2275,
+      "t_reject": 0.2159,
+      "g_gate": 0.1522,
+      "t_notify": 0.1998,
+      "t_rebase": 0.3884,
+      "t_sendrej": 0.1064,
+      "t_humanreview": 0.2205
+    },
+    "t05": {
+      "t_parse": 0.1295,
+      "t_knock": 0.2843,
+      "g_knock": 0.2387,
+      "t_score": 0.208,
+      "g_band": 0.3373,
+      "t_review": 0.2766,
+      "t_signoff": 0.3473,
+      "g_invite": 0.1556,
+      "t_reject": 0.1814,
+      "g_gate": 0.1087,
+      "t_notify": 0.3135,
+      "t_rebase": 0.2066,
+      "t_sendrej": 0.106,
+      "t_humanreview": 0.2203
+    },
+    "t06": {
+      "t_parse": 0.1457,
+      "t_knock": 0.3103,
+      "g_knock": 0.294,
+      "t_score": 0.5071,
+      "g_band": 0.1612,
+      "t_review": 0.2497,
+      "t_signoff": 0.3232,
+      "g_invite": 0.3262,
+      "t_reject": 0.2432,
+      "g_gate": 0.0656,
+      "t_notify": 0.2512,
+      "t_rebase": 0.3519,
+      "t_sendrej": 0.1492,
+      "t_humanreview": 0.2812
+    },
+    "t07": {
+      "t_parse": 0.3583,
+      "t_knock": 0.2422,
+      "g_knock": 0.6069,
+      "t_score": 0.3389,
+      "g_band": 0.4479,
+      "t_review": 0.536,
+      "t_signoff": 0.4405,
+      "g_invite": 0.427,
+      "t_reject": 0.3141,
+      "g_gate": 0.331,
+      "t_notify": 0.26,
+      "t_rebase": 0.6259,
+      "t_sendrej": 0.2163,
+      "t_humanreview": 0.465
+    },
+    "t08": {
+      "t_parse": 0.069,
+      "t_knock": 0.1987,
+      "g_knock": 0.5528,
+      "t_score": 0.1147,
+      "g_band": 0.5953,
+      "t_review": 0.4034,
+      "t_signoff": 0.2124,
+      "g_invite": 0.1388,
+      "t_reject": 0.1786,
+      "g_gate": 0.1637,
+      "t_notify": 0.1477,
+      "t_rebase": 0.3641,
+      "t_sendrej": 0.1679,
+      "t_humanreview": 0.2351
+    },
+    "t09": {
+      "t_parse": 0.1774,
+      "t_knock": 0.3385,
+      "g_knock": 0.2048,
+      "t_score": 0.1871,
+      "g_band": 0.2527,
+      "t_review": 0.3107,
+      "t_signoff": 0.267,
+      "g_invite": 0.2497,
+      "t_reject": 0.347,
+      "g_gate": 0.1268,
+      "t_notify": 0.3604,
+      "t_rebase": 0.3187,
+      "t_sendrej": 0.1875,
+      "t_humanreview": 0.2451
+    },
+    "t10": {
+      "t_parse": 0.509,
+      "t_knock": 0.0886,
+      "g_knock": 0.1101,
+      "t_score": 0.11,
+      "g_band": 0.2779,
+      "t_review": 0.3845,
+      "t_signoff": 0.1965,
+      "g_invite": 0.2139,
+      "t_reject": 0.1731,
+      "g_gate": 0.1087,
+      "t_notify": 0.4131,
+      "t_rebase": 0.4814,
+      "t_sendrej": 0.1522,
+      "t_humanreview": 0.2814
+    },
+    "t11": {
+      "t_parse": 0.2372,
+      "t_knock": 0.099,
+      "g_knock": 0.1023,
+      "t_score": 0.0864,
+      "g_band": 0.1923,
+      "t_review": 0.1296,
+      "t_signoff": 0.1814,
+      "g_invite": 0.1506,
+      "t_reject": 0.1789,
+      "g_gate": 0.0864,
+      "t_notify": 0.2146,
+      "t_rebase": 0.1935,
+      "t_sendrej": 0.1271,
+      "t_humanreview": 0.1637
+    },
+    "t12": {
+      "t_parse": 0.2345,
+      "t_knock": 0.2227,
+      "g_knock": 0.2557,
+      "t_score": 0.3198,
+      "g_band": 0.4023,
+      "t_review": 0.1479,
+      "t_signoff": 0.5667,
+      "g_invite": 0.2325,
+      "t_reject": 0.1816,
+      "g_gate": 0.067,
+      "t_notify": 0.3388,
+      "t_rebase": 0.2009,
+      "t_sendrej": 0.1144,
+      "t_humanreview": 0.1587
+    },
+    "t13": {
+      "t_parse": 0.106,
+      "t_knock": 0.2072,
+      "g_knock": 0.2321,
+      "t_score": 0.1596,
+      "g_band": 0.478,
+      "t_review": 0.5396,
+      "t_signoff": 0.7539,
+      "g_invite": 0.1709,
+      "t_reject": 0.1826,
+      "g_gate": 0.1289,
+      "t_notify": 0.3745,
+      "t_rebase": 0.7373,
+      "t_sendrej": 0.2244,
+      "t_humanreview": 0.3215
+    },
+    "t14": {
+      "t_parse": 0.2348,
+      "t_knock": 0.3215,
+      "g_knock": 0.5906,
+      "t_score": 0.2851,
+      "g_band": 0.4939,
+      "t_review": 0.57,
+      "t_signoff": 0.4194,
+      "g_invite": 0.3,
+      "t_reject": 0.303,
+      "g_gate": 0.6264,
+      "t_notify": 0.3614,
+      "t_rebase": 0.6506,
+      "t_sendrej": 0.2195,
+      "t_humanreview": 0.5644
+    },
+    "t15": {
+      "t_parse": 0.123,
+      "t_knock": 0.2948,
+      "g_knock": 0.2087,
+      "t_score": 0.1625,
+      "g_band": 0.4251,
+      "t_review": 0.4827,
+      "t_signoff": 0.507,
+      "g_invite": 0.1635,
+      "t_reject": 0.31,
+      "g_gate": 0.4464,
+      "t_notify": 0.4593,
+      "t_rebase": 0.7178,
+      "t_sendrej": 0.1663,
+      "t_humanreview": 0.6122
+    },
+    "t16": {
+      "t_parse": 0.1094,
+      "t_knock": 0.1084,
+      "g_knock": 0.1195,
+      "t_score": 0.1433,
+      "g_band": 0.1507,
+      "t_review": 0.2428,
+      "t_signoff": 0.1802,
+      "g_invite": 0.1926,
+      "t_reject": 0.2521,
+      "g_gate": 0.1239,
+      "t_notify": 0.2456,
+      "t_rebase": 0.2303,
+      "t_sendrej": 0.1785,
+      "t_humanreview": 0.1031
+    },
+    "t17": {
+      "t_parse": 0.1003,
+      "t_knock": 0.2028,
+      "g_knock": 0.1905,
+      "t_score": 0.1484,
+      "g_band": 0.1767,
+      "t_review": 0.2854,
+      "t_signoff": 0.2411,
+      "g_invite": 0.1673,
+      "t_reject": 0.2053,
+      "g_gate": 0.3251,
+      "t_notify": 0.3446,
+      "t_rebase": 0.2142,
+      "t_sendrej": 0.1495,
+      "t_humanreview": 0.2592
+    },
+    "t18": {
+      "t_parse": 0.1882,
+      "t_knock": 0.2845,
+      "g_knock": 0.2477,
+      "t_score": 0.2839,
+      "g_band": 0.2393,
+      "t_review": 0.2614,
+      "t_signoff": 0.1562,
+      "g_invite": 0.1974,
+      "t_reject": 0.3215,
+      "g_gate": 0.2226,
+      "t_notify": 0.3912,
+      "t_rebase": 0.2716,
+      "t_sendrej": 0.6507,
+      "t_humanreview": 0.2281
+    },
+    "t19": {
+      "t_parse": 0.1403,
+      "t_knock": 0.1395,
+      "g_knock": 0.1725,
+      "t_score": 0.1056,
+      "g_band": 0.1666,
+      "t_review": 0.2358,
+      "t_signoff": 0.2621,
+      "g_invite": 0.3817,
+      "t_reject": 0.2513,
+      "g_gate": 0.3779,
+      "t_notify": 0.2948,
+      "t_rebase": 0.2905,
+      "t_sendrej": 0.1831,
+      "t_humanreview": 0.2017
+    },
+    "t20": {
+      "t_parse": 0.0637,
+      "t_knock": 0.0863,
+      "g_knock": 0.113,
+      "t_score": 0.1416,
+      "g_band": 0.0969,
+      "t_review": 0.1215,
+      "t_signoff": 0.3613,
+      "g_invite": 0.3959,
+      "t_reject": 0.167,
+      "g_gate": 0.2038,
+      "t_notify": 0.3628,
+      "t_rebase": 0.103,
+      "t_sendrej": 0.0952,
+      "t_humanreview": 0.1308
+    },
+    "t21": {
+      "t_parse": 0.1151,
+      "t_knock": 0.1497,
+      "g_knock": 0.3276,
+      "t_score": 0.1214,
+      "g_band": 0.2156,
+      "t_review": 0.2555,
+      "t_signoff": 0.7226,
+      "g_invite": 0.2677,
+      "t_reject": 0.2538,
+      "g_gate": 0.4223,
+      "t_notify": 0.2321,
+      "t_rebase": 0.1757,
+      "t_sendrej": 0.1796,
+      "t_humanreview": 0.4117
+    },
+    "t22": {
+      "t_parse": 0.1115,
+      "t_knock": 0.1043,
+      "g_knock": 0.1043,
+      "t_score": 0.1144,
+      "g_band": 0.4227,
+      "t_review": 0.2886,
+      "t_signoff": 0.1459,
+      "g_invite": 0.1703,
+      "t_reject": 0.2279,
+      "g_gate": 0.0868,
+      "t_notify": 0.3087,
+      "t_rebase": 0.1448,
+      "t_sendrej": 0.1813,
+      "t_humanreview": 0.2068
+    },
+    "t23": {
+      "t_parse": 0.4434,
+      "t_knock": 0.5651,
+      "g_knock": 0.7249,
+      "t_score": 0.676,
+      "g_band": 0.5561,
+      "t_review": 0.5807,
+      "t_signoff": 0.3246,
+      "g_invite": 0.3992,
+      "t_reject": 0.4329,
+      "g_gate": 0.3714,
+      "t_notify": 0.281,
+      "t_rebase": 0.4973,
+      "t_sendrej": 0.2582,
+      "t_humanreview": 0.5286
+    },
+    "t24": {
+      "t_parse": 0.1732,
+      "t_knock": 0.419,
+      "g_knock": 0.3399,
+      "t_score": 0.1557,
+      "g_band": 0.1506,
+      "t_review": 0.4427,
+      "t_signoff": 0.2084,
+      "g_invite": 0.3129,
+      "t_reject": 0.3093,
+      "g_gate": 0.8823,
+      "t_notify": 0.3075,
+      "t_rebase": 0.7001,
+      "t_sendrej": 0.2131,
+      "t_humanreview": 0.4704
+    },
+    "t25": {
+      "t_parse": 0.0877,
+      "t_knock": 0.1132,
+      "g_knock": 0.2194,
+      "t_score": 0.1059,
+      "g_band": 0.5132,
+      "t_review": 0.2478,
+      "t_signoff": 0.6225,
+      "g_invite": 0.7705,
+      "t_reject": 0.1592,
+      "g_gate": 0.1786,
+      "t_notify": 0.2062,
+      "t_rebase": 0.1754,
+      "t_sendrej": 0.1445,
+      "t_humanreview": 0.2434
+    },
+    "t26": {
+      "t_parse": 0.1421,
+      "t_knock": 0.077,
+      "g_knock": 0.4334,
+      "t_score": 0.1278,
+      "g_band": 0.1802,
+      "t_review": 0.4278,
+      "t_signoff": 0.4228,
+      "g_invite": 0.2019,
+      "t_reject": 0.2414,
+      "g_gate": 0.1443,
+      "t_notify": 0.2624,
+      "t_rebase": 0.266,
+      "t_sendrej": 0.1163,
+      "t_humanreview": 0.4317
+    },
+    "t27": {
+      "t_parse": 0.1577,
+      "t_knock": 0.1106,
+      "g_knock": 0.1346,
+      "t_score": 0.1982,
+      "g_band": 0.5131,
+      "t_review": 0.6722,
+      "t_signoff": 0.7377,
+      "g_invite": 0.2976,
+      "t_reject": 0.4911,
+      "g_gate": 0.2987,
+      "t_notify": 0.4554,
+      "t_rebase": 0.2279,
+      "t_sendrej": 0.5504,
+      "t_humanreview": 0.3209
+    },
+    "t28": {
+      "t_parse": 0.1442,
+      "t_knock": 0.1262,
+      "g_knock": 0.1704,
+      "t_score": 0.1067,
+      "g_band": 0.4622,
+      "t_review": 0.4913,
+      "t_signoff": 0.5874,
+      "g_invite": 0.6521,
+      "t_reject": 0.2687,
+      "g_gate": 0.2322,
+      "t_notify": 0.2843,
+      "t_rebase": 0.1975,
+      "t_sendrej": 0.225,
+      "t_humanreview": 0.2404
+    },
+    "t29": {
+      "t_parse": 0.2061,
+      "t_knock": 0.1699,
+      "g_knock": 0.2288,
+      "t_score": 0.2029,
+      "g_band": 0.2969,
+      "t_review": 0.3808,
+      "t_signoff": 0.2223,
+      "g_invite": 0.2222,
+      "t_reject": 0.2238,
+      "g_gate": 0.1081,
+      "t_notify": 0.3247,
+      "t_rebase": 0.284,
+      "t_sendrej": 0.1547,
+      "t_humanreview": 0.194
+    },
+    "t30": {
+      "t_parse": 0.1739,
+      "t_knock": 0.1308,
+      "g_knock": 0.4894,
+      "t_score": 0.1919,
+      "g_band": 0.3544,
+      "t_review": 0.2353,
+      "t_signoff": 0.147,
+      "g_invite": 0.1453,
+      "t_reject": 0.156,
+      "g_gate": 0.0856,
+      "t_notify": 0.2361,
+      "t_rebase": 0.1925,
+      "t_sendrej": 0.0991,
+      "t_humanreview": 0.195
+    }
+  },
+  "frozen": {
+    "wording": "per-step questions",
+    "threshold": 0.1665,
+    "keyword_threshold": 1.0,
+    "versions": {
+      "laya": "0.4.24",
+      "model": "english",
+      "checkpoint": "7b928d828b7b0e022f929d9bd2e44165aa270148"
+    }
+  }
+}

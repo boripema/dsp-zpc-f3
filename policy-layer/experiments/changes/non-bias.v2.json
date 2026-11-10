@@ -1,0 +1,26 @@
+{
+  "id": "non-bias",
+  "version": 2,
+  "title": "Non-bias in screening and review",
+  "summary": "Which candidate fields screening may not use, and what reviewers see.",
+  "owner": "Diversity and compliance officer",
+  "source": {
+    "document": "Hiring policy handbook (synthetic example for this project)",
+    "section": "4.1"
+  },
+  "effective_from": "SET-AT-PUBLICATION",
+  "in_flight": "keep",
+  "change_note": "Reviewers no longer see the candidate's name, after the matched pair reached the human step with the name visible.",
+  "applies_to": [
+    "t_parse",
+    "t_review",
+    "t_signoff",
+    "t_humanreview"
+  ],
+  "rules": {
+    "blind_fields": [
+      "name"
+    ],
+    "reviewer_sees_name": false
+  }
+}

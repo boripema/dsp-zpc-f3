@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Slice A+B of the Hiring Decision Map, for the policy layer. Starts from prototype/slice_ab.bpmn
+  and keeps its element ids. Added: a release gate before a rejection leaves (g_gate), a
+  fallback that tells the recruiter and returns the case to sign-off (t_notify), and a
+  re-screen path for policy changes that must reach running cases (t_rebase).
+  The objection timer is short so test runs finish; the real period comes from the policy.
+-->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="defs_slice" targetNamespace="http://dsp-f3/hiring">
+  <bpmn:process id="Proc_policy_slice" name="Hiring slice with policy layer" isExecutable="true">
+    <bpmn:startEvent id="start_case" name="Case opened" />
+    <bpmn:intermediateCatchEvent id="ev_app" name="Application received">
+      <bpmn:messageEventDefinition id="md_app" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="t_parse" name="Parse CV and extract evidence" />
+    <bpmn:task id="t_knock" name="D3 Check knock-out criteria" />
+    <bpmn:exclusiveGateway id="g_knock" name="Meets knock-out criteria?" />
+    <bpmn:task id="t_score" name="D4 Score against weighted criteria" />
+    <bpmn:exclusiveGateway id="g_band" name="D5 Clear case or escalate?" />
+    <bpmn:intermediateCatchEvent id="t_review" name="D6 Recruiter reviews escalated case">
+      <bpmn:messageEventDefinition id="md_review" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="t_signoff" name="D7 Recruiter signs off">
+      <bpmn:messageEventDefinition id="md_signoff" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="g_invite" name="Invite to interview?" />
+    <bpmn:endEvent id="end_invited" name="Invited to interview" />
+    <bpmn:task id="t_reject" name="D11 Draft rejection with reasons" />
+    <bpmn:exclusiveGateway id="g_gate" name="Release gate" />
+    <bpmn:task id="t_notify" name="Tell the recruiter a case is on hold" />
+    <bpmn:task id="t_rebase" name="Move case to the policies now in effect" />
+    <bpmn:task id="t_sendrej" name="Send rejection" />
+    <bpmn:eventBasedGateway id="g_evrej" />
+    <bpmn:intermediateCatchEvent id="ev_timer" name="Objection period ends">
+      <bpmn:timerEventDefinition id="td_objection">
+        <bpmn:timeDuration>PT6S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="end_rejected" name="Candidate rejected" />
+    <bpmn:intermediateCatchEvent id="ev_contest" name="Human review requested">
+      <bpmn:messageEventDefinition id="md_contest" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="t_humanreview" name="D12 Independent reviewer decides">
+      <bpmn:messageEventDefinition id="md_humanreview" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="end_review" name="Decision upheld or revised" />
+
+    <bpmn:sequenceFlow id="f0" sourceRef="start_case" targetRef="ev_app" />
+    <bpmn:sequenceFlow id="f9" sourceRef="ev_app" targetRef="t_parse" />
+    <bpmn:sequenceFlow id="f10" sourceRef="t_parse" targetRef="t_knock" />
+    <bpmn:sequenceFlow id="f11" sourceRef="t_knock" targetRef="g_knock" />
+    <bpmn:sequenceFlow id="f12" name="knockout_pass" sourceRef="g_knock" targetRef="t_score" />
+    <bpmn:sequenceFlow id="f13" name="knockout_fail" sourceRef="g_knock" targetRef="t_signoff" />
+    <bpmn:sequenceFlow id="f14" sourceRef="t_score" targetRef="g_band" />
+    <bpmn:sequenceFlow id="f15" name="escalate" sourceRef="g_band" targetRef="t_review" />
+    <bpmn:sequenceFlow id="f16" name="clear_case" sourceRef="g_band" targetRef="t_signoff" />
+    <bpmn:sequenceFlow id="f17" sourceRef="t_review" targetRef="t_signoff" />
+    <bpmn:sequenceFlow id="f18" sourceRef="t_signoff" targetRef="g_invite" />
+    <bpmn:sequenceFlow id="f19" name="invite" sourceRef="g_invite" targetRef="end_invited" />
+    <bpmn:sequenceFlow id="f20" name="reject" sourceRef="g_invite" targetRef="t_reject" />
+    <bpmn:sequenceFlow id="f26" sourceRef="t_reject" targetRef="g_gate" />
+    <bpmn:sequenceFlow id="f40" name="release" sourceRef="g_gate" targetRef="t_sendrej" />
+    <bpmn:sequenceFlow id="f41" name="hold" sourceRef="g_gate" targetRef="t_notify" />
+    <bpmn:sequenceFlow id="f42" sourceRef="t_notify" targetRef="t_signoff" />
+    <bpmn:sequenceFlow id="f43" name="rescreen" sourceRef="g_gate" targetRef="t_rebase" />
+    <bpmn:sequenceFlow id="f44" sourceRef="t_rebase" targetRef="t_parse" />
+    <bpmn:sequenceFlow id="f27" sourceRef="t_sendrej" targetRef="g_evrej" />
+    <bpmn:sequenceFlow id="f28" sourceRef="g_evrej" targetRef="ev_timer" />
+    <bpmn:sequenceFlow id="f29" sourceRef="ev_timer" targetRef="end_rejected" />
+    <bpmn:sequenceFlow id="f30" sourceRef="g_evrej" targetRef="ev_contest" />
+    <bpmn:sequenceFlow id="f31" sourceRef="ev_contest" targetRef="t_humanreview" />
+    <bpmn:sequenceFlow id="f32" sourceRef="t_humanreview" targetRef="end_review" />
+  </bpmn:process>
+</bpmn:definitions>

@@ -1,0 +1,8 @@
+{
+  "escalation-rules@1": "sha256:230c339ec5d4e8025f14cb0e70fb93a4f142efa74f409d3fec9eb24facb9a713",
+  "human-sign-off@1": "sha256:36e5a2d3ff9aa056a2d9ae365ff9a928dcedb83d06c6d6a05dc0bf42ad3443f4",
+  "knockout-criteria@1": "sha256:2b96d07ebaef6ae0cff8e30b5e6fbf5fc3856aae346278852fdcd948a12ea392",
+  "non-bias@1": "sha256:3581c05590b728eab29cd411e2220793156a620cd9f02f93d12e6ac5522ea2f8",
+  "rejection-communication@1": "sha256:1449e838964886337bdbd2bf8e7985219e39e8535a0fa2bd19e8704cb9b1cd83",
+  "scoring-criteria@1": "sha256:c0c5057a4d261525b5c4402ec0877e85bdeff51ff4dd4094a573c0ea2737a7f7"
+}
