@@ -9,8 +9,8 @@ Our plan lives in two places that sync every minute:
 
 To keep them from drifting apart:
 
-1. GitHub owns the task title, its milestone and its "Done when" line. Change those only on GitHub.
-2. Owner and status can be changed in either place. Status: To do (open), Doing (open + label `doing`), Done (closed).
+1. Task, milestone, owner, status and the "Done when" line can be changed in either place; the other place follows within a minute. Status: To do (open), Doing (open + label `doing`), Done (closed).
+2. A deadline belongs to its milestone. To move a task's deadline, give it another milestone. Do not change a milestone's date without asking the team.
 3. Every task has one owner, one milestone, and a line `Done when: <something anyone can check>` in the description.
 4. Never delete a task. Close it when it is done, or close it with a comment saying why it is dropped.
 5. Before creating a task, search the open and closed issues for one that already covers it.
