@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,booktabs,tabularx,array,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\pending}[1]{\textcolor{red!70!black}{\textbf{To verify:} #1}}
+\newcommand{\scenarios}{\href{https://github.com/boripema/dsp-zpc-f3/blob/policy-layer/policy-layer/results/scenarios.md}{5 November run log}}
+\newcommand{\held}{\href{https://github.com/boripema/dsp-zpc-f3/blob/policy-layer/policy-layer/results/cases/c02-forged-signoff-held.md}{c02 release record}}
+\newcommand{\versioncase}{\href{https://github.com/boripema/dsp-zpc-f3/blob/policy-layer/policy-layer/results/cases/c02-kept-older-version.md}{c02 policy version record}}
+\newcommand{\pilot}{\href{https://github.com/boripema/dsp-zpc-f3/blob/policy-layer/policy-layer/impact/RESULTS.md}{Laya pilot}}
+\newcommand{\protocol}{\href{https://github.com/boripema/dsp-zpc-f3/blob/policy-layer/policy-layer/impact/PROTOCOL.md}{pilot protocol}}
+\newcommand{\baseline}{\href{https://github.com/boripema/dsp-zpc-f3/blob/main/docs/Policy_change_labelling_sheet_filled_baseline.xlsx}{human baseline workbook}}
+\newcommand{\approval}{\href{https://canvas.uva.nl/courses/59837/assignments/719119}{Canvas 719119}}
+\newcommand{\reportpage}[1]{\newpage\noindent\textsc{Group F3 / Deliverable 2}\hfill\textsc{#1}\par\smallskip\hrule\medskip}
+\hypersetup{pdftitle={Traceable hiring decisions in PAPRIKA},pdfauthor={DSP Group F3}}
+
+\begin{document}
+
+{\LARGE\bfseries Traceable hiring decisions in PAPRIKA\par}
+{\large Deliverable 2 / Prototyping / Group F3\par}
+\smallskip
+Bor Ipema, Jasper Valk, Maggie Chou, Hanna Ismaël and Yunshi Xie\\
+Working draft, 26 November 2026. Ethics approval received 22 October 2026, \approval.\\
+\href{https://www.figma.com/board/HKeMS8kBxZ8M1R59rZc7yc/DSP-Group-F3}{F3 FigJam}.
+\pending{Add the clickable Figma link and verify that staff can see both edit histories.}
+
+\section{Minimum viable prototype}
+Maarten's question is how a policy reaches the task that uses it and how a later reviewer can see which policy applied. We built a fictional hiring case in PAPRIKA to explore that question. We focus on one complete path from application through screening to a signed-off rejection and its case record. Offers, onboarding and real candidate data are outside this scope.
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}X@{}}
+\toprule
+\textbf{Must} & \textbf{Evidence}\\
+\midrule
+Screen against written criteria & Synthetic c08 changed outcome after an eligibility rule changed (\scenarios, section 2).\\
+Show reasons for the outcome & Paper screen S2 displays the criteria and proposed rejection for c07 (Appendix B).\\
+Require a named sign-off & A synthetic c02 run held the letter until a named sign-off was recorded (\held).\\
+Record the applied rule version & The c02 record retained v2 while v3 was already in effect (\versioncase).\\
+Make the outcome traceable & The c02 record shows the reason, signer and relevant versions (\versioncase).\\
+\bottomrule
+\end{tabularx}
+
+\pending{Link the photographed MoSCoW priorities and confirm the exclusions recorded by the group.}
+
+\section{Core use case and happy flow}
+As a recruiter, I want to see how an application was screened, sign off a rejection when I agree with it, and retrieve the reason, signer and rule version if the decision is questioned.
+
+\begin{enumerate}
+\item \textbf{Screening.} An application triggers the process. The vacancy criteria and scoring rules guide the evaluation and produce a score and reasons. Missing evidence can trigger escalation. A published rule changed in place stops the run.
+\item \textbf{Review.} The review design shows the proposed decision and evidence. The process needs a named sign-off to release a rejection. Without one, the letter is held and the reviewer is notified.
+\item \textbf{Release and later review.} The record retains the reasons, signer and policy versions. It can flag a newer version. A rule marked for rechecking can interrupt the rejection before release and send it back to screening.
+\end{enumerate}
+The \scenarios\ documents system behaviour in synthetic cases. The reviewer actions were scripted. The paper and Figma designs illustrate the human-facing flow.
+
+\reportpage{Prototype and walkthrough}
+\section{Related work}
+\textbf{Simulated responses.} \hyperref[ref:riek]{Riek (2012)} reviews studies where a person simulates system behaviour. We preserve fixed response cards and record deviations from them in the walkthrough (Section 5).
+
+\textbf{Review behaviour.} \hyperref[ref:bucinca]{Buçinca et al. (2021)} found that prompting people to think can reduce overreliance on wrong AI suggestions in their experimental task. We observe what a reviewer checks before accepting a recommendation, including when the first answer omits the applied policy (Sections 5--6).
+
+\textbf{Traceable decisions.} \hyperref[ref:raji]{Raji et al. (2020)} motivate collecting evidence that lets someone trace an issue to its source. The case record therefore puts the reason, signer and policy version together (Section 2).
+
+\section{Paper prototype}
+S2 makes the evidence behind a proposed rejection visible and gives the reviewer options. S3 places the policy versions alongside the release action. The paper screens illustrate the intended human interface. The PAPRIKA records show what happens in the software.
+
+\begin{tabularx}{\linewidth}{@{}p{0.17\linewidth}X X@{}}
+\toprule
+\textbf{Screen} & \textbf{Content} & \textbf{Source}\\
+\midrule
+S2 & Proposed rejection and reasons per criterion & Synthetic c07 and team-designed review options.\\
+S3 & Policy version and sign-and-release control & Synthetic c02 and team-designed controls.\\
+Trace response & Current v3 first, then the case's applied v2 & Scripted incomplete response and saved c02 record.\\
+\bottomrule
+\end{tabularx}
+
+\pending{Add the numbered photos and matching clickable frames. Check that the wording, content sources and incomplete response carry across from paper. Record the verified design changes.}
+
+\section{In-team Wizard-of-Oz walkthrough}
+One team member acts as the interface using the prepared cards, and another attempts the task. The review task asks the participant to check the grounds for rejection before release. The trace task asks them to explain a past decision after a rule changed. The facilitator first reveals only the current rule, v3. The saved record reveals the applied rule, v2, when the participant finds or asks for it.
+
+Appendix F has the scripts and observation fields. Record what happened before changing the design, including what the participant said or did at the incomplete response.
+
+\pending{Run both tasks or recover the original dated notes. Add actions, direct quotes with screen IDs, breakdowns and recorded fixes.}
+
+\reportpage{Testing and findings}
+\section{Assumptions, predictions and testing plan}
+\textbf{Traceability.} We assume that putting the reason, applied rule and signer together helps a reviewer reconstruct a decision. Can someone with hiring experience find those facts without help? We predict they can retrieve all three from the case record even after first seeing only the current rule. Measure correct retrieval, prompts and elapsed time. Check that the three facts exist in the underlying record.
+
+\textbf{Review before release.} We assume that visible reasons and a deliberate sign-off support review. Does the reviewer inspect the reasons and spot missing sign-off before trying to release a rejection? Record what they do and compare it with the separate synthetic check of the release safeguard.
+
+\textbf{Priority and threshold.} We prioritise traceability because a preserved record is useful only if a reviewer can find the relevant facts. The draft protocol proposes a two-minute, unassisted target and seven successes out of eight. Agree the sample size, threshold and recruitment criteria before testing. Recruit adults with hiring experience where approved. A small task study can show what that sample retrieved in this setup.
+
+\pending{Agree the sample and threshold, and obtain written approval before a separate outside usability task. The October approval covers interviews and reactions to a short demo.}
+
+\section{Usability and technical findings}
+\textbf{Usability.} Dated observations of participants performing the tasks are still needed. Report observed actions and contradictions by participant code, date, task and screen. Identify interview feedback, in-team observations and technical runs by method.
+
+\textbf{PAPRIKA.} The 5 November run on PAPRIKA 0.13.2 passed 35 scripted checks. Eight synthetic baseline cases completed. One c02 run held the letter until named sign-off. A separate run retained applied v2 and warned that v3 was in effect. An eligibility change sent a different open case back to screening before release (\scenarios, sections 1--5).
+
+\textbf{Laya pilot.} On 30 synthetic test changes with draft labels, Laya found 92\% of the labelled affected steps and proposed 10.3 of 14 per change. Keyword search found 72\% and proposed 4.0. The pilot required at least 80\% found and at most seven steps to review. Each method missed one target (\pilot; \protocol). The prototype keeps explicit links between rules and tasks.
+
+A team member completed 40 changes in 40 minutes on a different set and step list (\baseline). The sets need to match and the labels need independent review for a direct comparison.
+
+\pending{Link the ideation fallback decision and confirm whether it formally triggered. Add actual human findings when the original notes are available.}
+
+\reportpage{Iteration and inclusion}
+\section{Prioritisation and iteration}
+These proposals are inputs to the impact--effort discussion. Confirm them with evidence from the walkthrough and record the team's choices at Workshop P03 or in a team session.
+
+\begin{tabularx}{\linewidth}{@{}p{0.19\linewidth}X X@{}}
+\toprule
+\textbf{Type} & \textbf{Proposed action} & \textbf{Reason}\\
+\midrule
+Quick win & Label the applied policy separately from the current one. & The saved case has both values (\versioncase).\\
+Major change & Put the reasons, signer and applied rule link together for a reviewer. & The paper design and case record show these facts. Test whether a reviewer can find them together.\\
+Defer & Automatic matching of new plain-text rules to process steps. & The Laya pilot exceeded its workload threshold.\\
+\bottomrule
+\end{tabularx}
+
+The clickable rebuild should carry over the paper content and the incomplete response so the team can test whether the updated labels help a reviewer locate the right rule.
+
+\pending{Insert the photographed grid and confirm the quick wins, major change, refusals and next test.}
+
+\section{Inclusion and ethics}
+\begin{enumerate}
+\item \textbf{Who is missing?} The current evidence excludes candidates and people unfamiliar with recruitment tools. Check how those groups understand rejection reasons and their options.
+\item \textbf{What does it assume?} Usable application evidence and job-related criteria. Show missing evidence and the policy source in the review design.
+\item \textbf{Can they get out?} The prototype allows a candidate to ask for further review. Make the route visible and test whether people can find it.
+\item \textbf{Who carries the risk?} A wrong decision harms the candidate. Keep evidence available for review and treat fairness as a separate outcome to test.
+\item \textbf{Could it be turned?} Apparently neutral inputs can stand in for protected traits. Review which inputs are allowed and how outcomes would be monitored.
+\item \textbf{Who answers for it?} The reviewer signs off and the policy owner maintains the rule. Production use requires an authenticated account and a clear authority for changes.
+\end{enumerate}
+The \scenarios\ documents synthetic system behaviour. How people use the interface and whether the process produces fair outcomes remain open.
+
+\reportpage{Mandatory statements}
+\section*{AI Transparency Statement}
+Bor used Codex on 26 November to convert the team material into LaTeX, organise the evidence and draft wording in Sections 1--9 and Appendices A--F. The report team must confirm the exact tool and version, affected material and checks. Each member records their own use and signs and dates their own declaration.
+
+\begin{quote}
+I declare that the AI uses listed against my name above are complete, and that I have made no undeclared use of generative AI in this deliverable.
+\end{quote}
+
+\begin{tabularx}{\linewidth}{@{}llXX@{}}
+\toprule \textbf{Member} & \textbf{Use confirmed} & \textbf{Date} & \textbf{Signature}\\
+\midrule
+Bor Ipema & Pending & &\\
+Jasper Valk & Pending & &\\
+Maggie Chou & Pending & &\\
+Hanna Ismaël & Pending & &\\
+Yunshi Xie & Pending & &\\
+\bottomrule
+\end{tabularx}
+
+\section*{Contribution Statement (CRediT)}
+\pending{Confirm at least one substantive role for each member and all owners of used roles. Check against Appendix A and named edit histories.} Evidence already available includes Hanna's paper-prototype visualisation (Appendix B) and Maggie's human-search investigation (\baseline).
+
+\section*{Data Availability Statement}
+The repository contains synthetic runs and the \held, \versioncase, \scenarios\ and \pilot. The 5 November baseline included eight cases. The model pilot used 30 test changes from a set of 40. Keep participant material in approved university storage and store any key for participant codes separately.
+
+\pending{Confirm the data types and quantities, master location, backups, team and staff access, key management and consent-based retention. Verify that staff can access raw evidence on request.}
+
+\reportpage{Appendices A--C}
+\section*{Appendix A. Roles and responsibilities}
+\begin{tabularx}{\linewidth}{@{}p{0.25\linewidth}p{0.15\linewidth}p{0.16\linewidth}X@{}}
+\toprule
+\textbf{Work} & \textbf{Owner} & \textbf{Date} & \textbf{Status, AI use and source}\\
+\midrule
+Human search run & Maggie & 14 Nov & Workbook recorded. Confirm AI use. \baseline.\\
+Paper screens & Hanna & 26 Nov & Photos shared. Confirm AI use. B1.\\
+Report draft & Bor & 26 Nov & Working draft. Codex used. Appendix E.\\
+\bottomrule
+\end{tabularx}
+\pending{Add the remaining task owners, date ranges, status, AI use and evidence. Record scope-keeper, facilitator and evidence-keeper for the workshops.}
+
+\section*{Appendix B. Evidence figures}
+\textbf{B1. Paper screens S2 and S3, 26 November.} S2 shows the fictional c07 rejection reasons and review choices. S3 shows the fictional c02 policy versions and the sign-and-release control. \pending{Insert original photos, frame links, captions and alt text.}
+
+\textbf{B2. Held rejection, 5 November.} The \held\ shows the release hold, recruiter notice, subsequent sign-off and released letter.
+
+\textbf{B3. Rule version record, 5 November.} The \versioncase\ gives the rejection communication version used, v2, and warns that v3 was in effect.
+
+\pending{Add the photographed priorities, dated screen inventory, annotated walkthrough screens and impact--effort grid.}
+
+\section*{Appendix C. Consent materials}
+The course team approved the interview and demo-feedback protocol on 22 October (\approval).
+
+\pending{Provide the corrected participant information sheet actually used and signed scans for completed outside tests under the approved staff-access arrangement.}
+
+\reportpage{Appendices D--F}
+\section*{Appendix D. Annotated bibliography}
+\phantomsection\label{ref:riek}
+\textbf{Riek, L. D. (2012).} \href{https://doi.org/10.5898/JHRI.1.1.Riek}{Wizard of Oz studies in HRI: A systematic review and new reporting guidelines}. \emph{Journal of Human-Robot Interaction}, 1(1), 119--136. The review informs the choice to preserve response cards and log departures from the script (Section 5).
+
+\phantomsection\label{ref:bucinca}
+\textbf{Buçinca, Z., Malaya, M. B., \& Gajos, K. Z. (2021).} \href{https://doi.org/10.1145/3449287}{To trust or to think: Cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making}. \emph{Proceedings of the ACM on Human-Computer Interaction}, 5(CSCW1), Article 188. Their experiment motivates observing what a reviewer checks before accepting a recommendation (Sections 5--6). Recruitment needs its own evidence.
+
+\phantomsection\label{ref:raji}
+\textbf{Raji, I. D., et al. (2020).} \href{https://doi.org/10.1145/3351095.3372873}{Closing the AI accountability gap: Defining an end-to-end framework for internal algorithmic auditing}. \emph{Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency}, 33--44. The paper informs what the case record preserves for later review (Section 2).
+
+\section*{Appendix E. AI usage log}
+\textbf{26 November, Bor, Codex.} Converted the existing draft to LaTeX and checked layout against the brief. \pending{Add the exact version, dated transcript and which text was kept, edited or discarded. Collect each member's own log.}
+
+\section*{Appendix F. Task scripts and raw observations}
+\textbf{Review.} You are responsible for a proposed rejection. Check why the application was rejected and decide what needs to happen before the letter can leave. Start on S2 for c07. The c02 release-hold record is a separately labelled prepared example.
+
+\textbf{Trace.} A candidate asks why they were rejected. Find the reason, which rule applied and who signed off. The company has since updated a rule. Reveal the scripted current version v3 first. Show the saved record with applied v2 when requested.
+
+\textbf{Record for each task.} Date, facilitator, participant code or team role, case and screen IDs, card shown, action, exact quote, prompts and time. Keep interpretations separate. \pending{Add the original photographed or scanned notes and annotated screens.}
+
+\end{document}
