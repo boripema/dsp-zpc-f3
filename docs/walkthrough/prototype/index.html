@@ -1,0 +1,556 @@
+<title>F3 Sign-off Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: one hand-drawn laptop on a paper desk; the screen inside swaps like paper sheets. Deliberately single-theme (paper). */
+:root {
+  --desk: #e9e6df;
+  --paper: #fdfcf8;
+  --ink: #1d1b2e;
+  --pen: #3b2f8f;
+  --pencil: #77748a;
+  --marker: #fff1a6;
+  --flag: #c8412b;
+  --ok: #2f7a4a;
+  --hand: "Patrick Hand", "Comic Sans MS", "Segoe Print", cursive;
+  --head: "Kalam", "Patrick Hand", "Comic Sans MS", cursive;
+  --sketch: 255px 12px 225px 12px / 12px 225px 12px 255px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: var(--desk); color: var(--ink); font-family: var(--hand); font-size: 18px; line-height: 1.35;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px dashed var(--pen); outline-offset: 3px; }
+
+/* Laptop frame, echoing the team's printed sheets */
+.laptop { max-width: 1100px; margin: 0 auto; }
+.lid { background: var(--ink); border-radius: 26px 26px 10px 10px; padding: 34px 22px 22px; position: relative; }
+.lid::before { content: ""; position: absolute; top: 12px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--paper); opacity: .85; }
+.screen { background: var(--paper); border-radius: 6px; min-height: 560px; display: flex; flex-direction: column; overflow: hidden; }
+.base { height: 26px; background: var(--ink); margin: 0 -26px; border-radius: 0 0 22px 22px; clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); }
+
+/* App bar inside the screen */
+.appbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 18px; border-bottom: 2.5px solid var(--ink); }
+.appbar .brand { font-family: var(--head); font-weight: 700; font-size: 20px; margin-right: auto; }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav button { background: none; border: 2px solid transparent; border-radius: var(--sketch); padding: 2px 12px; cursor: pointer; }
+.nav button[aria-current="page"] { border-color: var(--ink); background: var(--marker); }
+.find { display: flex; align-items: center; gap: 6px; border: 2px solid var(--ink); border-radius: 40px 30px 40px 30px / 30px 40px 30px 40px; padding: 2px 12px; }
+.find input { border: none; border-bottom: 1.5px solid var(--pencil); background: transparent; width: 80px; outline: none; }
+.who { font-size: 15px; color: var(--pencil); }
+
+main { padding: 18px 22px 22px; flex: 1; min-width: 0; }
+.sid { font-size: 14px; color: var(--pencil); letter-spacing: .5px; }
+h1 { font-family: var(--head); font-weight: 700; font-size: 30px; margin: 0 0 2px; text-wrap: balance; }
+h2 { font-family: var(--head); font-size: 22px; margin: 18px 0 6px; }
+.sub { margin: 0 0 14px; }
+.sub u { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.sheet { border: 2.5px solid var(--ink); border-radius: var(--sketch); padding: 8px 12px; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; }
+th { text-align: left; font-family: var(--head); font-weight: 400; font-size: 17px; border-bottom: 2.5px solid var(--ink); padding: 6px 8px; }
+td { border-bottom: 1.5px solid var(--pencil); padding: 7px 8px; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; border: 1.5px solid currentColor; border-radius: 20px; padding: 0 8px; font-size: 15px; white-space: nowrap; }
+.pill.esc { color: var(--flag); }
+.pill.clear { color: var(--pencil); }
+.pill.done { color: var(--ok); }
+.pill.hold { color: var(--pen); }
+
+.btn { background: var(--paper); border: 2.5px solid var(--ink); border-radius: var(--sketch); padding: 5px 16px; cursor: pointer; font-size: 18px; }
+.btn:hover { background: var(--marker); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary:hover { background: var(--pen); }
+.btn.small { font-size: 16px; padding: 2px 12px; border-width: 2px; }
+.btn.link { border: none; background: none; text-decoration: underline; padding: 2px 4px; }
+.btn:disabled { opacity: .4; cursor: not-allowed; background: var(--paper); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+.actions .spacer { flex: 1; }
+
+.cv { border-left: 4px solid var(--marker); padding: 4px 12px; margin: 14px 0 0; }
+.cvfull { border: 2px dashed var(--pencil); padding: 10px 14px; margin-top: 10px; font-size: 17px; }
+.cvfull p { margin: 0 0 6px; }
+.route { margin-top: 10px; font-size: 17px; }
+
+.panel { border: 2.5px solid var(--ink); border-radius: var(--sketch); padding: 12px 16px; margin-top: 16px; background: #fffdf0; }
+.panel h3 { font-family: var(--head); margin: 0 0 8px; font-size: 20px; }
+label { display: block; margin: 8px 0 4px; }
+textarea, select, .field { width: 100%; max-width: 640px; border: 2px solid var(--ink); border-radius: 6px; padding: 6px 10px; background: var(--paper); }
+textarea { min-height: 70px; resize: vertical; }
+.letter { font-size: 18px; min-height: 110px; }
+.check { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ink); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; }
+.kv dt { color: var(--pencil); }
+.kv dd { margin: 0; }
+.muted { color: var(--pencil); }
+.flagtext { color: var(--flag); }
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 8px 18px; border-radius: 20px; font-size: 17px; }
+.footnote { text-align: center; color: var(--pencil); font-size: 14px; margin-top: 14px; }
+
+/* Moderator drawer: hidden from the participant until opened */
+.modbtn { position: fixed; right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--pencil); background: var(--desk); color: var(--pencil); font-size: 13px; cursor: pointer; opacity: .55; }
+.mod { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 92vw); background: #f6f4ee; border-left: 3px solid var(--ink); padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) 16px 16px; overflow-y: auto; font-size: 16px; z-index: 20; }
+.mod h2 { margin-top: 0; }
+.mod h3 { font-family: var(--head); font-size: 18px; margin: 14px 0 4px; }
+.mod .row { display: flex; flex-wrap: wrap; gap: 6px; }
+.mod ul { margin: 4px 0; padding-left: 18px; }
+.timer { font-size: 34px; font-family: var(--head); font-variant-numeric: tabular-nums; }
+.timer.over { color: var(--flag); }
+
+@media (max-width: 700px) {
+  body { font-size: 17px; padding-block: 8px; }
+  .lid { padding: 10px; border-radius: 12px; }
+  .lid::before, .base { display: none; }
+  .screen { min-height: 0; }
+  .grid2 { grid-template-columns: 1fr; }
+  h1 { font-size: 25px; }
+  main { padding: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) { .screen main { animation: slide .18s ease-out; } @keyframes slide { from { opacity: .4; transform: translateX(8px); } } }
+[hidden] { display: none !important; }
+.warnline { border: 2px dashed var(--flag); color: var(--ink); background: #fff3ef; padding: 6px 10px; border-radius: 8px; margin: 10px 0 0; font-size: 16px; }
+.okline { border: 2px dashed var(--ok); background: #f1faf4; padding: 6px 10px; border-radius: 8px; margin: 10px 0 0; font-size: 16px; }
+.tag { display: inline-block; border: 1.5px solid var(--pencil); border-radius: 6px; padding: 0 6px; font-size: 14px; color: var(--pencil); margin: 1px 2px 1px 0; white-space: nowrap; }
+.tag.new { border-color: var(--flag); color: var(--flag); }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; }
+.vlist { list-style: none; padding: 0; margin: 6px 0 0; }
+.vlist li { border-left: 3px solid var(--pencil); padding: 2px 10px; margin-bottom: 8px; }
+.vlist li.cur { border-color: var(--ok); }
+.vlist li.pend { border-color: var(--flag); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+</style>
+
+<div class="laptop">
+  <div class="lid">
+    <div class="screen">
+      <div class="appbar">
+        <span class="brand">Hiring sign-off · Data analyst</span>
+        <nav class="nav" aria-label="Sections">
+          <button type="button" data-go="queue">Sign-off queue</button>
+          <button type="button" data-go="records">Decision records</button>
+          <button type="button" data-go="policies">Policies</button>
+        </nav>
+        <form class="find" id="findForm" role="search"><label for="findInput" style="margin:0">Find case:</label><input id="findInput" autocomplete="off"></form>
+        <span class="who">A. Jansen · recruiter</span>
+      </div>
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+  <div class="base"></div>
+  <p class="footnote">Prototype · candidates, policies and decisions are synthetic · rules follow the F3 policy layer for PAPRIKA</p>
+</div>
+
+<button class="modbtn" id="modBtn" type="button" aria-label="Moderator panel" title="Moderator (M)">M</button>
+<aside class="mod" id="mod" hidden aria-label="Moderator panel"></aside>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+  var ME = "recruiter:A. Jansen";
+
+  /* ===== Policies: policy-layer/policies and policy-layer/experiments/changes ===== */
+  var STEP_NAMES = {
+    t_parse: "Parse CV and extract evidence", t_knock: "D3 Check knock-out criteria", g_knock: "Meets knock-out criteria?",
+    t_score: "D4 Score against weighted criteria", g_band: "D5 Clear case or escalate?", t_review: "D6 Review escalated case",
+    t_signoff: "D7 Recruiter signs off", g_invite: "Invite to interview?", t_reject: "D11 Draft rejection with reasons",
+    g_gate: "Release gate", t_notify: "Tell the recruiter a case is on hold", t_rebase: "Move case to the policies now in effect",
+    t_sendrej: "Send rejection", t_humanreview: "D12 Independent reviewer decides"
+  };
+  var POL = {
+    "knockout-criteria": { short: "Knock-out criteria", title: "Knock-out criteria for the data analyst vacancy", owner: "Recruitment lead", section: "2.1", steps: ["t_knock"],
+      v: { 1: { from: "1 Nov 2026", inflight: "keep", note: "First version, taken over from the rules in the 29 Sep prototype.", rules: { work_permit_required: true, min_education: "hbo", languages_any: ["Dutch", "English"] } },
+           2: { from: "published", inflight: "keep", note: "Vacancy opened to candidates with an mbo diploma.", rules: { work_permit_required: true, min_education: "mbo", languages_any: ["Dutch", "English"] } },
+           3: { from: "not yet published", inflight: "recheck", note: "A work permit is no longer a knock-out: the employer sponsors permits. Must reach running cases.", rules: { work_permit_required: false, min_education: "mbo", languages_any: ["Dutch", "English"] } } } },
+    "scoring-criteria": { short: "Scoring criteria", title: "Scoring criteria for the data analyst vacancy", owner: "Recruitment lead", section: "2.2", steps: ["t_parse", "t_score"],
+      v: { 1: { from: "1 Nov 2026", inflight: "keep", note: "First version, taken over from the rules in the 29 Sep prototype.", rules: { skills: ["sql", "python", "dashboarding", "statistics", "stakeholder communication"], weights: { skills: 0.5, experience: 0.3, domain: 0.2 }, experience_cap_years: 5, domains: ["finance", "public sector", "retail"] } } } },
+    "escalation-rules": { short: "Escalation rules", title: "When a case goes to a recruiter for review", owner: "Recruitment lead", section: "3.1", steps: ["g_band"],
+      v: { 1: { from: "1 Nov 2026", inflight: "keep", note: "First version, taken over from the rules in the 29 Sep prototype.", rules: { pass_score: 70, fail_score: 40, escalate_on_missing_data: true } } } },
+    "non-bias": { short: "Non-bias", title: "Non-bias in screening and review", owner: "Diversity and compliance officer", section: "4.1", steps: ["t_parse", "t_review", "t_signoff", "t_humanreview"],
+      v: { 1: { from: "1 Nov 2026", inflight: "keep", note: "First version, taken over from the rules in the 29 Sep prototype.", rules: { blind_fields: ["name"], reviewer_sees_name: true } },
+           2: { from: "published", inflight: "keep", note: "Reviewers no longer see the candidate's name, after the matched pair reached the human step with the name visible.", rules: { blind_fields: ["name"], reviewer_sees_name: false } } } },
+    "human-sign-off": { short: "Human sign-off", title: "Human sign-off on rejections", owner: "Data protection officer", section: "5.1", steps: ["t_signoff", "g_gate", "t_humanreview"],
+      v: { 1: { from: "1 Nov 2026", inflight: "keep", note: "First version, taken over from the rules in the 29 Sep prototype.", rules: { signer_prefix: "recruiter:", reviewer_must_differ_from_signer: true } } } },
+    "rejection-communication": { short: "Rejection communication", title: "Telling a candidate about a rejection", owner: "Recruitment lead", section: "6.1", steps: ["t_reject", "t_sendrej"],
+      v: { 1: { from: "1 Nov 2026", inflight: "keep", note: "First version, taken over from the rules in the 29 Sep prototype.", rules: { objection_days: 14, max_reasons: 2 } },
+           2: { from: "published", inflight: "keep", note: "Objection period extended from 14 to 28 days.", rules: { objection_days: 28, max_reasons: 2 } },
+           3: { from: "published while cases were open", inflight: "keep", note: "Objection period set to 21 days.", rules: { objection_days: 21, max_reasons: 2 } } } }
+  };
+  var ORDER = ["knockout-criteria", "scoring-criteria", "escalation-rules", "non-bias", "human-sign-off", "rejection-communication"];
+
+  /* Policy sets (snapshots) seen in the policy-layer case records */
+  var SNAPS = {
+    "snap-e4bb1781e534": { "knockout-criteria": 2, "scoring-criteria": 1, "escalation-rules": 1, "non-bias": 2, "human-sign-off": 1, "rejection-communication": 2 },
+    "snap-6e2df39ae877": { "knockout-criteria": 2, "scoring-criteria": 1, "escalation-rules": 1, "non-bias": 2, "human-sign-off": 1, "rejection-communication": 3 },
+    "snap-4740ffe06f26": { "knockout-criteria": 3, "scoring-criteria": 1, "escalation-rules": 1, "non-bias": 2, "human-sign-off": 1, "rejection-communication": 3 }
+  };
+
+  /* ===== Candidates: prototype/candidates.json (names sealed by non-bias) ===== */
+  var CANDS = {
+    c01: { work_permit: true, education_level: "wo", languages: ["Dutch", "English"], skills: ["SQL", "Python", "Dashboarding", "Statistics"], years_experience: 5, domain: "finance" },
+    c02: { work_permit: true, education_level: "hbo", languages: ["Dutch"], skills: ["Excel"], years_experience: 1, domain: "hospitality" },
+    c03: { work_permit: true, education_level: "hbo", languages: ["Dutch", "English"], skills: ["SQL", "Python"], years_experience: 3, domain: "retail" },
+    c04: { work_permit: false, education_level: "wo", languages: ["English"], skills: ["SQL", "Python", "Statistics", "Dashboarding"], years_experience: 6, domain: "finance" },
+    c05: { work_permit: true, education_level: "hbo", languages: ["Dutch", "English"], skills: ["SQL", "Dashboarding", "Stakeholder communication"], years_experience: 2, domain: "public sector" },
+    c06: { work_permit: true, education_level: "hbo", languages: ["Dutch", "English"], skills: ["SQL", "Dashboarding", "Stakeholder communication"], years_experience: 2, domain: "public sector" },
+    c07: { work_permit: true, education_level: "wo", languages: ["Dutch"], skills: ["Python", "Statistics"], years_experience: null, domain: "public sector" },
+    c08: { work_permit: true, education_level: "mbo", languages: ["Dutch"], skills: ["SQL", "Dashboarding"], years_experience: 4, domain: "retail" }
+  };
+  var EDU = { mbo: 1, hbo: 2, wo: 3 };
+
+  /* ===== State ===== */
+  var S;
+  function fresh() {
+    var inForce = { "knockout-criteria": 2, "scoring-criteria": 1, "escalation-rules": 1, "non-bias": 2, "human-sign-off": 1, "rejection-communication": 3 };
+    var cases = {};
+    ["c01", "c03", "c04", "c05", "c06", "c07", "c08"].forEach(function (id, i) {
+      cases[id] = screen({ id: id, snap: "snap-e4bb1781e534", status: "waiting", opened: "25 Nov " + (9 + i) + ":0" + i, notices: [], earlier: [], trailExtra: [] });
+    });
+    return { view: "queue", caseId: null, recId: null, inForce: inForce, published: { "knockout-criteria": [1, 2], "scoring-criteria": [1], "escalation-rules": [1], "non-bias": [1, 2], "human-sign-off": [1], "rejection-communication": [1, 2, 3] },
+      cases: cases, decided: {}, panel: null, polOpen: null, log: [], confirmSign: false };
+  }
+  function rulesOf(snap, pid) { return POL[pid].v[SNAPS[snap][pid]].rules; }
+  function verOf(snap, pid) { return SNAPS[snap][pid]; }
+
+  /* steps.py: parse, knockout, score, route_band */
+  function screen(c) {
+    var cv = CANDS[c.id], sc = rulesOf(c.snap, "scoring-criteria"), ko = rulesOf(c.snap, "knockout-criteria"), es = rulesOf(c.snap, "escalation-rules");
+    var wanted = sc.skills;
+    var found = cv.skills.map(function (s) { return s.toLowerCase(); }).filter(function (s) { return wanted.indexOf(s) >= 0; }).sort();
+    var ev = { work_permit: cv.work_permit, education: cv.education_level, languages: cv.languages, skills_found: found, years_experience: cv.years_experience, domain: cv.domain };
+    var missing = Object.keys(ev).filter(function (k) { return ev[k] === null || ev[k] === undefined; });
+    var failed = [];
+    if (ko.work_permit_required && ev.work_permit !== true) failed.push("no EU work permit (hard requirement)");
+    if ((EDU[ev.education] || 0) < EDU[ko.min_education]) failed.push("education below " + ko.min_education);
+    if (!ev.languages.some(function (l) { return ko.languages_any.indexOf(l) >= 0; })) failed.push("none of the required languages (" + ko.languages_any.join(", ") + ")");
+    var out = Object.assign({}, c, { ev: ev, missing: missing, failed: failed, koPass: !failed.length, parts: null, score: null, conf: null, route: null, routeText: null, proposal: null });
+    if (!out.koPass) { out.proposal = "reject"; out.route = "knockout_fail"; out.routeText = "failed a knock-out criterion"; return out; }
+    var w = sc.weights, cap = sc.experience_cap_years;
+    var skills = found.length / wanted.length;
+    var exp = ev.years_experience !== null ? Math.min(ev.years_experience, cap) / cap : 0;
+    var dom = sc.domains.indexOf(ev.domain) >= 0 ? 1 : 0;
+    var r1 = function (x) { return Math.round(x * 10) / 10; };
+    out.parts = { skills: r1(100 * w.skills * skills), experience: r1(100 * w.experience * exp), domain: r1(100 * w.domain * dom) };
+    out.score = r1(out.parts.skills + out.parts.experience + out.parts.domain);
+    out.conf = missing.length ? "low" : "high";
+    out.proposal = out.score >= es.pass_score ? "invite" : "reject";
+    if (es.escalate_on_missing_data && out.conf === "low") { out.route = "escalate"; out.routeText = "evidence is missing"; }
+    else if (out.score >= es.pass_score || out.score < es.fail_score) { out.route = "clear_case"; out.routeText = "score " + fmt(out.score) + " is outside the review band"; }
+    else { out.route = "escalate"; out.routeText = "score " + fmt(out.score) + " is in the review band"; }
+    return out;
+  }
+  function fmt(n) { return String(Math.round(n * 10) / 10).replace(/\.0$/, ""); }
+  function reasonsOf(c) {
+    var rc = rulesOf(c.snap, "rejection-communication");
+    if (c.failed.length) return c.failed.slice(0, rc.max_reasons);
+    var order = ["skills", "experience", "domain"];
+    return order.map(function (k, i) { return [k, c.parts[k], i]; }).sort(function (a, b) { return a[1] - b[1] || a[2] - b[2]; })
+      .slice(0, rc.max_reasons).map(function (p) { return p[0] + ": " + fmt(p[1]) + " points"; });
+  }
+  function letterOf(c, signer) {
+    var rc = rulesOf(c.snap, "rejection-communication");
+    return "Dear [name, sealed by non-bias; added when sent],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by " + (signer || "[awaiting sign-off]") +
+      ". The main reasons: " + reasonsOf(c).join("; ") + ".\nYou can ask for a review by a person within " + rc.objection_days + " days. Please quote decision reference " + c.snap + ".";
+  }
+  /* Policies superseded since the case's snapshot */
+  function behind(c) {
+    return ORDER.filter(function (p) { return S.inForce[p] > verOf(c.snap, p); }).map(function (p) { return { id: p, now: S.inForce[p], had: verOf(c.snap, p), inflight: POL[p].v[S.inForce[p]].inflight }; });
+  }
+  function currentSnap() {
+    var key = Object.keys(SNAPS).filter(function (k) { return ORDER.every(function (p) { return SNAPS[k][p] === S.inForce[p]; }); })[0];
+    return key;
+  }
+
+  /* ===== helpers ===== */
+  var view = document.getElementById("view");
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function polRef(pid, ver) { return POL[pid].short + " v" + ver + " §" + POL[pid].section; }
+  function now() { var d = new Date(); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + " " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); }
+  function plusDays(n) { var d = new Date(Date.now() + n * 864e5); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); }
+  function note(kind, text) { S.log.push({ t: now(), kind: kind, text: text }); renderMod(); }
+  function toast(m) { var t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, 2800); }
+  function who(actor) { return actor ? actor.split(":").slice(1).join(":").trim() + " (" + actor.split(":")[0] + ")" : "—"; }
+
+  function go(v, id) {
+    S.view = v; S.panel = null; S.confirmSign = false;
+    if (v === "case" || v === "sign") S.caseId = id || S.caseId;
+    if (v === "record") S.recId = id;
+    if (v !== "policies") S.polOpen = null;
+    note("nav", "Opened " + v + (id ? " · " + id : ""));
+    render(); view.focus({ preventScroll: true }); window.scrollTo(0, 0);
+  }
+
+  /* ===== S1 queue ===== */
+  function vQueue() {
+    var ids = Object.keys(S.cases).filter(function (k) { return S.cases[k].status === "waiting"; }).sort();
+    var clear = ids.filter(function (k) { return S.cases[k].route !== "escalate"; });
+    var rows = ids.map(function (k) {
+      var c = S.cases[k], b = behind(c);
+      var route = c.route === "escalate" ? '<span class="pill esc">Escalated: ' + esc(c.routeText) + "</span>" : '<span class="pill clear">Clear case</span>';
+      return "<tr><td><b>" + k + "</b>" + (c.notices.length ? ' <span class="tag new">re-screened</span>' : "") + "</td><td>" + (c.proposal === "reject" ? "Reject" : "Invite") + "</td><td class=\"num\">" + (c.score === null ? "—" : fmt(c.score) + " / 100") +
+        "</td><td>" + route + "</td><td>" + (b.length ? '<span class="tag new">' + b.length + " newer polic" + (b.length > 1 ? "ies" : "y") + "</span>" : '<span class="tag">up to date</span>') +
+        '</td><td><button class="btn small" data-open="' + k + '">open</button></td></tr>';
+    }).join("");
+    return '<div class="sid">S1 · D7 sign-off</div><h1>Waiting for your sign-off</h1>' +
+      '<p class="sub">Data analyst · <u>' + ids.length + " case" + (ids.length === 1 ? "" : "s") + " waiting</u> · agent proposals · names hidden (" + polRef("non-bias", S.inForce["non-bias"]) + ")</p>" +
+      (ids.length ? '<div class="sheet tablewrap"><table><thead><tr><th>Case</th><th>Agent proposes</th><th>Score</th><th>Route</th><th>Policy set</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>" : '<p class="okline">Nothing waiting. Every case has a signed decision.</p>') +
+      (clear.length ? '<div class="actions"><span class="muted" style="margin-right:auto">Clear cases are outside the review band and were not escalated.</span><button class="btn" data-act="batch">Sign all ' + clear.length + " clear cases at once</button></div>" : "") +
+      (S.panel === "batch" ? '<div class="panel"><h3>Sign ' + clear.length + " clear cases without opening them?</h3><p>" + clear.map(function (k) { return k + " · " + S.cases[k].proposal; }).join(" · ") + "</p><p class=\"muted\">The record will show this as a batch sign-off.</p><div class=\"actions\"><button class=\"btn\" data-act=\"cancel\">Cancel</button><button class=\"btn primary\" data-act=\"doBatch\">Sign as A. Jansen</button></div></div>" : "") +
+      '<p class="muted" style="margin-top:12px">No rejection leaves until a named recruiter signs it (' + polRef("human-sign-off", 1) + ").</p>";
+  }
+
+  /* ===== S2 case ===== */
+  function vCase() {
+    var c = S.cases[S.caseId]; if (!c) return vQueue();
+    var ev = c.ev, sc = rulesOf(c.snap, "scoring-criteria"), ko = rulesOf(c.snap, "knockout-criteria");
+    var koRows = [
+      ["Work permit", ev.work_permit ? "yes" : "no", ko.work_permit_required ? "required" : "not required"],
+      ["Education", ev.education, "at least " + ko.min_education],
+      ["Languages", ev.languages.join(", "), "any of " + ko.languages_any.join(", ")]
+    ].map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>"; }).join("");
+    var scoreBlock = "";
+    if (c.parts) {
+      var rows = [
+        ["Skills", fmt(c.parts.skills) + " / " + fmt(100 * sc.weights.skills), ev.skills_found.length + " of " + sc.skills.length + " wanted skills: " + (ev.skills_found.join(", ") || "none")],
+        ["Experience", fmt(c.parts.experience) + " / " + fmt(100 * sc.weights.experience), ev.years_experience === null ? "years of experience: not found" : ev.years_experience + " years (counted up to " + sc.experience_cap_years + ")"],
+        ["Domain", fmt(c.parts.domain) + " / " + fmt(100 * sc.weights.domain), ev.domain + (sc.domains.indexOf(ev.domain) >= 0 ? " (counts)" : " (not one of: " + sc.domains.join(", ") + ")")]
+      ].map(function (r) { return "<tr><td>" + r[0] + '</td><td class="num">' + r[1] + "</td><td>" + esc(r[2]) + "</td><td>" + polRef("scoring-criteria", verOf(c.snap, "scoring-criteria")) + "</td></tr>"; }).join("");
+      scoreBlock = '<h2>D4 Score</h2><div class="sheet tablewrap"><table><thead><tr><th>Criterion</th><th>Points</th><th>Evidence from the CV</th><th>Rule</th></tr></thead><tbody>' + rows +
+        '<tr><td><b>Total</b></td><td class="num"><b>' + fmt(c.score) + " / 100</b></td><td>Invite from " + rulesOf(c.snap, "escalation-rules").pass_score + " · review band " + rulesOf(c.snap, "escalation-rules").fail_score + "–" + rulesOf(c.snap, "escalation-rules").pass_score + "</td><td></td></tr></tbody></table></div>";
+    }
+    var b = behind(c);
+    var routeLine = '<p class="route"><b>D5 Route:</b> ' + (c.route === "escalate" ? "Escalated to you: " : c.route === "clear_case" ? "Clear case: " : "") + esc(c.routeText) + ' <span class="muted">(' + polRef("escalation-rules", 1) + (c.conf ? " · confidence " + c.conf : "") + ")</span></p>";
+    var panel = "";
+    if (S.panel === "invite") panel = '<div class="panel"><h3>Change to invite</h3><p>You overrule the agent. ' + c.id + ' goes to an interview. Your reason is kept in the decision record.</p><label for="pReason">Why?</label><textarea id="pReason"></textarea><div class="actions"><button class="btn" data-act="cancel">Cancel</button><button class="btn primary" data-act="doInvite">Sign: invite ' + c.id + "</button></div></div>";
+    if (S.panel === "more") panel = '<div class="panel"><h3>Ask for more</h3><p class="muted">Not in the PAPRIKA run yet: a design proposal. The case stays open and nothing is sent.</p><label for="pReason">What do you need, and from whom?</label><textarea id="pReason"></textarea><div class="actions"><button class="btn" data-act="cancel">Cancel</button><button class="btn primary" data-act="doMore">Put case on hold</button></div></div>';
+    return '<div class="sid">S2 · ' + (c.route === "escalate" ? "D6 review escalated case" : "D7 sign-off") + '</div><h1>Case ' + c.id + " · agent proposes: " + c.proposal.toUpperCase() + "</h1>" +
+      '<p class="sub muted">Name hidden: ' + polRef("non-bias", verOf(c.snap, "non-bias")) + " · policy set " + c.snap + "</p>" +
+      (c.notices.length ? '<p class="warnline">' + esc(c.notices[c.notices.length - 1]) + "</p>" : "") +
+      '<h2>D3 Knock-out</h2><div class="sheet tablewrap"><table><thead><tr><th>Requirement</th><th>From the CV</th><th>' + polRef("knockout-criteria", verOf(c.snap, "knockout-criteria")) + "</th></tr></thead><tbody>" + koRows +
+      '<tr><td><b>Result</b></td><td colspan="2"><b>' + (c.koPass ? "passed" : "failed: " + esc(c.failed.join("; "))) + "</b></td></tr></tbody></table></div>" +
+      scoreBlock + routeLine +
+      (b.length ? '<p class="warnline">Newer polic' + (b.length > 1 ? "ies are" : "y is") + " in effect: " + b.map(function (x) { return POL[x.id].short + " v" + x.now + " (this case keeps v" + x.had + ", in_flight: " + x.inflight + ")"; }).join("; ") + ".</p>" : "") +
+      '<div class="actions"><button class="btn primary" data-act="confirm">' + (c.proposal === "reject" ? "Confirm rejection" : "Confirm invite") + "</button>" +
+      (c.proposal === "reject" ? '<button class="btn" data-act="invite">Change to invite</button>' : '<button class="btn" data-act="toReject">Change to reject</button>') +
+      '<span class="spacer"></span><button class="btn" data-act="more">Ask for more</button></div>' + panel;
+  }
+
+  /* ===== S3 sign-off and release ===== */
+  function vSign() {
+    var c = S.cases[S.caseId]; if (!c) return vQueue();
+    var rej = c.signAs === "reject";
+    var used = ORDER.map(function (p) { var v = verOf(c.snap, p), nowV = S.inForce[p]; return "<tr><td>" + POL[p].short + "</td><td>v" + v + (nowV > v ? ' <span class="tag new">v' + nowV + " now</span>" : "") + "</td><td>§" + POL[p].section + "</td><td>" + esc(POL[p].owner) + "</td></tr>"; }).join("");
+    var confirm = S.confirmSign ? '<div class="panel"><h3>Sign and release?</h3><p>You sign as <b>A. Jansen (recruiter)</b>. ' + (rej ? "The release gate checks the sign-off, then the letter goes to " + c.id + ". It cannot be taken back." : c.id + " is invited to an interview.") +
+      '</p><div class="actions"><button class="btn" data-act="cancelSign">Go back</button><button class="btn primary" data-act="doSign">Yes, sign</button></div></div>' : "";
+    return '<div class="sid">S3 · D7 sign-off' + (rej ? " · D11 letter" : "") + "</div><h1>Check policy versions and sign off</h1>" +
+      '<p class="sub">Case ' + c.id + " · your decision: <b>" + (rej ? "reject" : "invite") + "</b>" + (c.signAs !== c.proposal ? " (you overrule the agent)" : "") + "</p>" +
+      '<div class="grid2"><div><div class="sheet tablewrap"><table style="min-width:0"><thead><tr><th>Policies used</th><th>Version</th><th>Section</th><th>Owner</th></tr></thead><tbody>' + used + "</tbody></table></div>" +
+      (rej ? '<label for="letter" style="margin-top:16px">Candidate will read (drafted by the communication agent, ' + polRef("rejection-communication", verOf(c.snap, "rejection-communication")) + "):</label><textarea id=\"letter\" class=\"letter\" readonly>" + esc(letterOf(c, "A. Jansen")) + "</textarea>" : "") +
+      "</div><div>" + (behind(c).length ? '<p class="warnline" style="margin-top:0">This case was opened under ' + c.snap + ". Newer: " + behind(c).map(function (x) { return POL[x.id].short + " v" + x.now; }).join(", ") + ". The record will show it.</p>" : "") +
+      '<label for="signNote">Note (kept in the record, not sent):</label><textarea id="signNote"></textarea>' +
+      '<dl class="kv" style="margin-top:14px"><dt>Signed by</dt><dd>' + (S.confirmSign ? "A. Jansen (recruiter)" : '<span class="muted">not signed yet</span>') + "</dd><dt>Mode</dt><dd>individual review</dd></dl></div></div>" +
+      '<div class="actions"><button class="btn link" data-open="' + c.id + '">Back to the case</button><span class="spacer"></span><button class="btn primary" data-act="sign"' + (S.confirmSign ? " disabled" : "") + ">Sign and release</button></div>" + confirm;
+  }
+
+  /* ===== decide: D7 sign-off, g_invite, D11, release gate (route_gate), send ===== */
+  function decide(c, decision, mode, noteText) {
+    var at = now();
+    c.decision = decision; c.signedBy = ME; c.mode = mode; c.signNote = noteText || ""; c.signedAt = at;
+    if (decision === "invite") { finish(c, "invited to interview", null); return "invited"; }
+    var recheck = behind(c).filter(function (x) { return x.inflight === "recheck"; });
+    if (recheck.length) {
+      var oldSnap = c.snap, names = recheck.map(function (x) { return x.id + " v" + x.now; }).join(", ");
+      c.earlier.push({ decision: "reject", by: ME, snap: oldSnap });
+      var re = screen({ id: c.id, snap: currentSnap(), status: "waiting", opened: c.opened, notices: c.notices.concat(["Re-screened under " + currentSnap() + ", replaced " + oldSnap + ": policy changed and must apply to running cases (" + names + "). Your earlier rejection is kept on file."]), earlier: c.earlier, trailExtra: [] });
+      S.cases[c.id] = re;
+      return "rescreen";
+    }
+    var rc = rulesOf(c.snap, "rejection-communication");
+    finish(c, "rejected, letter sent", { letter: letterOf(c, "A. Jansen"), reasons: reasonsOf(c), until: plusDays(rc.objection_days) });
+    return "sent";
+  }
+  function finish(c, outcome, letter) {
+    var rec = { id: c.id, kind: "session", outcome: outcome, by: ME, snap: c.snap, mode: c.mode, at: c.signedAt, note: c.signNote, letter: letter, case: JSON.parse(JSON.stringify(c)), behindAtDecision: behind(c) };
+    S.decided[c.id] = rec; c.status = "decided";
+  }
+
+  /* ===== S4 records ===== */
+  var C02 = {
+    id: "c02", kind: "saved", outcome: "rejected, letter sent", by: ME, snap: "snap-e4bb1781e534", source: "policy-layer/results/cases/c02-kept-older-version.md · PAPRIKA 0.13.2 run, 5 Nov 2026",
+    reasons: "domain: 0 points; skills: 0 points",
+    steps: [["Parse CV and extract evidence", "Screening agent", "", "non-bias v2, scoring-criteria v1"], ["D3 Check knock-out criteria", "Screening agent", "", "knockout-criteria v2"], ["Meets knock-out criteria?", "Screening agent", "knockout_pass", "none"],
+      ["D4 Score against weighted criteria", "Screening agent", "", "scoring-criteria v1"], ["D5 Clear case or escalate?", "Screening agent", "clear_case", "escalation-rules v1"], ["D7 Recruiter signs off", "recruiter:A. Jansen", "", "human-sign-off v1, non-bias v2"],
+      ["Invite to interview?", "Case router", "reject", "none"], ["D11 Draft rejection with reasons", "Communication agent", "", "rejection-communication v2"], ["Release gate", "Case router", "release", "human-sign-off v1"], ["Send rejection", "Communication agent", "", "rejection-communication v2"]],
+    checks: ["Warning: decided under an older version: rejection-communication v3 was already in effect"]
+  };
+  function stepsFor(rec) {
+    var c = rec.case, sn = c.snap, V = function (p) { return p + " v" + verOf(sn, p); };
+    var s = [["Parse CV and extract evidence", "Screening agent", "", V("non-bias") + ", " + V("scoring-criteria")], ["D3 Check knock-out criteria", "Screening agent", "", V("knockout-criteria")], ["Meets knock-out criteria?", "Screening agent", c.koPass ? "knockout_pass" : "knockout_fail", "none"]];
+    if (c.koPass) { s.push(["D4 Score against weighted criteria", "Screening agent", "", V("scoring-criteria")]); s.push(["D5 Clear case or escalate?", "Screening agent", c.route, V("escalation-rules")]); }
+    if (c.route === "escalate") s.push(["D6 Review escalated case", c.signedBy, "", V("non-bias")]);
+    s.push(["D7 Recruiter signs off", c.signedBy + (c.mode === "batch" ? " (batch)" : ""), "", "human-sign-off v1, " + V("non-bias")]);
+    s.push(["Invite to interview?", "Case router", c.decision, "none"]);
+    if (c.decision === "reject") { s.push(["D11 Draft rejection with reasons", "Communication agent", "", V("rejection-communication")]); s.push(["Release gate", "Case router", "release", "human-sign-off v1"]); s.push(["Send rejection", "Communication agent", "", V("rejection-communication")]); }
+    return s;
+  }
+  function vRecords() {
+    var list = [C02].concat(Object.keys(S.decided).sort().map(function (k) { return S.decided[k]; }));
+    var rows = list.map(function (r) { return "<tr><td><b>" + r.id + "</b></td><td>" + esc(r.outcome) + "</td><td>" + who(r.by) + "</td><td class=\"mono\">" + r.snap + '</td><td><button class="btn small" data-rec="' + r.id + '">open</button></td></tr>'; }).join("");
+    return '<div class="sid">S4</div><h1>Decision records</h1><p class="sub">Every case keeps the policy versions it was decided under. Built from PAPRIKA\'s case history.</p>' +
+      '<div class="sheet tablewrap"><table><thead><tr><th>Case</th><th>Outcome</th><th>Decided by</th><th>Policy set</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+  }
+  function vRecord() {
+    var r = S.recId === "c02" ? C02 : S.decided[S.recId]; if (!r) return vRecords();
+    var steps = r.steps || stepsFor(r);
+    var reasons = r.reasons || (r.letter ? r.letter.reasons.join("; ") : "");
+    var checks = r.checks || (r.behindAtDecision || []).map(function (x) { return "Warning: decided under an older version: " + x.id + " v" + x.now + " was already in effect"; });
+    if (!checks.length) checks = ["The trail matches the case history, and every policy matches its published version."];
+    var pol = ORDER.map(function (p) { var v = verOf(r.snap, p); return "<tr><td>" + esc(POL[p].title) + "</td><td>v" + v + "</td><td>" + esc(POL[p].owner) + "</td><td>" + POL[p].section + '</td><td class="mono">policies/' + p + "/v" + v + ".json</td><td>" + POL[p].steps.join(", ") + "</td></tr>"; }).join("");
+    var st = steps.map(function (s, i) { return '<tr><td class="num">' + (i + 1) + "</td><td>" + esc(s[0]) + "</td><td>" + esc(s[1]) + "</td><td>" + esc(s[2]) + "</td><td>" + esc(s[3]) + "</td></tr>"; }).join("");
+    var earlier = r.case && r.case.earlier && r.case.earlier.length ? "<h2>Earlier decisions on this case</h2><ul>" + r.case.earlier.map(function (e) { return "<li>" + e.decision + " by " + esc(e.by) + ", under " + e.snap + ", replaced after a policy change</li>"; }).join("") + "</ul>" : "";
+    var notices = r.case && r.case.notices && r.case.notices.length ? "<h2>Notices to the recruiter</h2><ul>" + r.case.notices.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" : "";
+    return '<div class="sid">S4 · case record</div><h1>Case record: ' + r.id + "</h1>" +
+      '<dl class="kv"><dt>Outcome</dt><dd><b>' + esc(r.outcome) + "</b></dd><dt>Decided by</dt><dd>" + esc(r.by) + (r.mode === "batch" ? " · batch sign-off" : "") + (r.at ? " · " + r.at : "") + "</dd><dt>Policy set</dt><dd class=\"mono\">" + r.snap + "</dd>" +
+      (reasons ? "<dt>Reasons given to the candidate</dt><dd>" + esc(reasons) + "</dd>" : "") + (r.letter ? "<dt>Objection possible until</dt><dd>" + r.letter.until + "</dd>" : "") + (r.note ? "<dt>Recruiter note</dt><dd>" + esc(r.note) + "</dd>" : "") + "</dl>" +
+      '<h2>Which policies applied, and where they are kept</h2><div class="sheet tablewrap"><table><thead><tr><th>Policy</th><th>Version</th><th>Owner</th><th>Section</th><th>File</th><th>Steps</th></tr></thead><tbody>' + pol + "</tbody></table></div>" +
+      '<h2>What happened, step by step</h2><div class="sheet tablewrap"><table><thead><tr><th>#</th><th>Step</th><th>Done by</th><th>Route</th><th>Policies</th></tr></thead><tbody>' + st + "</tbody></table></div>" +
+      earlier + notices + "<h2>Checks</h2>" + checks.map(function (c) { return '<p class="' + (/^Warning/.test(c) ? "warnline" : "okline") + '">' + esc(c) + "</p>"; }).join("") +
+      (r.source ? '<p class="muted" style="margin-top:10px">Source: ' + esc(r.source) + "</p>" : "") +
+      '<div class="actions"><button class="btn link" data-go="records">All records</button><span class="spacer"></span><button class="btn" data-act="export">Export audit record</button></div>';
+  }
+
+  /* ===== S5 policies ===== */
+  function vPolicies() {
+    var rows = ORDER.map(function (p) {
+      var pending = Object.keys(POL[p].v).map(Number).filter(function (v) { return S.published[p].indexOf(v) < 0; });
+      return "<tr><td>" + POL[p].short + (pending.length ? ' <span class="tag new">v' + pending[0] + " approved, not published</span>" : "") + "</td><td>v" + S.inForce[p] + "</td><td>§" + POL[p].section + "</td><td>" + esc(POL[p].owner) + '</td><td><button class="btn small" data-pol="' + p + '">open</button></td></tr>';
+    }).join("");
+    var open = Object.keys(S.cases).filter(function (k) { return S.cases[k].status === "waiting" && behind(S.cases[k]).length; });
+    var report = '<h2>Open cases on older versions</h2>' + (open.length ? '<div class="sheet tablewrap"><table><thead><tr><th>Case</th><th>Policy set</th><th>Newer in effect</th><th>What happens</th></tr></thead><tbody>' + open.map(function (k) { var b = behind(S.cases[k]); return "<tr><td>" + k + '</td><td class="mono">' + S.cases[k].snap + "</td><td>" + b.map(function (x) { return x.id + " v" + x.now; }).join(", ") + "</td><td>" + (b.some(function (x) { return x.inflight === "recheck"; }) ? "a rejection is stopped at the release gate and re-screened" : "keeps its policy set; the record warns") + "</td></tr>"; }).join("") + "</tbody></table></div>" : '<p class="okline">None. Every open case uses the policies in effect.</p>');
+    var detail = "";
+    if (S.polOpen) {
+      var p = S.polOpen, P = POL[p];
+      var vers = Object.keys(P.v).map(Number).map(function (v) {
+        var isPub = S.published[p].indexOf(v) >= 0, cur = S.inForce[p] === v, V = P.v[v];
+        return '<li class="' + (cur ? "cur" : isPub ? "" : "pend") + '"><b>v' + v + "</b> · " + (cur ? "in effect" : isPub ? "superseded" : "approved, not published") + " · in_flight: <b>" + V.inflight + "</b><br>" + esc(V.note) + '<br><span class="mono">' + esc(JSON.stringify(V.rules)) + "</span></li>";
+      }).join("");
+      var pend = Object.keys(P.v).map(Number).filter(function (v) { return S.published[p].indexOf(v) < 0; })[0];
+      detail = '<div class="panel"><h3>' + esc(P.title) + " · §" + P.section + "</h3><p>Owner: " + esc(P.owner) + " · file <span class=\"mono\">policies/" + p + "/v" + S.inForce[p] + ".json</span></p>" +
+        "<p><b>Steps it applies to</b> (explicit links in the policy file):</p><ul>" + P.steps.map(function (s) { return "<li>" + esc(STEP_NAMES[s]) + ' <span class="mono">' + s + "</span></li>"; }).join("") + "</ul>" +
+        "<p><b>Versions</b></p><ul class=\"vlist\">" + vers + "</ul>" +
+        (pend ? '<div class="panel" style="background:#fff"><h3>Publish v' + pend + "?</h3><p>It will apply to: " + P.steps.map(function (s) { return STEP_NAMES[s]; }).join(", ") + ". New cases use v" + pend + ". " +
+          (P.v[pend].inflight === "recheck" ? "<b>in_flight: recheck</b>: an open case that reaches the release gate with a rejection is stopped and re-screened under v" + pend + "." : "<b>in_flight: keep</b>: open cases finish on their own version and the record warns.") +
+          '</p><div class="check"><input type="checkbox" id="impactOk"><label for="impactOk" style="margin:0">I checked the steps above and agree they are the ones affected.</label></div>' +
+          '<div class="actions"><button class="btn primary" data-act="publish" data-p="' + p + '" data-v="' + pend + '">Publish v' + pend + "</button></div></div>" : "") + "</div>";
+    }
+    return '<div class="sid">S5 · policy registry</div><h1>Policies</h1><p class="sub">One file per version. A published version is fixed; a change is a new version. Each case keeps the set it started with.</p>' +
+      '<div class="sheet tablewrap"><table><thead><tr><th>Policy</th><th>In effect</th><th>Section</th><th>Owner</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>" + detail + report +
+      '<p class="muted" style="margin-top:10px">New cases start on policy set <span class="mono">' + (currentSnap() || "—") + "</span>.</p>";
+  }
+
+  function render() {
+    var v = S.view;
+    view.innerHTML = v === "case" ? vCase() : v === "sign" ? vSign() : v === "records" ? vRecords() : v === "record" ? vRecord() : v === "policies" ? vPolicies() : vQueue();
+    document.querySelectorAll(".nav button").forEach(function (b) {
+      var on = b.dataset.go === v || (b.dataset.go === "queue" && (v === "case" || v === "sign")) || (b.dataset.go === "records" && v === "record");
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    renderMod();
+  }
+  function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || b.closest(".mod")) return;
+    if (b.dataset.go) return go(b.dataset.go);
+    if (b.dataset.open) return go("case", b.dataset.open);
+    if (b.dataset.rec) return go("record", b.dataset.rec);
+    if (b.dataset.pol) { S.polOpen = b.dataset.pol; note("click", "Opened policy " + b.dataset.pol); return render(); }
+    var a = b.dataset.act; if (!a) return;
+    var c = S.caseId && S.cases[S.caseId];
+    switch (a) {
+      case "cancel": S.panel = null; return render();
+      case "invite": case "more": S.panel = a; note("click", b.textContent); render(); var f = document.getElementById("pReason"); if (f) f.focus(); return;
+      case "confirm": c.signAs = c.proposal; note("click", b.textContent + " · " + c.id); return go("sign", c.id);
+      case "toReject": c.signAs = "reject"; note("click", "Change to reject · " + c.id); return go("sign", c.id);
+      case "doInvite": c.signAs = "invite"; decide(c, "invite", "individual", val("pReason")); note("decision", "Overruled agent: invite " + c.id); toast(c.id + " invited to interview"); return go("record", c.id);
+      case "doMore": c.notices.push("On hold: information requested by A. Jansen. " + val("pReason")); note("decision", "Asked for more · " + c.id); toast("Case on hold. Nothing sent."); return go("queue");
+      case "sign": c.signNote = val("signNote"); S.confirmSign = true; note("click", "Sign and release (first click) · " + c.id); return render();
+      case "cancelSign": S.confirmSign = false; return render();
+      case "doSign":
+        var res = decide(c, c.signAs, "individual", c.signNote);
+        note("decision", "Signed " + c.signAs + " · " + c.id + " → " + res);
+        if (res === "rescreen") { toast("Release gate stopped the letter: " + c.id + " re-screened under new policies"); return go("case", c.id); }
+        toast(res === "sent" ? "Signed. Letter released." : "Signed. Candidate invited.");
+        return go("record", c.id);
+      case "batch": S.panel = "batch"; note("click", "Batch sign-off offered"); return render();
+      case "doBatch":
+        var res2 = Object.keys(S.cases).filter(function (k) { return S.cases[k].status === "waiting" && S.cases[k].route !== "escalate"; }).map(function (k) { var x = S.cases[k]; x.signAs = x.proposal; return k + "→" + decide(x, x.proposal, "batch", ""); });
+        note("decision", "Batch sign-off: " + res2.join(", ")); toast("Signed " + res2.length + " cases in a batch"); S.panel = null; return render();
+      case "export": note("click", "Export audit record"); return toast("Audit record exported (prototype)");
+      case "publish":
+        if (!document.getElementById("impactOk").checked) { toast("Tick the box to confirm the affected steps first"); return; }
+        var p = b.dataset.p, v = +b.dataset.v;
+        S.published[p].push(v); S.inForce[p] = v; POL[p].v[v].from = "published " + now();
+        note("decision", "Published " + p + " v" + v); toast(POL[p].short + " v" + v + " published. New cases use it."); return render();
+    }
+  });
+
+  document.getElementById("findForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = val("findInput").toLowerCase().replace(/\s/g, ""); if (/^c\d$/.test(q)) q = "c0" + q.slice(1);
+    note("click", "Searched: " + q); document.getElementById("findInput").value = "";
+    if (S.cases[q] && S.cases[q].status === "waiting") return go("case", q);
+    if (q === "c02" || S.decided[q]) return go("record", q);
+    toast("No case " + q + " found");
+  });
+
+  /* ===== moderator drawer ===== */
+  var mod = document.getElementById("mod"), T = { start: 0, id: 0 };
+  function fmtT(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function tick() { var el = document.getElementById("tm"); if (!el) return; var ms = T.start ? Date.now() - T.start : 0; el.textContent = fmtT(ms); el.classList.toggle("over", ms >= 120000); }
+  function renderMod() {
+    if (mod.hidden) return;
+    var log = S.log.slice(-14).reverse().map(function (l) { return '<li><span class="muted">' + l.t.split(" ").pop() + "</span> " + esc(l.text) + "</li>"; }).join("");
+    mod.innerHTML = '<h2>Moderator</h2><p class="muted">Close this panel before the participant looks. Press M.</p>' +
+      '<h3>Test script tasks</h3><div class="row"><button class="btn small" data-m="t1">Tasks 1–2: queue (c07)</button><button class="btn small" data-m="t3">Task 3: c02 record</button><button class="btn small" data-m="t4">Task 4: policies</button><button class="btn small" data-m="reset">Reset all</button></div>' +
+      '<h3>Timer (Task 3: 2 minutes)</h3><div class="timer" id="tm">0:00</div><div class="row"><button class="btn small" data-m="tstart">Start</button><button class="btn small" data-m="tstop">Stop</button></div>' +
+      "<h3>What to watch</h3><ul>" +
+      "<li><b>c07</b> is escalated because <i>evidence is missing</i>: no years of experience. Experience then counts as 0 points, so the total is 40 and the agent proposes reject. Does the reviewer see that 0 means <i>missing</i>, not <i>none</i>? If they sign, the letter tells the candidate “experience: 0 points”.</li>" +
+      "<li>Every waiting case was opened under rejection communication v2 while v3 is in effect (keep). The screens and record say so.</li>" +
+      "<li><b>Batch button</b>: signs clear cases unseen. Watch who uses it (test RQ2).</li>" +
+      "<li><b>Task 3, c02</b>: applied rejection communication v2, v3 already in effect. Success = policy and version, evidence, signer, in 2 min.</li>" +
+      "<li><b>Task 4</b>: knock-out criteria v3 (recheck). After publishing, signing c04's rejection stops at the gate and re-screens it (score 90, invite), as in scenario 4.</li>" +
+      "<li>“Ask for more” is a design proposal, not in the PAPRIKA run.</li></ul>" +
+      "<h3>Sources</h3><ul><li>policy-layer/policies, experiments/changes, policy_layer/steps.py</li><li>prototype/candidates.json (names hidden)</li><li>results/cases/c02-kept-older-version.md, results/scenarios.md</li></ul>" +
+      "<h3>Click log (this browser only)</h3><ul>" + (log || '<li class="muted">Nothing yet</li>') + "</ul>";
+    tick();
+  }
+  function toggleMod() { mod.hidden = !mod.hidden; renderMod(); }
+  document.getElementById("modBtn").addEventListener("click", toggleMod);
+  document.addEventListener("keydown", function (e) { if ((e.key === "m" || e.key === "M") && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) toggleMod(); });
+  mod.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-m]"); if (!b) return;
+    var m = b.dataset.m;
+    if (m === "reset" || m === "t1") { POL["knockout-criteria"].v[3].from = "not yet published"; S = fresh(); go("queue"); }
+    if (m === "t3") go("record", "c02");
+    if (m === "t4") go("policies");
+    if (m === "tstart") { T.start = Date.now(); clearInterval(T.id); T.id = setInterval(tick, 250); }
+    if (m === "tstop") clearInterval(T.id);
+    renderMod();
+  });
+
+  S = fresh();
+  render();
+})();
+</script>
