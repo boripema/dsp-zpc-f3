@@ -11,6 +11,7 @@ All candidates, policies and decisions are synthetic. The c02 case record and th
 | `kit/` | Printable kit (4 A4 pages): run sheet, cut-out response cards for both tasks, observation sheet. `woz-kit.html` is the source of the PDF. | The walkthrough is in person, with paper screens and cards |
 | `wizard-cards/` | Wizard console. The facilitator sees the task text, the cards and a note log; the reviewer sees only the current screen or card, full screen. Keys switch cards. | The walkthrough is a video call and the facilitator shares their screen |
 | `self-test/` | Self-guided version. The reviewer clicks through both tasks, types notes per screen and answers questions; the owner sees a Results tab and can export CSV. | The reviewer works on their own laptop, for example during a voice call |
+| `usability-session/` | Face-to-face session page for the usability test (#8), run on the moderator's laptop. The participant is guided step by step (welcome, background, tasks 1–4 of the test script in the `prototype/` screens, follow-up questions and ratings, closing); the moderator's hidden panel (M) holds the participant code, consent check, notes and observations. Tasks are timed automatically, clicks are logged, and everything exports as one CSV. Nothing is stored online; the data stays in that browser until cleared. | Only after written ethics approval (#2). Move each CSV to UvA Research Drive and clear the page before the next participant |
 | `prototype/` | Clickable prototype driven by the policy layer: candidates c01–c08 from `prototype/candidates.json`, the six versioned policies, scoring and routing as in `policy_layer/steps.py`, policy snapshots, the release gate and the c02 case record. Covers the four tasks of the usability test script; press M for the moderator panel. | Reference or backup for the usability test (#8) and for the clickable Figma (#5) |
 
 The `prototype/` page follows PAPRIKA's data, so its c07 is the PAPRIKA candidate (escalated because years of experience are missing). The kit, the wizard console and the self-test follow Hanna's paper c07 instead. "Ask for more" in the prototype is a design proposal and not part of the PAPRIKA run.
@@ -22,6 +23,9 @@ The pages were built as claude.ai artifacts. Saving answers works only on the li
 - Wizard console: https://claude.ai/artifact/46ucBuCX9zN4xKj3Zeiyq2
 - Self-test: https://claude.ai/artifact/MLEZTTPbrTijkZcmjS9Nhv
 - Prototype: https://claude.ai/artifact/Ettz7Ubee2hf3rsaSyBQqr
+- Usability session: https://claude.ai/artifact/K31oNPKsNqckTdHpeFcAMi
+
+The usability-session page names case c07 in tasks 1–2 and candidate c02 in task 3, so the participant knows which case to use; otherwise the task text, follow-up questions, ratings and closing questions are those of the F3 Usability Test Script Version 1.
 
 Both are owned by Alexis; ask for access.
 
@@ -33,4 +37,4 @@ Both are owned by Alexis; ask for access.
 
 ## AI use
 
-The kit and all three pages were drafted with Claude (Claude Code) on 29 November 2026 and checked by Alexis. Log this in the AI usage log (Appendix E, [#16](https://github.com/boripema/dsp-zpc-f3/issues/16)).
+The kit and all four pages were drafted with Claude (Claude Code) on 29 November 2026 and checked by Alexis. Log this in the AI usage log (Appendix E, [#16](https://github.com/boripema/dsp-zpc-f3/issues/16)).
