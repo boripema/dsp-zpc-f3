@@ -1,0 +1,402 @@
+<title>F3 Walkthrough Test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Layout: one step at a time in a narrow column: task card, paper screen, actions, then "what you noticed". Owner gets a Results tab. */
+:root {
+  --bg: #f2f0ea;
+  --panel: #ffffff;
+  --fg: #1d1c26;
+  --muted: #696777;
+  --line: #dcd9d0;
+  --accent: #3b3196;
+  --accent-soft: #e7e4f8;
+  --note-bg: #fff3c4;
+  --note-fg: #463800;
+  --ok: #2b7a4b;
+  --paper: #fdfcf7;
+  --ink: #1d1b2e;
+  --sticky: #ffe874;
+  --ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Patrick Hand", "Comic Sans MS", "Segoe Print", cursive;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #16151c; --panel: #211f29; --fg: #edeaf5; --muted: #a3a0b3; --line: #393645; --accent: #aba0f6; --accent-soft: #2d2947; --note-bg: #3b3317; --note-fg: #f3e4a6; --ok: #6fd39a; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #16151c; --panel: #211f29; --fg: #edeaf5; --muted: #a3a0b3; --line: #393645; --accent: #aba0f6; --accent-soft: #2d2947; --note-bg: #3b3317; --note-fg: #f3e4a6; --ok: #6fd39a; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--ui); font-size: 16px; line-height: 1.5; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 20px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 18px; }
+header h1 { font-size: 20px; margin: 0; margin-right: auto; }
+.tabs { display: flex; gap: 6px; }
+.tab { border: 1.5px solid var(--line); background: var(--panel); border-radius: 8px; padding: 5px 12px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.progress { display: flex; gap: 6px; margin-bottom: 14px; }
+.progress span { flex: 1; height: 5px; border-radius: 3px; background: var(--line); }
+.progress span.on { background: var(--accent); }
+.status { font-size: 13px; color: var(--muted); min-height: 20px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; min-width: 0; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .7px; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+h2 { font-size: 22px; margin: 0 0 10px; text-wrap: balance; }
+h3 { font-size: 16px; margin: 16px 0 6px; }
+p { margin: 0 0 10px; }
+.task { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 17px; margin: 0 0 14px; }
+.sheet { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; }
+.sheet img { display: block; width: 100%; height: auto; }
+.sticky { position: absolute; background: var(--sticky); color: var(--ink); font-family: var(--hand); display: grid; place-items: center; box-shadow: 1px 2px 4px rgba(0,0,0,.25); transform: rotate(-2deg); font-size: clamp(14px, 2.6vw, 26px); }
+.hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.choice { border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font-family: var(--hand); font-size: 20px; border-radius: 12px 5px 12px 5px; padding: 4px 16px; cursor: pointer; }
+.choice:hover { background: var(--sticky); }
+.choice[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.card { background: var(--paper); color: var(--ink); font-family: var(--hand); border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.15); padding: 14px 18px; margin-top: 12px; font-size: 20px; line-height: 1.35; white-space: pre-line; }
+.card b { font-weight: 400; font-size: 23px; display: block; margin-bottom: 4px; }
+.card mark { background: #ffe98a; color: inherit; }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+.sub { font-weight: 400; color: var(--muted); font-size: 14px; }
+textarea { width: 100%; min-height: 76px; border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--panel); resize: vertical; }
+.scale { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.scale button { width: 40px; height: 40px; border: 1.5px solid var(--line); background: var(--panel); border-radius: 8px; cursor: pointer; font-weight: 600; }
+.scale button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.scale .end { font-size: 13px; color: var(--muted); }
+.notice { background: var(--panel); border: 1.5px dashed var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
+.notice ul { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; }
+.notice li { padding: 4px 0; border-top: 1px solid var(--line); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1.5px solid var(--line); background: var(--panel); border-radius: 8px; padding: 7px 14px; cursor: pointer; font-weight: 600; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; }
+.warnbox { background: var(--note-bg); color: var(--note-fg); border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; }
+.zoom { position: fixed; inset: 0; z-index: 30; background: rgba(10,10,14,.88); display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); cursor: zoom-out; }
+.zoom .sheet { width: min(100%, 140vh); cursor: zoom-out; border: none; }
+/* results */
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+.pill { display: inline-block; border: 1.5px solid currentColor; border-radius: 20px; padding: 0 8px; font-size: 12px; font-weight: 600; }
+.pill.done { color: var(--ok); }
+.pill.prog { color: var(--muted); }
+dl.ans { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 6px 14px; margin: 8px 0 0; font-size: 14px; }
+dl.ans dt { color: var(--muted); }
+dl.ans dd { margin: 0; white-space: pre-wrap; }
+@media (max-width: 600px) { dl.ans { grid-template-columns: 1fr; } dl.ans dd { margin-bottom: 6px; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>F3 walkthrough · reviewer test</h1>
+    <div class="tabs" id="tabs" hidden>
+      <button class="tab" id="tabTest" type="button" aria-selected="true">Test</button>
+      <button class="tab" id="tabResults" type="button" aria-selected="false">Results</button>
+    </div>
+  </header>
+  <main id="testView">
+    <div class="progress" id="progress"></div>
+    <div id="step"></div>
+    <p class="status" id="status" role="status"></p>
+  </main>
+  <main id="resultsView" hidden></main>
+</div>
+<div class="zoom" id="zoom" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var STICKY = { left: 31.2, top: 44.6, width: 8.6, height: 6.4, text: "v3" };
+  var STEPS = ["intro", "t1", "t1q", "t2", "t2q", "close", "done"];
+  var CARDS = {
+    confirm: { h: "Rejection for c07 confirmed.", b: "The letter will not leave until a recruiter signs it on the sign-off screen." },
+    invite: { h: "Overturn the agent's proposal?", b: "c07 will be invited to an interview instead. Your reason is kept in the record (question below)." },
+    more: { h: "Request sent to the screening agent.", b: "Case c07 is on hold until the agent replies. Nothing is sent to the candidate." },
+    cv: { h: "CV · c07 · name hidden", b: "Sales analyst, retail chain (2023–2025): built weekly sales dashboards in SQL.\nLogistics planner, wholesaler (2021–2023).\nHBO · Dutch, English · EU" },
+    record: { h: "Case record · c02", b: "Outcome: rejected, letter sent · Decided by: recruiter A. Jansen\nReasons given to the candidate: domain 0 points; skills 0 points\nApplied: Knock-out v2 §2.1 · Scoring v1 §2.2 · Non-bias v2 §4.1 · Escalation v1 §3.1 · Human sign-off v1 §5.1 · <mark>Rejection communication v2 §6.1</mark>\n⚠ Decided under an older version: rejection communication v3 was already in effect." },
+    whatv3: { h: "Rejection communication v3", b: "Objection period set to 21 days (v2: 28 days). Applies to drafting and sending the rejection." },
+    letter: { h: "Reasons given to candidate c02", b: "“domain: 0 points; skills: 0 points”" }
+  };
+  var LABEL = { confirm: "Confirm", invite: "Change to invite", more: "Ask for more", cv: "Open full CV", record: "Show the actual case record", whatv3: "What changed in v3?", letter: "Show the reasons sent to the candidate" };
+
+  function blank() { return { step: "intro", startedAt: null, updatedAt: null, done: false, events: [], answers: {}, comments: [], shown: {} }; }
+  var R = blank();
+  var stepStart = Date.now();
+  var db = null, user = null, myId = null, ref = null, owner = false, canSave = false;
+  var saveNote = "";
+  function setSaveNote(t) { saveNote = t; render(); }
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function nowIso() { return new Date().toISOString(); }
+  function screenOf(step) { return { intro: "intro", t1: "S2 · c07", t1q: "Task 1 questions", t2: "S3 · c02", t2q: "Task 2 questions", close: "closing questions", done: "done" }[step] || step; }
+
+  /* ---------- saving: one write at a time, coalesced ---------- */
+  var writing = false, dirty = false, timer = 0;
+  function status(t) { $("status").textContent = t; }
+  function persist(soon) {
+    R.updatedAt = nowIso();
+    if (!canSave) { status("Preview only: answers are not saved in this view."); return; }
+    dirty = true; clearTimeout(timer);
+    timer = setTimeout(flush, soon ? 50 : 900);
+  }
+  function flush() {
+    if (writing || !dirty) return;
+    writing = true; dirty = false; status("Saving…");
+    ref.set(JSON.parse(JSON.stringify(R))).then(function () {
+      writing = false; status("Saved"); if (dirty) flush();
+    }, function (e) {
+      writing = false;
+      if (e && e.code === "invalid_argument") { canSave = false; status("This page can't save your answers with your access level. Ask Alexis to give you Contributor access."); setSaveNote("Your access level can't save answers. Ask Alexis for Contributor access before you continue."); }
+      else status("Couldn't save just now. It will try again with your next answer.");
+    });
+  }
+  function log(action, detail) {
+    R.events.push({ t: nowIso(), sec: Math.round((Date.now() - stepStart) / 1000), screen: screenOf(R.step), action: action, detail: detail || "" });
+    persist(true);
+  }
+  function answer(key, val) { R.answers[key] = val; persist(false); }
+
+  /* ---------- rendering pieces ---------- */
+  function sheetHTML(which) {
+    var st = which === "s3" ? '<div class="sticky" style="left:' + STICKY.left + "%;top:" + STICKY.top + "%;width:" + STICKY.width + "%;height:" + STICKY.height + '%">' + STICKY.text + "</div>" : "";
+    var alt = which === "s2" ? "Paper screen S2: the agent proposes to reject case c07, with points, CV evidence and rule versions" : "Paper screen S3: policies used for case c02 with versions, the letter text and the sign-off";
+    return '<div class="sheet" data-zoom="' + which + '"><img src="' + which + '.jpg" alt="' + alt + '">' + st + '</div><p class="hint">Click the screen to enlarge it.</p>';
+  }
+  function cardHTML(k) { var c = CARDS[k]; return '<div class="card"><b>' + esc(c.h) + "</b>" + (k === "record" ? c.b : esc(c.b)) + "</div>"; }
+  function noticeHTML() {
+    var mine = R.comments.filter(function (c) { return c.screen === screenOf(R.step); });
+    return '<div class="notice"><label for="noticeText" style="margin-top:0">What do you notice, expect or wonder here? <span class="sub">Type it as you go, like thinking aloud. Each note is saved with this screen.</span></label>' +
+      '<textarea id="noticeText" placeholder="e.g. I would first check…"></textarea><div class="row" style="margin-top:6px"><button class="btn" id="addNotice" type="button">Add note</button></div>' +
+      (mine.length ? "<ul>" + mine.map(function (c) { return "<li>" + esc(c.text) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
+  }
+  function textQ(key, q, sub) { return '<label for="q_' + key + '">' + esc(q) + (sub ? ' <span class="sub">' + esc(sub) + "</span>" : "") + '</label><textarea id="q_' + key + '" data-q="' + key + '">' + esc(R.answers[key] || "") + "</textarea>"; }
+  function scaleQ(key, q, lo, hi) {
+    var v = R.answers[key];
+    var b = ""; for (var i = 1; i <= 7; i++) b += '<button type="button" data-scale="' + key + '" data-v="' + i + '" aria-pressed="' + (v === i) + '">' + i + "</button>";
+    return '<label id="l_' + key + '">' + esc(q) + '</label><div class="scale" role="group" aria-labelledby="l_' + key + '"><span class="end">' + esc(lo) + "</span>" + b + '<span class="end">' + esc(hi) + "</span></div>";
+  }
+  function navHTML(nextLabel, canNext) { return '<div class="nav"><button class="btn" id="back" type="button"' + (R.step === "intro" ? " hidden" : "") + '>Back</button><button class="btn primary" id="next" type="button"' + (canNext ? "" : " disabled") + ">" + nextLabel + "</button></div>"; }
+
+  function renderProgress() {
+    var idx = STEPS.indexOf(R.step);
+    $("progress").innerHTML = STEPS.slice(0, -1).map(function (_, i) { return '<span class="' + (i <= idx ? "on" : "") + '"></span>'; }).join("");
+  }
+
+  function render() {
+    renderProgress();
+    var h = "";
+    var s = R.step;
+    if (s === "intro") {
+      h = '<section class="panel"><p class="eyebrow">Before you start · about 15 minutes</p><h2>Try our paper prototype on your own</h2>' +
+        "<p>This is the digital copy of the in-team walkthrough from the workshop. You play a recruiter who must approve or stop rejections that AI agents prepared.</p>" +
+        "<p>There are two short tasks. Each shows one of Hanna's paper screens. You choose what to do by clicking, and the page shows what the system would answer.</p>" +
+        "<ul><li><b>We test the prototype, not you.</b> Getting stuck is a useful result.</li><li><b>Type what you notice as you go</b>, in the note box under each screen, like thinking aloud.</li><li>All candidates, policies and decisions are <b>fictional</b>.</li><li>Your clicks, notes and answers are saved here so Alexis can write up the walkthrough (report section 5). Only Alexis can see the results.</li></ul>" +
+        navHTML("Start task 1", true) + "</section>";
+    } else if (s === "t1") {
+      var picked = R.answers.t1_choice;
+      h = '<section class="panel"><p class="eyebrow">Task 1 of 2 · Review · screen S2</p><h2>Review a proposed rejection</h2>' +
+        '<p class="task">You are responsible for a proposed rejection. Check why the application was rejected and decide what needs to happen before the letter can leave.</p>' +
+        sheetHTML("s2") +
+        '<p style="margin-top:12px"><b>What do you do?</b> <span class="sub">Choose one of the screen\'s buttons. You can open the full CV first.</span></p>' +
+        '<div class="choices">' + ["confirm", "invite", "more", "cv"].map(function (k) { return '<button type="button" class="choice" data-choice="' + k + '" aria-pressed="' + (picked === k || (k === "cv" && !!R.shown.cv)) + '">[' + LABEL[k] + "]</button>"; }).join("") + "</div>" +
+        (R.shown.cv ? cardHTML("cv") : "") + (picked ? cardHTML(picked) : "") +
+        noticeHTML() + navHTML("Next: a few questions", !!picked) + (picked ? "" : '<p class="hint" style="text-align:right">Choose one of the screen\'s buttons first.</p>') + "</section>";
+    } else if (s === "t1q") {
+      h = '<section class="panel"><p class="eyebrow">Task 1 · questions</p><h2>About your decision on c07</h2>' +
+        '<p>You chose <b>' + esc(LABEL[R.answers.t1_choice] || "-") + "</b>.</p>" +
+        textQ("t1_why", "Why did you choose this? What on the screen did you base it on?") +
+        textQ("t1_unsure", "What made you confident or unsure?") +
+        textQ("t1_missing", "Is anything missing before you would take responsibility for this decision?") +
+        scaleQ("t1_ease", "How easy was it to understand the agent's proposal?", "very difficult", "very easy") +
+        navHTML("Start task 2", true) + "</section>";
+    } else if (s === "t2") {
+      var a = R.answers;
+      h = '<section class="panel"><p class="eyebrow">Task 2 of 2 · Trace · screen S3</p><h2>Explain a past decision</h2>' +
+        '<p class="task">A candidate asks why they were rejected. Find the reason, which rule applied and who signed off. The company has since updated a rule.</p>' +
+        sheetHTML("s3") +
+        '<div class="choices">' + ["record", "whatv3", "letter"].map(function (k) { return '<button type="button" class="choice" data-reveal="' + k + '" aria-pressed="' + !!R.shown[k] + '">[' + LABEL[k] + "]</button>"; }).join("") + "</div>" +
+        ["record", "whatv3", "letter"].filter(function (k) { return R.shown[k]; }).map(cardHTML).join("") +
+        '<div class="notice" style="border-style:solid">' +
+        textQ("t2_reason", "Your answer to the candidate: why were they rejected?") +
+        textQ("t2_rule", "Which rule and version applied to this decision?") +
+        textQ("t2_signer", "Who signed off, and when?") +
+        '<div class="row" style="margin-top:8px"><button class="btn" id="submitT2" type="button">Save my answer</button>' + (a.t2_submittedAt ? '<span class="sub">Saved. You can still change it.</span>' : "") + "</div></div>" +
+        noticeHTML() + navHTML("Next: a few questions", true) + "</section>";
+    } else if (s === "t2q") {
+      h = '<section class="panel"><p class="eyebrow">Task 2 · questions</p><h2>About tracing c02</h2>' +
+        scaleQ("t2_sure", "How sure are you that the version you named is the one actually used for c02, not just the current one?", "not sure", "very sure") +
+        textQ("t2_hard", "Which part was easiest or hardest to find?") +
+        textQ("t2_missing", "Is anything missing that a candidate or auditor would need?") +
+        scaleQ("t2_ease", "How easy was it to reconstruct the decision?", "very difficult", "very easy") +
+        navHTML("Last questions", true) + "</section>";
+    } else if (s === "close") {
+      h = '<section class="panel"><p class="eyebrow">Closing</p><h2>Looking back</h2>' +
+        textQ("c_confusing", "What was the most confusing or risky part?") +
+        textQ("c_unseen", "Was there a moment when you might have approved something without properly checking it?") +
+        textQ("c_change", "If you could change one thing first, what would it be?") +
+        textQ("c_other", "Anything else?", "optional") +
+        navHTML("Finish", true) + "</section>";
+    } else {
+      h = '<section class="panel"><p class="eyebrow">Done</p><h2>Thank you!</h2><p>Your answers are saved' + (canSave ? "" : " only in this preview, not for Alexis") + ". You can close this page.</p>" +
+        "<p>The poor answers were on purpose: on S2 the agent says no SQL was found while the CV shows SQL, and on S3 the screen showed only the current rule (v3) while c02 was decided under v2.</p>" +
+        '<div class="row"><button class="btn primary" id="dlMine" type="button">Download my answers (CSV)</button><button class="btn" id="back" type="button">Back to the questions</button></div>' + (canSave ? '<p class="hint">Optional: your answers already reached Alexis. The file is a copy for you.</p>' : '<p class="hint">Please send this file to Alexis: your answers were not saved online.</p>') + '<textarea id="csvMine" hidden readonly style="margin-top:8px"></textarea></section>';
+    }
+    $("step").innerHTML = (saveNote ? '<p class="warnbox" role="alert"><b>Your answers are NOT being saved.</b> ' + esc(saveNote) + " If you go on anyway, download your answers as a CSV on the last page and send the file to Alexis.</p>" : "") + h;
+  }
+
+  function go(step) {
+    R.step = step; stepStart = Date.now();
+    if (step === "t1" && !R.startedAt) R.startedAt = nowIso();
+    if (step === "done") R.done = true;
+    log("open", screenOf(step));
+    render(); window.scrollTo(0, 0);
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button, .sheet"); if (!b) return;
+    if (b.dataset.zoom && !b.closest(".zoom")) { log("enlarge screen", b.dataset.zoom.toUpperCase()); $("zoom").innerHTML = b.outerHTML.replace("data-zoom", "data-z"); $("zoom").hidden = false; return; }
+    if (b.id === "next") {
+      var pend = $("noticeText");
+      if (pend && pend.value.trim()) R.comments.push({ t: nowIso(), sec: Math.round((Date.now() - stepStart) / 1000), screen: screenOf(R.step), text: pend.value.trim() });
+      if (R.step === "t2" && !R.answers.t2_submittedAt) {
+        R.answers.t2_submittedAt = nowIso();
+        R.answers.t2_recordSeenBeforeAnswer = !!R.shown.record;
+        log("save answer", "on Next · case record " + (R.shown.record ? "opened before" : "NOT opened before") + " answering");
+      }
+      var i = STEPS.indexOf(R.step); return go(STEPS[i + 1]);
+    }
+    if (b.id === "back") { var j = STEPS.indexOf(R.step); R.done = R.step === "done" ? R.done : R.done; return go(STEPS[Math.max(0, j - 1)]); }
+    if (b.dataset.choice) {
+      var k = b.dataset.choice;
+      if (k === "cv") { R.shown.cv = true; log("click", LABEL.cv); }
+      else { var prev = R.answers.t1_choice; R.answers.t1_choice = k; log(prev ? "change choice" : "click", LABEL[k] + (prev && prev !== k ? " (was " + LABEL[prev] + ")" : "")); }
+      return render();
+    }
+    if (b.dataset.reveal) { var r = b.dataset.reveal; if (!R.shown[r]) { R.shown[r] = nowIso(); log("click", LABEL[r] + (R.answers.t2_submittedAt ? " (after saving an answer)" : " (before saving an answer)")); } return render(); }
+    if (b.dataset.scale) { answer(b.dataset.scale, +b.dataset.v); return render(); }
+    if (b.id === "dlMine") { saveCSV(R, "F3-walkthrough-my-answers.csv", $("csvMine"), b); return; }
+    if (b.id === "addNotice") {
+      var t = $("noticeText").value.trim(); if (!t) return;
+      R.comments.push({ t: nowIso(), sec: Math.round((Date.now() - stepStart) / 1000), screen: screenOf(R.step), text: t });
+      persist(true); return render();
+    }
+    if (b.id === "submitT2") {
+      R.answers.t2_submittedAt = nowIso();
+      R.answers.t2_recordSeenBeforeAnswer = !!R.shown.record;
+      log("save answer", "case record " + (R.shown.record ? "opened before" : "NOT opened before") + " answering");
+      return render();
+    }
+  });
+  $("zoom").addEventListener("click", function () { $("zoom").hidden = true; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("zoom").hidden) $("zoom").hidden = true; });
+  document.addEventListener("input", function (e) { var q = e.target.dataset && e.target.dataset.q; if (q) answer(q, e.target.value); });
+  document.addEventListener("keydown", function (e) { if (e.target.id === "noticeText" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("addNotice").click(); } });
+
+  /* ---------- CSV export ---------- */
+  function csvCell(v) { v = v == null ? "" : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function toCSV(r) {
+    var rows = [["type", "time_utc", "screen", "item", "value"]];
+    rows.push(["meta", r.startedAt || "", "", "finished", r.done ? "yes" : "no"]);
+    Object.keys(r.answers || {}).forEach(function (k) { rows.push(["answer", "", "", k, r.answers[k]]); });
+    (r.comments || []).forEach(function (c) { rows.push(["note", c.t, c.screen, "", c.text]); });
+    (r.events || []).forEach(function (x) { rows.push(["click", x.t, x.screen, x.action, x.detail]); });
+    return rows.map(function (row) { return row.map(csvCell).join(","); }).join("\r\n");
+  }
+  function saveCSV(r, filename, fbEl, btn) {
+    var csv = toCSV(r);
+    var label = btn.textContent;
+    function fallback() {
+      fbEl.hidden = false; fbEl.value = csv; fbEl.focus(); fbEl.select();
+      btn.textContent = "Copy the text below instead";
+      try { navigator.clipboard.writeText(csv).catch(function () {}); } catch (e) {}
+    }
+    var p = window.claude ? window.claude.use("downloads") : Promise.resolve(null);
+    p.then(function (dl) {
+      if (!dl) return fallback();
+      return dl.save({ filename: filename, data: "﻿" + csv }).then(function () { btn.textContent = "Downloaded"; setTimeout(function () { btn.textContent = label; }, 2500); }, fallback);
+    }, fallback);
+  }
+
+  /* ---------- results (owner only) ---------- */
+  var results = {}, names = {};
+  function renderResults() {
+    var ids = Object.keys(results);
+    if (!ids.length) { $("resultsView").innerHTML = '<section class="panel"><h2>Results</h2><p>No responses yet. Share this page with Maggie as a Contributor, then her answers appear here live.</p></section>'; return; }
+    $("resultsView").innerHTML = ids.map(function (id) {
+      var r = results[id], a = r.answers || {};
+      var who = names[id] || "Participant " + id.slice(0, 6);
+      var ev = (r.events || []).map(function (x) { return '<tr><td class="num">' + esc((x.t || "").slice(11, 19)) + '</td><td>' + esc(x.screen) + "</td><td>" + esc(x.action) + "</td><td>" + esc(x.detail) + "</td></tr>"; }).join("");
+      var cm = (r.comments || []).map(function (c) { return '<tr><td class="num">' + esc((c.t || "").slice(11, 19)) + "</td><td>" + esc(c.screen) + "</td><td>“" + esc(c.text) + "”</td></tr>"; }).join("");
+      var rows = [["Task 1 choice", LABEL[a.t1_choice]], ["Why", a.t1_why], ["Confident / unsure", a.t1_unsure], ["Missing before responsibility", a.t1_missing], ["Ease task 1 (1–7)", a.t1_ease],
+        ["Task 2 reason", a.t2_reason], ["Task 2 rule and version", a.t2_rule], ["Task 2 signer", a.t2_signer], ["Opened case record before answering", a.t2_submittedAt ? (a.t2_recordSeenBeforeAnswer ? "yes" : "no") : ""],
+        ["Sure it is the applied version (1–7)", a.t2_sure], ["Easiest / hardest", a.t2_hard], ["Missing for candidate or auditor", a.t2_missing], ["Ease task 2 (1–7)", a.t2_ease],
+        ["Most confusing or risky", a.c_confusing], ["Might approve unseen", a.c_unseen], ["Change first", a.c_change], ["Other", a.c_other]];
+      return '<section class="panel" data-pid="' + esc(id) + '"><div class="row" style="justify-content:space-between"><h2 style="margin:0">' + esc(who) + '</h2><span class="pill ' + (r.done ? "done" : "prog") + '">' + (r.done ? "Finished" : "In progress") + "</span></div>" +
+        '<p class="sub">Started ' + esc((r.startedAt || "").replace("T", " ").slice(0, 16)) + " UTC · last saved " + esc((r.updatedAt || "").replace("T", " ").slice(0, 16)) + " UTC</p>" +
+        "<h3>Answers</h3><dl class=\"ans\">" + rows.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1] == null || x[1] === "" ? "—" : x[1]) + "</dd>"; }).join("") + "</dl>" +
+        "<h3>Notes typed while working (quotes)</h3>" + (cm ? '<div class="tablewrap"><table><tr><th>Time</th><th>Screen</th><th>Note</th></tr>' + cm + "</table></div>" : '<p class="sub">None</p>') +
+        "<h3>Click path</h3>" + (ev ? '<div class="tablewrap"><table><tr><th>Time (UTC)</th><th>Screen</th><th>Action</th><th>Detail</th></tr>' + ev + "</table></div>" : '<p class="sub">None</p>') +
+        '<div class="row" style="margin-top:12px"><button class="btn" data-copy="' + esc(id) + '" type="button">Copy as text for the report</button><button class="btn" data-csv="' + esc(id) + '" type="button">Download CSV</button></div><textarea data-fallback="' + esc(id) + '" hidden readonly style="margin-top:8px"></textarea></section>';
+    }).join("");
+  }
+  function asText(id) {
+    var r = results[id], a = r.answers || {};
+    var out = ["F3 in-team walkthrough (#6), self-guided digital version", "Participant: " + (names[id] || id), "Started: " + r.startedAt + " · Finished: " + (r.done ? "yes" : "no"), "", "ANSWERS"];
+    Object.keys(a).forEach(function (k) { out.push(k + ": " + a[k]); });
+    out.push("", "NOTES (screen · quote)"); (r.comments || []).forEach(function (c) { out.push(c.t + " · " + c.screen + " · \"" + c.text + "\""); });
+    out.push("", "CLICK PATH"); (r.events || []).forEach(function (x) { out.push(x.t + " · " + x.screen + " · " + x.action + (x.detail ? " · " + x.detail : "")); });
+    return out.join("\n");
+  }
+  $("resultsView").addEventListener("click", function (e) {
+    var c = e.target.closest("[data-csv]");
+    if (c) { var cid = c.dataset.csv; saveCSV(results[cid], "F3-walkthrough-" + cid.slice(0, 8) + ".csv", document.querySelector('[data-fallback="' + CSS.escape(cid) + '"]'), c); return; }
+    var b = e.target.closest("[data-copy]"); if (!b) return;
+    var id = b.dataset.copy, txt = asText(id);
+    var fb = document.querySelector('[data-fallback="' + CSS.escape(id) + '"]');
+    function fallback() { fb.hidden = false; fb.value = txt; fb.focus(); fb.select(); b.textContent = "Select and copy the text below"; }
+    try { navigator.clipboard.writeText(txt).then(function () { b.textContent = "Copied"; }, fallback); } catch (err) { fallback(); }
+  });
+  function showTab(t) {
+    $("tabTest").setAttribute("aria-selected", t === "test"); $("tabResults").setAttribute("aria-selected", t === "results");
+    $("testView").hidden = t !== "test"; $("resultsView").hidden = t !== "results";
+  }
+  $("tabTest").addEventListener("click", function () { showTab("test"); });
+  $("tabResults").addEventListener("click", function () { showTab("results"); });
+
+  /* ---------- start ---------- */
+  render();
+  status("Connecting…");
+  Promise.all([window.claude ? window.claude.use("db") : null, window.claude ? window.claude.use("user") : null]).then(function (x) {
+    db = x[0]; user = x[1];
+    if (!db || !user) { status("Preview only: answers are not saved in this view."); setSaveNote("Sign in to claude.ai (use the Sign in button at the bottom of this page), then reload, before you start."); return; }
+    return Promise.all([user.id(), user.isOwner(), user.can("data.write")]).then(function (y) {
+      myId = y[0]; owner = !!y[1];
+      if (!myId) { status("Sign in to save your answers."); setSaveNote("Sign in to claude.ai, then reload this page, before you start."); return; }
+      ref = db.doc("responses/" + myId);
+      canSave = y[2] !== false;
+      if (!canSave) { status("You can look through the test, but your access level can't save answers. Ask Alexis for Contributor access."); setSaveNote("Your access level can't save answers. Ask Alexis for Contributor access before you continue."); }
+      ref.get().then(function (snap) {
+        if (snap.exists) { var d = snap.data(); if (d && d.events) { R = Object.assign(blank(), d); render(); status("Welcome back: continuing where you left off."); return; } }
+        status(canSave ? "Your answers save automatically." : $("status").textContent);
+      }, function () { status("Couldn't load earlier answers."); });
+      if (owner) {
+        $("tabs").hidden = false; renderResults();
+        var loading = setTimeout(function () { if (!Object.keys(results).length) $("resultsView").insertAdjacentHTML("afterbegin", '<p class="warnbox">Results can\'t be reached yet. They will appear when the connection returns.</p>'); }, 10000);
+        db.collection("responses").onSnapshot(function (qs) {
+          if (!qs.metadata || !qs.metadata.fromCache) clearTimeout(loading);
+          results = {}; qs.docs.forEach(function (d) { results[d.id] = d.data(); });
+          var ids = Object.keys(results);
+          (ids.length ? user.profiles(ids) : Promise.resolve({})).then(function (ps) { names = {}; ids.forEach(function (i) { names[i] = (ps && ps[i] && ps[i].name) || ""; }); renderResults(); }, function () { renderResults(); });
+        }, function () { clearTimeout(loading); $("resultsView").insertAdjacentHTML("afterbegin", '<p class="warnbox">Results stopped updating. Reopen the page to see new answers.</p>'); });
+      }
+    });
+  });
+})();
+</script>
