@@ -67,3 +67,49 @@ The test data had not been used when these changes were made.
 - 40 changes on 14 steps of one slice say little about other processes.
 - The changes are synthetic, and one author wrote changes, descriptions and labels, so they may fit each other too well.
 - It does not measure whether people trust or check the proposals.
+
+## Added after the pilot (27 Nov 2026)
+
+Written after the pilot result on `test` (see `RESULTS.md`), before any of the methods below were run. Everything above, and the pilot result, stays as it is.
+
+### Why
+
+- In the pilot, one `choice` question over all steps often found the main step of a change but missed the second one. Each policy already lists the steps it applies to (`applies_to` in `policies/`). Asking first which policy a change is about, and then proposing that policy's steps, may keep the main step and bring the second one along.
+- Keyword search misses changes written in other words than the step descriptions. Sentence embeddings compare meaning instead of shared words.
+
+### What was looked at before writing this
+
+Claude checked how the labels relate to the policies' step lists, on `dev` and also on `test`. In 9 of the 10 `dev` changes and 26 of the 30 `test` changes, all affected steps fall within the list of one policy. Because `test` was looked at, the result of "Laya, policy first" on t01–t30 is exploratory, not a clean test. A clean test needs new changes (see "Still open").
+
+### New methods
+
+| Method | What it does |
+|---|---|
+| Laya, policy first | One Laya `choice` question, "Which policy is this change about?", over the 6 policies, each described by its title and summary. It proposes the most likely policy, and any other policy at or above the threshold, with all the steps in their `applies_to`. |
+| Embeddings | Turns the change and each step (name and description) into vectors with the small open model `sentence-transformers/all-MiniLM-L6-v2`, run locally, and proposes every step whose cosine similarity is at or above the threshold. |
+
+Fixed before running:
+
+- One question wording per method, as above. No wordings are tried on `dev`.
+- Thresholds follow the rule above: the strictest one that reaches a recall of at least 0.90 on `dev`. They are frozen in `results/frozen-after-pilot.json`, with the model versions, before `test` is run once.
+- "Laya, policy first" has no fallback. Four steps are in no policy's list (`g_knock`, `g_invite`, `t_notify`, `t_rebase`), so this method can never propose them. The report counts how many affected steps are lost this way, because it also shows where the policies do not cover the process.
+
+### Answer key
+
+- On `test`, the main answer key is the one settled in issue #25: one team member labels t01–t30 blind, and two team members settle the cells where those labels and Claude's differ. This replaces step 1 of "Status of this run".
+- Every method is scored against that key: flag everything, keyword search, the pilot's Laya, the two new methods and the person baseline (issue #7). Scores against Claude's labels are reported next to them, so the pilot stays comparable.
+- `dev` keeps Claude's labels, so the thresholds are chosen on those.
+
+### What counts as better
+
+The rules in "What counts as better" above apply to each new method against keyword search, including the usability limits (recall at least 0.80, at most 7 steps per change). With 30 changes the intervals stay wide, so a difference that falls inside both intervals is reported as no clear difference. The person baseline is reported with its time per change, next to the methods.
+
+### Order
+
+1. The team confirms this section in issue #26, before any run.
+2. Run both new methods on `dev` and freeze the thresholds.
+3. Once #25 is done, run both new methods once on `test`, score every method against the new answer key, and add the result to `RESULTS.md`.
+
+### Still open
+
+- A clean test of "Laya, policy first" needs 10 to 15 new changes, written by a team member without looking at `policies/`, and labelled by another team member.
