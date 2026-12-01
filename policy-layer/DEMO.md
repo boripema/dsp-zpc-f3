@@ -56,7 +56,7 @@ The section mix-up (S3 said scoring 2.1) was in the paper screen, not the record
 
 Run section 5 before the call. Keep two windows open: this repository on GitHub and a terminal in `policy-layer/`. Paprika 0.13.2's README describes an API, not a web app, so the evidence of the run is the report it produced.
 
-Order follows who grades: Tom and Andrea value the implementation in Paprika, so it comes first. The policy waterfall and the Laya test, which Maarten valued, build on it.
+The implementation in Paprika comes first. The policy waterfall and the Laya test build on it.
 
 | Time | What to show | What to say |
 |---|---|---|
