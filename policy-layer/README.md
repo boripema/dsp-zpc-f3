@@ -49,12 +49,12 @@ Example case records are in [results/cases/](results/cases/). The timed test wit
 
 **[impact/RESULTS.md](impact/RESULTS.md)** has the model test. Laya, used as it comes, is not usable for proposing affected steps: it proposes 10.3 of 14 steps per change. This is a pilot on draft labels.
 
-The tests: 67 unit tests, and 14 faults put in on purpose were all caught.
+The tests: 84 unit tests that need no Paprika, run on GitHub for every change to this folder. They include the case record after the walkthrough and a tampering test (see [DEMO.md](DEMO.md)). 14 faults put in on purpose were all caught.
 
 ## What this does not do yet
 
 - **Sign-off identity is not verified.** Anyone who can post to the console channel can claim to be a recruiter. Real accountability needs a login, or Cyberdune's Teams identity.
-- **The trail can be forged by someone with that access.** A wrong entry is caught, but a well-made false one would pass. Paprika's own history cannot tell who wrote the data in an event.
+- **The trail can be forged by someone with that access.** A wrong entry is caught, but a well-made false one would pass. Paprika's own history cannot tell who wrote the data in an event. The tampering test shows 5 changes caught and 5 missed, among them another signer's name, a moved sign-off time and a changed score ([DEMO.md](DEMO.md), section 2).
 - **The name is still stored.** Screening does not receive it and the simulated review view hides it, but it stays in the case file and in the application event in Paprika.
 - **There is no review screen.** The console is code that builds events. `name_shown` records what the policy says the screen would show.
 - **A recheck only works on the rejection path.** An invitation or a sent letter is not reopened.
