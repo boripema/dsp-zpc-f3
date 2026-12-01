@@ -1,6 +1,6 @@
 # Demo: a policy change, from Maarten's question to the case record
 
-One story for the stakeholder call: **a policy changes, the system shows which steps it reaches, holds the case that must not go out, and the case record proves which version applied.** Written 1–2 Dec 2026. Sources are named in each row. Nothing here is from the summary pages alone.
+One story for the stakeholder call, on top of the hiring process running in Paprika: **a policy changes, the system shows which steps it reaches, holds the case that must not go out, and the case record proves which version applied.** Written 1–2 Dec 2026. Sources are named in each row. Nothing here is from the summary pages alone.
 
 ## 1. Trace table: what Maarten asked for, and where it is in the code
 
@@ -56,14 +56,17 @@ The section mix-up (S3 said scoring 2.1) was in the paper screen, not the record
 
 Run section 5 before the call. Keep two windows open: this repository on GitHub and a terminal in `policy-layer/`. Paprika 0.13.2's README describes an API, not a web app, so the evidence of the run is the report it produced.
 
+Order follows who grades: Tom and Andrea value the implementation in Paprika, so it comes first. The policy waterfall and the Laya test, which Maarten valued, build on it.
+
 | Time | What to show | What to say |
 |---|---|---|
-| 0:00–1:00 | Maarten's quote: "It has to be linkable, otherwise it isn't provable." | We took your first step literally: one simple process, and how a policy reaches its execution. |
-| 1:00–2:30 | `policies/rejection-communication/v2.json` and `python3 -m policy_layer coverage` | A policy is a versioned object with an owner, a source section, the steps it covers and what happens to running cases. Point at the four steps that follow no policy. |
-| 2:30–4:30 | `curl http://localhost:3100/readyz` to show Paprika is up, then `results/scenarios.md`, sections 2 and 3, from this morning's run. | v3 was published while c02 waited for sign-off. No new process version. The open case was reported as behind. The next case used v3. 35 expectations, 0 failed, on Paprika 0.13.2. |
-| 4:30–5:30 | `results/scenarios.md`, section 4 (recheck), and section 5 (no sign-off) | When a change must reach running cases, the gate stops the rejection and screening restarts. Without a named sign-off, the letter is held and the recruiter is told. |
-| 5:30–8:00 | Run `python3 experiments/offline_case.py` live and walk through the record | This is the record a reviewer opens when a candidate objects. Each line answers something our walkthrough reviewer could not find (section 3). Say that this replay runs the same code without Paprika. |
-| 8:00–9:30 | Section 2, the tampering table | What it catches, and what it cannot prove. Ask: which of the five misses matters most for Cyberdune's attestation? |
+| 0:00–0:45 | The hiring slice as a process: `process/slice.bpmn` (14 work steps, 5 message events for the people, 2 timers) | Our hiring process from application to letter, as a BPMN model that Paprika runs. Rules are not in the model. |
+| 0:45–2:30 | `curl http://localhost:3100/readyz`, then `results/scenarios.md` section 1 from this morning's run | Paprika runs every case: agents through Paprika's external runner (`/execute`, `/decide`), people through events from a recruiter console. Eight candidates end to end with the same scores and decisions as our September prototype, including an escalated case (c07) and a contested rejection upheld by an independent reviewer (c04). |
+| 2:30–3:30 | `results/scenarios.md` section 5 (no sign-off) | An agent cannot send a rejection on its own: the release gate holds the letter and Paprika routes the case back to a person. In September this deadlocked; now it completes. |
+| 3:30–5:30 | `policies/rejection-communication/v2.json`, `python3 -m policy_layer coverage`, then `results/scenarios.md` sections 2–4 | The policy waterfall. A policy is a versioned object outside the process with an owner, source and steps. A new version reaches every step it covers in the next run without a new process version. A running case keeps its version or is rechecked at the gate. Point at the four steps that follow no policy. |
+| 5:30–7:00 | Run `python3 experiments/offline_case.py` live | The record a reviewer opens when a candidate objects: threshold, evidence per score, the version that applied and why, objection days, who signed and when. Each line answers something our walkthrough reviewer could not find (section 3). Say that this replay runs the same code without Paprika. |
+| 7:00–8:30 | `impact/RESULTS.md` and the Deliverable 2 results table | Testing Laya: can a model find which steps a policy change affects? It finds more than a person with the step list, but asks a reviewer to check 10 of 14 steps per change against 1.2. Under our own rules it does not beat the person, so the prototype keeps explicit links. Two cheaper methods are planned in #26. |
+| 8:30–9:30 | Section 2, the tampering table | What the record catches, and what it cannot prove. Ask: which of the five misses matters most for Cyberdune's attestation? |
 | 9:30–10:00 | Section 1, the row "listen for which policies exist" | Ask: where do Cyberdune's real policies live today, so we can connect to that source next? |
 
 **Fallbacks:** if the Paprika stack fails, show the recording from section 5 and the committed `results/scenarios.md`. If the laptop fails, `results/cases/c02-offline-replay.md` on GitHub shows the record.
