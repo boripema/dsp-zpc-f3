@@ -1,10 +1,22 @@
 # Case record: c02
 
 **Outcome:** rejected, letter sent
-**Decided by:** recruiter:A. Jansen
-**Policy set:** snap-e4bb1781e534
+**Decided by:** recruiter:A. Jansen on 07 Dec 2026, 16:51 UTC
+**Policy set:** snap-a291985d4043
 
 **Reasons given to the candidate:** domain: 0 points; skills: 0 points
+
+**Objection:** 28 days, until 04 Jan 2027, 16:51 UTC (rejection-communication v2, section 6.1).
+
+## Score and threshold
+
+**Score:** 6 of 100. Invite at 70 or more, reject below 40, a recruiter reviews in between (escalation-rules v1, section 3.1).
+
+| Criterion | Points | What screening read from the CV | Rule (scoring-criteria v1, section 2.2) |
+|---|---|---|---|
+| domain | 0 | hospitality | 20 points if one of: finance, public sector, retail |
+| experience | 6 | 1 year | up to 30 points, full at 5 years |
+| skills | 0 | 0 of 5 listed skills: none | up to 50 points, by share of: sql, python, dashboarding, statistics, stakeholder communication |
 
 ## Which policies applied, and where they are kept
 
@@ -19,18 +31,18 @@
 
 ## What happened, step by step
 
-| # | Step | Done by | Route | Policies |
-|---|---|---|---|---|
-| 1 | Parse CV and extract evidence | Screening agent |  | non-bias v2, scoring-criteria v1 |
-| 2 | D3 Check knock-out criteria | Screening agent |  | knockout-criteria v2 |
-| 3 | Meets knock-out criteria? | Screening agent | knockout_pass | none |
-| 4 | D4 Score against weighted criteria | Screening agent |  | scoring-criteria v1 |
-| 5 | D5 Clear case or escalate? | Screening agent | clear_case | escalation-rules v1 |
-| 6 | D7 Recruiter signs off | recruiter:A. Jansen |  | human-sign-off v1, non-bias v2 |
-| 7 | Invite to interview? | Case router | reject | none |
-| 8 | D11 Draft rejection with reasons | Communication agent |  | rejection-communication v2 |
-| 9 | Release gate | Case router | release | human-sign-off v1 |
-| 10 | Send rejection | Communication agent |  | rejection-communication v2 |
+| # | Step | Done by | When | Route | Policies |
+|---|---|---|---|---|---|
+| 1 | Parse CV and extract evidence | Screening agent | 07 Dec 2026, 16:51 UTC |  | non-bias v2, scoring-criteria v1 |
+| 2 | D3 Check knock-out criteria | Screening agent | 07 Dec 2026, 16:51 UTC |  | knockout-criteria v2 |
+| 3 | Meets knock-out criteria? | Screening agent | 07 Dec 2026, 16:51 UTC | knockout_pass | none |
+| 4 | D4 Score against weighted criteria | Screening agent | 07 Dec 2026, 16:51 UTC |  | scoring-criteria v1 |
+| 5 | D5 Clear case or escalate? | Screening agent | 07 Dec 2026, 16:51 UTC | clear_case | escalation-rules v1 |
+| 6 | D7 Recruiter signs off | recruiter:A. Jansen | 07 Dec 2026, 16:51 UTC |  | human-sign-off v1, non-bias v2 |
+| 7 | Invite to interview? | Case router | 07 Dec 2026, 16:51 UTC | reject | none |
+| 8 | D11 Draft rejection with reasons | Communication agent | 07 Dec 2026, 16:51 UTC |  | rejection-communication v2 |
+| 9 | Release gate | Case router | 07 Dec 2026, 16:51 UTC | release | human-sign-off v1 |
+| 10 | Send rejection | Communication agent | 07 Dec 2026, 16:51 UTC |  | rejection-communication v2 |
 
 ## Checks
 

@@ -1,10 +1,12 @@
 # Case record: c04
 
 **Outcome:** rejected, contested, upheld by reviewer:B. de Boer
-**Decided by:** recruiter:A. Jansen
+**Decided by:** recruiter:A. Jansen on 07 Dec 2026, 16:51 UTC
 **Policy set:** snap-17e91de6e281
 
 **Reasons given to the candidate:** no EU work permit (hard requirement)
+
+**Objection:** 14 days, until 21 Dec 2026, 16:51 UTC (rejection-communication v1, section 6.1).
 
 ## Which policies applied, and where they are kept
 
@@ -18,17 +20,17 @@
 
 ## What happened, step by step
 
-| # | Step | Done by | Route | Policies |
-|---|---|---|---|---|
-| 1 | Parse CV and extract evidence | Screening agent |  | non-bias v1, scoring-criteria v1 |
-| 2 | D3 Check knock-out criteria | Screening agent |  | knockout-criteria v1 |
-| 3 | Meets knock-out criteria? | Screening agent | knockout_fail | none |
-| 4 | D7 Recruiter signs off | recruiter:A. Jansen |  | human-sign-off v1, non-bias v1 |
-| 5 | Invite to interview? | Case router | reject | none |
-| 6 | D11 Draft rejection with reasons | Communication agent |  | rejection-communication v1 |
-| 7 | Release gate | Case router | release | human-sign-off v1 |
-| 8 | Send rejection | Communication agent |  | rejection-communication v1 |
-| 9 | D12 Independent reviewer decides | reviewer:B. de Boer |  | human-sign-off v1, non-bias v1 |
+| # | Step | Done by | When | Route | Policies |
+|---|---|---|---|---|---|
+| 1 | Parse CV and extract evidence | Screening agent | 07 Dec 2026, 16:51 UTC |  | non-bias v1, scoring-criteria v1 |
+| 2 | D3 Check knock-out criteria | Screening agent | 07 Dec 2026, 16:51 UTC |  | knockout-criteria v1 |
+| 3 | Meets knock-out criteria? | Screening agent | 07 Dec 2026, 16:51 UTC | knockout_fail | none |
+| 4 | D7 Recruiter signs off | recruiter:A. Jansen | 07 Dec 2026, 16:51 UTC |  | human-sign-off v1, non-bias v1 |
+| 5 | Invite to interview? | Case router | 07 Dec 2026, 16:51 UTC | reject | none |
+| 6 | D11 Draft rejection with reasons | Communication agent | 07 Dec 2026, 16:51 UTC |  | rejection-communication v1 |
+| 7 | Release gate | Case router | 07 Dec 2026, 16:51 UTC | release | human-sign-off v1 |
+| 8 | Send rejection | Communication agent | 07 Dec 2026, 16:51 UTC |  | rejection-communication v1 |
+| 9 | D12 Independent reviewer decides | reviewer:B. de Boer | 07 Dec 2026, 16:51 UTC |  | human-sign-off v1, non-bias v1 |
 
 ## Checks
 
