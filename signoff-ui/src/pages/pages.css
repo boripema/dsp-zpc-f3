@@ -1,0 +1,298 @@
+/* The screens that are an index for now: decision records, policies, a case. Same head as the queue, no band. */
+
+.pg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cs-5);
+}
+
+.pg-head {
+  padding: var(--cs-5) var(--cs-6);
+  background: var(--cs-surface-2);
+  border-radius: var(--cs-radius-outer);
+}
+
+.pg-back {
+  margin: 0 0 var(--cs-2);
+  font-size: 0.8125rem;
+}
+
+.pg-head__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--cs-1) var(--cs-3);
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.pg-head__figure {
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.pg-head__figure.cs-mono {
+  font-size: 2.5rem;
+  letter-spacing: -0.03em;
+}
+
+.pg-head__words {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.pg-head__lede {
+  margin: var(--cs-2) 0 0;
+  max-width: 72ch;
+  color: var(--cs-text-2);
+  font-size: 0.9375rem;
+}
+
+/* The same box as the queue's list: what does the same job looks the same. */
+.pg-box {
+  background: var(--cs-surface-1);
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-outer);
+  overflow-x: auto;
+}
+
+.pg-box table {
+  min-width: 720px;
+}
+
+.pg-id {
+  color: var(--cs-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--cs-line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.pg-title {
+  font-weight: 500;
+}
+
+/* A person's name is set in ink, here as everywhere. */
+.pg-person {
+  color: var(--cs-ink);
+  font-weight: 620;
+}
+
+.pg-sub {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.pg-versions {
+  display: block;
+  max-width: 56ch;
+}
+
+.pg-facts {
+  display: grid;
+  gap: var(--cs-4);
+  margin: 0;
+  padding: var(--cs-5) var(--cs-6);
+  background: var(--cs-surface-1);
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-outer);
+}
+
+.pg-facts dt {
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+}
+
+.pg-facts dd {
+  margin: 2px 0 0;
+}
+
+.pg-set {
+  display: grid;
+  gap: var(--cs-1);
+  margin: var(--cs-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pg-set li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--cs-2);
+}
+
+.pg-pending {
+  margin: 0;
+  max-width: 88ch;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .pg-head,
+  .pg-facts {
+    padding: var(--cs-4);
+  }
+
+  .pg-head__figure {
+    font-size: 2.75rem;
+  }
+
+  .pg-head__words {
+    font-size: 1.25rem;
+  }
+}
+
+.pg-moved {
+  display: block;
+}
+
+/* ── A section on an index or explanation screen ────────────── */
+
+.pg-sec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cs-2);
+}
+
+.pg-sec__title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.pg-sec__lede,
+.pg-about p,
+.pg-list {
+  margin: 0;
+  max-width: 84ch;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.pg-sec__lede {
+  color: var(--cs-text-2);
+}
+
+.pg-about {
+  padding: var(--cs-4) var(--cs-5) var(--cs-5);
+  background: var(--cs-surface-1);
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-outer);
+}
+
+.pg-list {
+  display: grid;
+  gap: var(--cs-2);
+  padding: 0;
+  list-style: none;
+}
+
+.pg-list li {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.pg-problem {
+  display: block;
+  color: var(--cs-neg);
+  font-weight: 600;
+}
+
+/* ── The policy library ─────────────────────────────────────── */
+
+.pl-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-1) var(--cs-5);
+  padding-inline: var(--cs-2);
+  font-size: 0.875rem;
+}
+
+.pl-index a {
+  padding-block: 4px;
+  color: var(--cs-text);
+  text-decoration: underline;
+  text-decoration-color: var(--cs-line-strong);
+  text-underline-offset: 3px;
+}
+
+.pl {
+  scroll-margin-top: 110px;
+}
+
+.pl__summary {
+  margin: 0;
+  max-width: 84ch;
+  color: var(--cs-text-2);
+  font-size: 0.9375rem;
+}
+
+.pl__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--cs-4) var(--cs-6);
+  margin: var(--cs-1) 0 var(--cs-2);
+  padding-block: var(--cs-3);
+  border-block: 1px solid var(--cs-line);
+  font-size: 0.875rem;
+}
+
+.pl__facts dt {
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+}
+
+.pl__facts dd {
+  margin: 2px 0 0;
+  font-size: inherit;
+  line-height: 1.5;
+}
+
+.pl__facts a {
+  color: var(--cs-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pl__governs {
+  grid-column: 1 / -1;
+}
+
+.pl__v {
+  font-weight: 600;
+}
+
+/* A stacking sheet in the same box as the queue's list. */
+.pg-sheet {
+  padding: var(--cs-3) var(--cs-5) var(--cs-4);
+  background: var(--cs-surface-1);
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-outer);
+}
+
+@media (max-width: 760px) {
+  .pg-sheet {
+    padding: var(--cs-4);
+  }
+}
+
+.pl-common {
+  margin: 0;
+  max-width: 96ch;
+  padding-inline: var(--cs-2);
+  color: var(--cs-text-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}

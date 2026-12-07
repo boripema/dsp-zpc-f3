@@ -1,0 +1,79 @@
+/*
+ * The Astryx theme for Countersign: Astryx's own token names, pointed at the brand tokens.
+ * Astryx keeps its styles in the layers reset, astryx-base and astryx-theme; this file is not in a layer,
+ * so it wins over all three without !important. Change a colour in tokens.css, not here.
+ */
+
+[data-astryx-theme] {
+  /* Surfaces */
+  --color-background-body: var(--cs-ground);
+  --color-background-surface: var(--cs-surface-1);
+  --color-background-card: var(--cs-surface-1);
+  --color-background-popover: light-dark(#ffffff, #1b202e);
+  --color-background-muted: var(--cs-surface-2);
+  --color-skeleton: var(--cs-surface-3);
+  --color-neutral: color-mix(in srgb, var(--cs-text) 7%, transparent);
+  --color-overlay-hover: color-mix(in srgb, var(--cs-text) 5%, transparent);
+  --color-overlay-pressed: color-mix(in srgb, var(--cs-text) 10%, transparent);
+  --color-tint-hover: var(--cs-text);
+
+  /* Text and icons */
+  --color-text-primary: var(--cs-text);
+  --color-text-secondary: var(--cs-text-2);
+  --color-text-disabled: var(--cs-text-3);
+  --color-icon-primary: var(--cs-text);
+  --color-icon-secondary: var(--cs-text-2);
+  --color-icon-disabled: var(--cs-text-3);
+
+  /* Lines */
+  --color-border: var(--cs-line);
+  --color-border-emphasized: var(--cs-line-control);
+
+  /* The accent is ink: a person */
+  --color-accent: var(--cs-ink);
+  --color-accent-muted: var(--cs-ink-soft);
+  --color-text-accent: var(--cs-ink);
+  --color-icon-accent: var(--cs-ink);
+  --color-on-accent: var(--cs-on-ink);
+
+  /* Info is ink too: there is no second blue */
+  --color-info: var(--cs-ink);
+  --color-info-muted: var(--cs-ink-soft);
+  --color-on-info: var(--cs-on-ink);
+  --color-text-info: var(--cs-ink);
+  --color-on-info-muted: var(--cs-text);
+
+  /* Warning is the mark: a version that moved */
+  --color-warning: var(--cs-mark-strong);
+  --color-warning-muted: var(--cs-mark);
+  --color-on-warning: light-dark(#111828, #0b0e17);
+  --color-text-warning: var(--cs-mark-text);
+  --color-on-warning-muted: var(--cs-text);
+
+  /* Checks */
+  --color-success: var(--cs-pos);
+  --color-success-muted: var(--cs-pos-soft);
+  --color-on-success: var(--cs-on-ink);
+  --color-text-success: var(--cs-pos);
+  --color-on-success-muted: var(--cs-text);
+  --color-error: var(--cs-neg);
+  --color-error-muted: var(--cs-neg-soft);
+  --color-on-error: var(--cs-on-ink);
+  --color-text-error: var(--cs-neg);
+  --color-on-error-muted: var(--cs-text);
+
+  /* State rings follow the ink */
+  --shadow-inset-hover: inset 0 0 0 2px color-mix(in srgb, var(--cs-ink) 30%, transparent);
+  --shadow-inset-selected: inset 0 0 0 2px color-mix(in srgb, var(--cs-ink) 55%, transparent);
+
+  /* Type */
+  --font-family-body: var(--cs-font-sans);
+  --font-family-heading: var(--cs-font-sans);
+  --font-family-code: var(--cs-font-mono);
+
+  /* Shape */
+  --radius-inner: var(--cs-radius-inner);
+  --radius-element: var(--cs-radius);
+  --radius-container: var(--cs-radius-outer);
+  --radius-page: var(--cs-radius-outer);
+}

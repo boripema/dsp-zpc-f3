@@ -1,0 +1,89 @@
+/*
+ * Countersign: brand tokens. One declaration per token, light and dark together.
+ * Everything else (the Astryx theme, the frame, the screens) reads from here. See DESIGN.md.
+ *
+ * Two colours carry meaning, and nothing else is coloured:
+ *   ink   a person: who signs, what a person must look at, the one main action
+ *   mark  a version that moved: what changed in a policy since the case started
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Ground and surfaces: white paper, tinted a little towards the ink. Three levels, no more. */
+  --cs-ground: light-dark(#f9fafd, #0b0e17);
+  --cs-surface-1: light-dark(#ffffff, #121722);
+  --cs-surface-2: light-dark(#f1f3fa, #1b202e);
+  --cs-surface-3: light-dark(#e5e9f3, #262c3c);
+
+  /* Lines. `control` is the edge of something you can type in or press: 3:1 against the surface. */
+  --cs-line: light-dark(#dce0e8, #282e3b);
+  --cs-line-strong: light-dark(#b8becb, #464d5e);
+  --cs-line-control: light-dark(#7a8090, #7a808e);
+
+  /* Text. `text-3` is for placeholders and disabled words only: it does not reach 4.5:1 in light. */
+  --cs-text: light-dark(#111828, #eceef4);
+  --cs-text-2: light-dark(#50586c, #a8aebc);
+  --cs-text-3: light-dark(#7a8090, #7a808e);
+
+  /* Ink: a person. */
+  --cs-ink: light-dark(#243ac6, #98b5ff);
+  --cs-ink-hover: light-dark(#1b2aaa, #b1c9ff);
+  --cs-on-ink: light-dark(#ffffff, #0b0e17);
+  --cs-ink-soft: light-dark(#e8f0ff, #1b274d);
+  --cs-ink-line: light-dark(#bdd0ff, #364b8c);
+
+  /* Mark: a version that moved. `mark` is a ground for words, `mark-text` is for words on the page. */
+  --cs-mark: light-dark(#f9f382, #433f03);
+  --cs-mark-strong: light-dark(#dbc70d, #e3d53a);
+  --cs-mark-text: light-dark(#594d00, #ede361);
+
+  /* Checks, in the record and the policy library: muted, and never without a word next to them. */
+  --cs-pos: light-dark(#216b3c, #7fd497);
+  --cs-pos-soft: light-dark(#dcf7e2, #16321f);
+  --cs-neg: light-dark(#ae2d2f, #fb9890);
+  --cs-neg-soft: light-dark(#ffe9e6, #47211e);
+
+  /* Type: one family in two widths. Sans is what the interface says, mono is what the record says. */
+  --cs-font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cs-font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Shape. Inner radius = outer radius minus padding, never under 4px. */
+  --cs-radius-inner: 4px;
+  --cs-radius: 6px;
+  --cs-radius-outer: 10px;
+
+  /* Space, on a 4px step. The gap grows with the level of the group. */
+  --cs-1: 4px;
+  --cs-2: 8px;
+  --cs-3: 12px;
+  --cs-4: 16px;
+  --cs-5: 24px;
+  --cs-6: 32px;
+  --cs-7: 48px;
+  --cs-8: 64px;
+
+  /* The page: one measure for the frame and every screen, so nothing shifts between routes. */
+  --cs-page: 1400px;
+  --cs-gutter: clamp(16px, 4vw, 40px);
+
+  /* Motion: only to show what moved, and short. `glide` is for things that follow the pointer. */
+  --cs-fast: 120ms;
+  --cs-glide: 180ms;
+  --cs-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cs-fast: 0ms;
+    --cs-glide: 0ms;
+  }
+}

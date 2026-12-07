@@ -1,0 +1,139 @@
+/* Global: the ground, the two type voices, focus, and how a new screen arrives. */
+
+html {
+  background: var(--cs-ground);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--cs-ground);
+  color: var(--cs-text);
+  font-family: var(--cs-font-sans);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* What the record says, to the letter: case numbers, versions, sections, file names. */
+.cs-mono {
+  font-family: var(--cs-font-mono);
+  font-size: 0.93em;
+  letter-spacing: -0.01em;
+  font-variant-ligatures: none;
+}
+
+/* Figures that are compared down a column. */
+.cs-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* For people who do not see the screen. */
+.cs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A version that moved: "v2 → v3", marked. */
+.cs-moved {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The name is sealed: said in words, with the policy version that seals it. */
+.cs-seal__by {
+  display: block;
+  margin-block-start: 1px;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* A person is set in ink; an agent or the system in plain text. */
+.cs-who--person .cs-who__name {
+  color: var(--cs-ink);
+  font-weight: 620;
+}
+
+.cs-who__role {
+  color: var(--cs-text-2);
+}
+
+/* The mark: what changed. A flat ground behind the words, as a marker leaves it. */
+mark {
+  background: var(--cs-mark);
+  color: var(--cs-text);
+  border-radius: 2px;
+  padding: 0.05em 0.3em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+s {
+  color: var(--cs-text-2);
+  text-decoration-thickness: 1px;
+}
+
+::selection {
+  background: var(--cs-ink-soft);
+  color: var(--cs-text);
+}
+
+/* Focus for our own links. Astryx components bring their own ring, in the same ink. */
+a:not([class*="astryx-"]):focus-visible {
+  outline: 2px solid var(--cs-ink);
+  outline-offset: 2px;
+  border-radius: var(--cs-radius-inner);
+}
+
+/* The heading that takes the focus when a screen changes is not something you can press: no ring. */
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* A new screen is seen arriving: a short cross-fade, and the case number travels from its row to its page. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: var(--cs-ease);
+}
+
+::view-transition-group(*) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--cs-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* A policy named on a screen is a way into the library. */
+a.cs-cite {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--cs-line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a.cs-cite:hover {
+  text-decoration-color: currentColor;
+}

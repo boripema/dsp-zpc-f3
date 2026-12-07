@@ -1,0 +1,3947 @@
+{
+ "meta": {
+  "source": "Offline replay of the F3 policy layer: the real runner, console and record code, without Paprika.",
+  "synthetic": "All candidates, policies and decisions are synthetic.",
+  "vacancy": "Data analyst",
+  "recruiter": "recruiter:A. Jansen",
+  "now": "2026-11-05T11:38:00+00:00",
+  "generated_by": "policy-layer/experiments/export_snapshot.py",
+  "added_cases": [
+   "c09"
+  ],
+  "added_note": "Not one of the eight candidates of the PAPRIKA run. A ninth synthetic CV, added for the review task and written so that screening misses skills. The score and route are what the policy layer makes of this CV."
+ },
+ "tampered_records": [
+  {
+   "id": "c02-signer-removed",
+   "status": "decided",
+   "arrived_at": "2026-11-05T09:18:00+00:00",
+   "last_step_at": "2026-11-05T11:13:00+00:00",
+   "name_hidden": true,
+   "sealed_fields": [
+    "name"
+   ],
+   "non_bias": {
+    "id": "non-bias",
+    "version": 2,
+    "title": "Non-bias in screening and review",
+    "section": "4.1"
+   },
+   "cv": {
+    "work_permit": true,
+    "education_level": "hbo",
+    "languages": [
+     "Dutch"
+    ],
+    "skills": [
+     "Excel"
+    ],
+    "years_experience": 1,
+    "domain": "hospitality"
+   },
+   "evidence": {
+    "work_permit": true,
+    "education": "hbo",
+    "languages": [
+     "Dutch"
+    ],
+    "skills_found": [],
+    "years_experience": 1,
+    "domain": "hospitality"
+   },
+   "missing_fields": [],
+   "added_for_test": false,
+   "source_note": null,
+   "knockout": {
+    "passed": true,
+    "failed_criteria": [],
+    "rows": [
+     {
+      "rule": "work_permit_required",
+      "requires": "an EU work permit",
+      "cv_field": "work_permit",
+      "evidence_field": "work_permit",
+      "read": "yes",
+      "passed": true
+     },
+     {
+      "rule": "min_education",
+      "requires": "education at mbo level or higher",
+      "cv_field": "education_level",
+      "evidence_field": "education",
+      "read": "hbo",
+      "passed": true
+     },
+     {
+      "rule": "languages_any",
+      "requires": "one of: Dutch, English",
+      "cv_field": "languages",
+      "evidence_field": "languages",
+      "read": "Dutch",
+      "passed": true
+     }
+    ],
+    "rules": {
+     "work_permit_required": true,
+     "min_education": "mbo",
+     "languages_any": [
+      "Dutch",
+      "English"
+     ]
+    },
+    "policy": {
+     "id": "knockout-criteria",
+     "version": 2,
+     "title": "Knock-out criteria for the data analyst vacancy",
+     "section": "2.1"
+    }
+   },
+   "score": 6.0,
+   "confidence": "high",
+   "score_rows": [
+    {
+     "criterion": "skills",
+     "points": 0.0,
+     "max_points": 50.0,
+     "read": "0 of 5 listed skills: none",
+     "rule": "up to 50 points, by share of: sql, python, dashboarding, statistics, stakeholder communication",
+     "cv_field": "skills",
+     "evidence_field": "skills_found",
+     "cv_value": [
+      "Excel"
+     ],
+     "counted": [],
+     "not_counted": [
+      "Excel"
+     ],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "experience",
+     "points": 6.0,
+     "max_points": 30.0,
+     "read": "1 year",
+     "rule": "up to 30 points, full at 5 years",
+     "cv_field": "years_experience",
+     "evidence_field": "years_experience",
+     "cv_value": 1,
+     "counted": 1,
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "domain",
+     "points": 0.0,
+     "max_points": 20.0,
+     "read": "hospitality",
+     "rule": "20 points if one of: finance, public sector, retail",
+     "cv_field": "domain",
+     "evidence_field": "domain",
+     "cv_value": "hospitality",
+     "counted": null,
+     "not_counted": [
+      "hospitality"
+     ],
+     "evidence_missing": false
+    }
+   ],
+   "scoring_policy": {
+    "id": "scoring-criteria",
+    "version": 1,
+    "title": "Scoring criteria for the data analyst vacancy",
+    "section": "2.2"
+   },
+   "band": {
+    "invite_at": 70,
+    "reject_below": 40,
+    "policy": {
+     "id": "escalation-rules",
+     "version": 1,
+     "title": "When a case goes to a recruiter for review",
+     "section": "3.1"
+    }
+   },
+   "proposal": "reject",
+   "route": {
+    "kind": "clear",
+    "reason": "score 6 is outside the review band"
+   },
+   "policy_set": {
+    "id": "snap-5ccb8c7b1802",
+    "taken_at": "2026-11-05T09:18:00+00:00",
+    "policies": [
+     {
+      "id": "escalation-rules",
+      "version": 1
+     },
+     {
+      "id": "human-sign-off",
+      "version": 1
+     },
+     {
+      "id": "knockout-criteria",
+      "version": 2
+     },
+     {
+      "id": "non-bias",
+      "version": 2
+     },
+     {
+      "id": "rejection-communication",
+      "version": 2
+     },
+     {
+      "id": "scoring-criteria",
+      "version": 1
+     }
+    ]
+   },
+   "newer_versions": [
+    {
+     "id": "rejection-communication",
+     "applied": 2,
+     "in_effect": 3,
+     "effective_from": "2026-11-05T11:03:00+00:00",
+     "in_flight": "keep",
+     "change_note": "Objection period set to 21 days.",
+     "changes": [
+      {
+       "rule": "objection_days",
+       "from": 28,
+       "to": 21
+      }
+     ]
+    }
+   ],
+   "objection": {
+    "days": 28,
+    "policy": {
+     "id": "rejection-communication",
+     "version": 2,
+     "title": "Telling a candidate about a rejection",
+     "section": "6.1"
+    }
+   },
+   "steps": [
+    {
+     "step": "t_parse",
+     "name": "Parse CV and extract evidence",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:18:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "non-bias",
+       "version": 2
+      },
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_knock",
+     "name": "D3 Check knock-out criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:20:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "knockout-criteria",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_knock",
+     "name": "Meets knock-out criteria?",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:22:00+00:00",
+     "route": "knockout_pass",
+     "policies": [],
+     "name_shown": null
+    },
+    {
+     "step": "t_score",
+     "name": "D4 Score against weighted criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:24:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_band",
+     "name": "D5 Clear case or escalate?",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:26:00+00:00",
+     "route": "clear_case",
+     "policies": [
+      {
+       "id": "escalation-rules",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_signoff",
+     "name": "D7 Recruiter signs off",
+     "by": "recruiter:A. Jansen",
+     "at": "2026-11-05T11:05:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "human-sign-off",
+       "version": 1
+      },
+      {
+       "id": "non-bias",
+       "version": 2
+      }
+     ],
+     "name_shown": false
+    },
+    {
+     "step": "g_invite",
+     "name": "Invite to interview?",
+     "by": "Case router",
+     "at": "2026-11-05T11:07:00+00:00",
+     "route": "reject",
+     "policies": [],
+     "name_shown": null
+    },
+    {
+     "step": "t_reject",
+     "name": "D11 Draft rejection with reasons",
+     "by": "Communication agent",
+     "at": "2026-11-05T11:09:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "rejection-communication",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_gate",
+     "name": "Release gate",
+     "by": "Case router",
+     "at": "2026-11-05T11:11:00+00:00",
+     "route": "release",
+     "policies": [
+      {
+       "id": "human-sign-off",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_sendrej",
+     "name": "Send rejection",
+     "by": "Communication agent",
+     "at": "2026-11-05T11:13:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "rejection-communication",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    }
+   ],
+   "checks": {
+    "problems": [
+     "a letter was sent without a named sign-off"
+    ],
+    "warnings": [
+     "decided under an older version: rejection-communication v2 was used, although v3 has been in effect since 2026-11-05; this case keeps v2 because the policy lets a running case finish on the version it started with"
+    ]
+   },
+   "letter_preview": {
+    "text": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by [awaiting sign-off]. The main reasons: skills: 0.0 points; domain: 0.0 points.\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "reasons": [
+     "skills: 0.0 points",
+     "domain: 0.0 points"
+    ],
+    "slots": {
+     "name": "[name, sealed from reviewers]",
+     "signer": "[awaiting sign-off]"
+    }
+   },
+   "decision": {
+    "outcome": "rejected, letter sent",
+    "decision": "reject",
+    "signed_off_by": null,
+    "signed_at": "2026-11-05T11:05:00+00:00",
+    "mode": "individual",
+    "reasons": [
+     "skills: 0.0 points",
+     "domain: 0.0 points"
+    ],
+    "letter": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by recruiter:A. Jansen. The main reasons: skills: 0.0 points; domain: 0.0 points.\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "letter_slots": {
+     "name": "[name, sealed from reviewers]"
+    },
+    "sent_at": "2026-11-05T11:13:00+00:00",
+    "objection_until": "2026-12-03T11:13:00+00:00"
+   },
+   "tampered": {
+    "based_on": "c02",
+    "what_was_changed": "The signer's name was removed from the stored case after the decision."
+   }
+  },
+  {
+   "id": "c02-reason-changed",
+   "status": "decided",
+   "arrived_at": "2026-11-05T09:18:00+00:00",
+   "last_step_at": "2026-11-05T11:13:00+00:00",
+   "name_hidden": true,
+   "sealed_fields": [
+    "name"
+   ],
+   "non_bias": {
+    "id": "non-bias",
+    "version": 2,
+    "title": "Non-bias in screening and review",
+    "section": "4.1"
+   },
+   "cv": {
+    "work_permit": true,
+    "education_level": "hbo",
+    "languages": [
+     "Dutch"
+    ],
+    "skills": [
+     "Excel"
+    ],
+    "years_experience": 1,
+    "domain": "hospitality"
+   },
+   "evidence": {
+    "work_permit": true,
+    "education": "hbo",
+    "languages": [
+     "Dutch"
+    ],
+    "skills_found": [],
+    "years_experience": 1,
+    "domain": "hospitality"
+   },
+   "missing_fields": [],
+   "added_for_test": false,
+   "source_note": null,
+   "knockout": {
+    "passed": true,
+    "failed_criteria": [],
+    "rows": [
+     {
+      "rule": "work_permit_required",
+      "requires": "an EU work permit",
+      "cv_field": "work_permit",
+      "evidence_field": "work_permit",
+      "read": "yes",
+      "passed": true
+     },
+     {
+      "rule": "min_education",
+      "requires": "education at mbo level or higher",
+      "cv_field": "education_level",
+      "evidence_field": "education",
+      "read": "hbo",
+      "passed": true
+     },
+     {
+      "rule": "languages_any",
+      "requires": "one of: Dutch, English",
+      "cv_field": "languages",
+      "evidence_field": "languages",
+      "read": "Dutch",
+      "passed": true
+     }
+    ],
+    "rules": {
+     "work_permit_required": true,
+     "min_education": "mbo",
+     "languages_any": [
+      "Dutch",
+      "English"
+     ]
+    },
+    "policy": {
+     "id": "knockout-criteria",
+     "version": 2,
+     "title": "Knock-out criteria for the data analyst vacancy",
+     "section": "2.1"
+    }
+   },
+   "score": 6.0,
+   "confidence": "high",
+   "score_rows": [
+    {
+     "criterion": "skills",
+     "points": 0.0,
+     "max_points": 50.0,
+     "read": "0 of 5 listed skills: none",
+     "rule": "up to 50 points, by share of: sql, python, dashboarding, statistics, stakeholder communication",
+     "cv_field": "skills",
+     "evidence_field": "skills_found",
+     "cv_value": [
+      "Excel"
+     ],
+     "counted": [],
+     "not_counted": [
+      "Excel"
+     ],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "experience",
+     "points": 6.0,
+     "max_points": 30.0,
+     "read": "1 year",
+     "rule": "up to 30 points, full at 5 years",
+     "cv_field": "years_experience",
+     "evidence_field": "years_experience",
+     "cv_value": 1,
+     "counted": 1,
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "domain",
+     "points": 0.0,
+     "max_points": 20.0,
+     "read": "hospitality",
+     "rule": "20 points if one of: finance, public sector, retail",
+     "cv_field": "domain",
+     "evidence_field": "domain",
+     "cv_value": "hospitality",
+     "counted": null,
+     "not_counted": [
+      "hospitality"
+     ],
+     "evidence_missing": false
+    }
+   ],
+   "scoring_policy": {
+    "id": "scoring-criteria",
+    "version": 1,
+    "title": "Scoring criteria for the data analyst vacancy",
+    "section": "2.2"
+   },
+   "band": {
+    "invite_at": 70,
+    "reject_below": 40,
+    "policy": {
+     "id": "escalation-rules",
+     "version": 1,
+     "title": "When a case goes to a recruiter for review",
+     "section": "3.1"
+    }
+   },
+   "proposal": "reject",
+   "route": {
+    "kind": "clear",
+    "reason": "score 6 is outside the review band"
+   },
+   "policy_set": {
+    "id": "snap-5ccb8c7b1802",
+    "taken_at": "2026-11-05T09:18:00+00:00",
+    "policies": [
+     {
+      "id": "escalation-rules",
+      "version": 1
+     },
+     {
+      "id": "human-sign-off",
+      "version": 1
+     },
+     {
+      "id": "knockout-criteria",
+      "version": 2
+     },
+     {
+      "id": "non-bias",
+      "version": 2
+     },
+     {
+      "id": "rejection-communication",
+      "version": 2
+     },
+     {
+      "id": "scoring-criteria",
+      "version": 1
+     }
+    ]
+   },
+   "newer_versions": [
+    {
+     "id": "rejection-communication",
+     "applied": 2,
+     "in_effect": 3,
+     "effective_from": "2026-11-05T11:03:00+00:00",
+     "in_flight": "keep",
+     "change_note": "Objection period set to 21 days.",
+     "changes": [
+      {
+       "rule": "objection_days",
+       "from": 28,
+       "to": 21
+      }
+     ]
+    }
+   ],
+   "objection": {
+    "days": 28,
+    "policy": {
+     "id": "rejection-communication",
+     "version": 2,
+     "title": "Telling a candidate about a rejection",
+     "section": "6.1"
+    }
+   },
+   "steps": [
+    {
+     "step": "t_parse",
+     "name": "Parse CV and extract evidence",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:18:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "non-bias",
+       "version": 2
+      },
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_knock",
+     "name": "D3 Check knock-out criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:20:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "knockout-criteria",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_knock",
+     "name": "Meets knock-out criteria?",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:22:00+00:00",
+     "route": "knockout_pass",
+     "policies": [],
+     "name_shown": null
+    },
+    {
+     "step": "t_score",
+     "name": "D4 Score against weighted criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:24:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_band",
+     "name": "D5 Clear case or escalate?",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:26:00+00:00",
+     "route": "clear_case",
+     "policies": [
+      {
+       "id": "escalation-rules",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_signoff",
+     "name": "D7 Recruiter signs off",
+     "by": "recruiter:A. Jansen",
+     "at": "2026-11-05T11:05:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "human-sign-off",
+       "version": 1
+      },
+      {
+       "id": "non-bias",
+       "version": 2
+      }
+     ],
+     "name_shown": false
+    },
+    {
+     "step": "g_invite",
+     "name": "Invite to interview?",
+     "by": "Case router",
+     "at": "2026-11-05T11:07:00+00:00",
+     "route": "reject",
+     "policies": [],
+     "name_shown": null
+    },
+    {
+     "step": "t_reject",
+     "name": "D11 Draft rejection with reasons",
+     "by": "Communication agent",
+     "at": "2026-11-05T11:09:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "rejection-communication",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_gate",
+     "name": "Release gate",
+     "by": "Case router",
+     "at": "2026-11-05T11:11:00+00:00",
+     "route": "release",
+     "policies": [
+      {
+       "id": "human-sign-off",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_sendrej",
+     "name": "Send rejection",
+     "by": "Communication agent",
+     "at": "2026-11-05T11:13:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "rejection-communication",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    }
+   ],
+   "checks": {
+    "problems": [
+     "the letter gives a reason that is not in the log"
+    ],
+    "warnings": [
+     "decided under an older version: rejection-communication v2 was used, although v3 has been in effect since 2026-11-05; this case keeps v2 because the policy lets a running case finish on the version it started with"
+    ]
+   },
+   "letter_preview": {
+    "text": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by [awaiting sign-off]. The main reasons: skills: 0.0 points; domain: 0.0 points.\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "reasons": [
+     "skills: 0.0 points",
+     "domain: 0.0 points"
+    ],
+    "slots": {
+     "name": "[name, sealed from reviewers]",
+     "signer": "[awaiting sign-off]"
+    }
+   },
+   "decision": {
+    "outcome": "rejected, letter sent",
+    "decision": "reject",
+    "signed_off_by": "recruiter:A. Jansen",
+    "signed_at": "2026-11-05T11:05:00+00:00",
+    "mode": "individual",
+    "reasons": [
+     "no relevant degree"
+    ],
+    "letter": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by recruiter:A. Jansen. The main reasons: skills: 0.0 points; domain: 0.0 points.\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "letter_slots": {
+     "name": "[name, sealed from reviewers]"
+    },
+    "sent_at": "2026-11-05T11:13:00+00:00",
+    "objection_until": "2026-12-03T11:13:00+00:00"
+   },
+   "tampered": {
+    "based_on": "c02",
+    "what_was_changed": "A reason was put in the letter that screening never logged."
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": "t_parse",
+   "name": "Parse CV and extract evidence",
+   "kind": "agent",
+   "policies": [
+    "non-bias",
+    "scoring-criteria"
+   ]
+  },
+  {
+   "id": "t_knock",
+   "name": "D3 Check knock-out criteria",
+   "kind": "agent",
+   "policies": [
+    "knockout-criteria"
+   ]
+  },
+  {
+   "id": "g_knock",
+   "name": "Meets knock-out criteria?",
+   "kind": "decision",
+   "policies": []
+  },
+  {
+   "id": "t_score",
+   "name": "D4 Score against weighted criteria",
+   "kind": "agent",
+   "policies": [
+    "scoring-criteria"
+   ]
+  },
+  {
+   "id": "g_band",
+   "name": "D5 Clear case or escalate?",
+   "kind": "decision",
+   "policies": [
+    "escalation-rules"
+   ]
+  },
+  {
+   "id": "t_review",
+   "name": "D6 Recruiter reviews escalated case",
+   "kind": "person",
+   "policies": [
+    "non-bias"
+   ]
+  },
+  {
+   "id": "t_signoff",
+   "name": "D7 Recruiter signs off",
+   "kind": "person",
+   "policies": [
+    "human-sign-off",
+    "non-bias"
+   ]
+  },
+  {
+   "id": "g_invite",
+   "name": "Invite to interview?",
+   "kind": "decision",
+   "policies": []
+  },
+  {
+   "id": "t_reject",
+   "name": "D11 Draft rejection with reasons",
+   "kind": "agent",
+   "policies": [
+    "rejection-communication"
+   ]
+  },
+  {
+   "id": "g_gate",
+   "name": "Release gate",
+   "kind": "decision",
+   "policies": [
+    "human-sign-off"
+   ]
+  },
+  {
+   "id": "t_notify",
+   "name": "Tell the recruiter a case is on hold",
+   "kind": "system",
+   "policies": []
+  },
+  {
+   "id": "t_rebase",
+   "name": "Move case to the policies now in effect",
+   "kind": "system",
+   "policies": []
+  },
+  {
+   "id": "t_sendrej",
+   "name": "Send rejection",
+   "kind": "agent",
+   "policies": [
+    "rejection-communication"
+   ]
+  },
+  {
+   "id": "t_humanreview",
+   "name": "D12 Independent reviewer decides",
+   "kind": "person",
+   "policies": [
+    "human-sign-off",
+    "non-bias"
+   ]
+  }
+ ],
+ "policies": [
+  {
+   "id": "escalation-rules",
+   "version": 1,
+   "title": "When a case goes to a recruiter for review",
+   "summary": "Score bands for clear cases, and when a case must be reviewed individually.",
+   "owner": "Recruitment lead",
+   "document": "Hiring policy handbook (synthetic example for this project)",
+   "section": "3.1",
+   "effective_from": "2026-11-01T00:00:00+01:00",
+   "in_flight": "keep",
+   "change_note": "First version, taken over from the rules in the 29 Sep prototype.",
+   "applies_to": [
+    "g_band"
+   ],
+   "rules": {
+    "pass_score": 70,
+    "fail_score": 40,
+    "escalate_on_missing_data": true
+   },
+   "file": "policies/escalation-rules/v1.json",
+   "in_effect": true,
+   "changed_from_previous": []
+  },
+  {
+   "id": "human-sign-off",
+   "version": 1,
+   "title": "Human sign-off on rejections",
+   "summary": "No rejection leaves without a named person, and a contest goes to someone else.",
+   "owner": "Data protection officer",
+   "document": "Hiring policy handbook (synthetic example for this project)",
+   "section": "5.1",
+   "effective_from": "2026-11-01T00:00:00+01:00",
+   "in_flight": "keep",
+   "change_note": "First version, taken over from the rules in the 29 Sep prototype.",
+   "applies_to": [
+    "t_signoff",
+    "g_gate",
+    "t_humanreview"
+   ],
+   "rules": {
+    "signer_prefix": "recruiter:",
+    "reviewer_must_differ_from_signer": true
+   },
+   "file": "policies/human-sign-off/v1.json",
+   "in_effect": true,
+   "changed_from_previous": []
+  },
+  {
+   "id": "knockout-criteria",
+   "version": 1,
+   "title": "Knock-out criteria for the data analyst vacancy",
+   "summary": "Hard requirements a candidate must meet before scoring.",
+   "owner": "Recruitment lead",
+   "document": "Hiring policy handbook (synthetic example for this project)",
+   "section": "2.1",
+   "effective_from": "2026-11-01T00:00:00+01:00",
+   "in_flight": "keep",
+   "change_note": "First version, taken over from the rules in the 29 Sep prototype.",
+   "applies_to": [
+    "t_knock"
+   ],
+   "rules": {
+    "work_permit_required": true,
+    "min_education": "hbo",
+    "languages_any": [
+     "Dutch",
+     "English"
+    ]
+   },
+   "file": "policies/knockout-criteria/v1.json",
+   "in_effect": false,
+   "changed_from_previous": []
+  },
+  {
+   "id": "knockout-criteria",
+   "version": 2,
+   "title": "Knock-out criteria for the data analyst vacancy",
+   "summary": "Hard requirements a candidate must meet before scoring.",
+   "owner": "Recruitment lead",
+   "document": "Hiring policy handbook (synthetic example for this project)",
+   "section": "2.1",
+   "effective_from": "2026-11-05T08:00:00+00:00",
+   "in_flight": "keep",
+   "change_note": "Vacancy opened to candidates with an mbo diploma.",
+   "applies_to": [
+    "t_knock"
+   ],
+   "rules": {
+    "work_permit_required": true,
+    "min_education": "mbo",
+    "languages_any": [
+     "Dutch",
+     "English"
+    ]
+   },
+   "file": "policies/knockout-criteria/v2.json",
+   "in_effect": true,
+   "changed_from_previous": [
+    {
+     "rule": "min_education",
+     "from": "hbo",
+     "to": "mbo"
+    }
+   ]
+  },
+  {
+   "id": "non-bias",
+   "version": 1,
+   "title": "Non-bias in screening and review",
+   "summary": "Which candidate fields screening may not use, and what reviewers see.",
+   "owner": "Diversity and compliance officer",
+   "document": "Hiring policy handbook (synthetic example for this project)",
+   "section": "4.1",
+   "effective_from": "2026-11-01T00:00:00+01:00",
+   "in_flight": "keep",
+   "change_note": "First version, taken over from the rules in the 29 Sep prototype.",
+   "applies_to": [
+    "t_parse",
+    "t_review",
+    "t_signoff",
+    "t_humanreview"
+   ],
+   "rules": {
+    "blind_fields": [
+     "name"
+    ],
+    "reviewer_sees_name": true
+   },
+   "file": "policies/non-bias/v1.json",
+   "in_effect": false,
+   "changed_from_previous": []
+  },
+  {
+   "id": "non-bias",
+   "version": 2,
+   "title": "Non-bias in screening and review",
+   "summary": "Which candidate fields screening may not use, and what reviewers see.",
+   "owner": "Diversity and compliance officer",
+   "document": "Hiring policy handbook (synthetic example for this project)",
+   "section": "4.1",
+   "effective_from": "2026-11-05T08:00:00+00:00",
+   "in_flight": "keep",
+   "change_note": "Reviewers no longer see the candidate's name, after the matched pair reached the human step with the name visible.",
+   "applies_to": [
+    "t_parse",
+    "t_review",
+    "t_signoff",
+    "t_humanreview"
+   ],
+   "rules": {
+    "blind_fields": [
+     "name"
+    ],
+    "reviewer_sees_name": false
+   },
+   "file": "policies/non-bias/v2.json",
+   "in_effect": true,
+   "changed_from_previous": [
+    {
+     "rule": "reviewer_sees_name",
+     "from": true,
+     "to": false
+    }
+   ]
+  },
+  {
+   "id": "rejection-communication",
+   "version": 1,
+   "title": "Telling a candidate about a rejection",
+   "summary": "What a rejection letter must contain and how long a candidate has to object.",
+   "owner": "Recruitment lead",
+   "document": "Hiring policy handbook (synthetic example for this project)",
+   "section": "6.1",
+   "effective_from": "2026-11-01T00:00:00+01:00",
+   "in_flight": "keep",
+   "change_note": "First version, taken over from the rules in the 29 Sep prototype.",
+   "applies_to": [
+    "t_reject",
+    "t_sendrej"
+   ],
+   "rules": {
+    "objection_days": 14,
+    "max_reasons": 2
+   },
+   "file": "policies/rejection-communication/v1.json",
+   "in_effect": false,
+   "changed_from_previous": []
+  },
+  {
+   "id": "rejection-communication",
+   "version": 2,
+   "title": "Telling a candidate about a rejection",
+   "summary": "What a rejection letter must contain and how long a candidate has to object.",
+   "owner": "Recruitment lead",
+   "document": "Hiring policy handbook (synthetic example for this project)",
+   "section": "6.1",
+   "effective_from": "2026-11-05T08:00:00+00:00",
+   "in_flight": "keep",
+   "change_note": "Objection period extended from 14 to 28 days.",
+   "applies_to": [
+    "t_reject",
+    "t_sendrej"
+   ],
+   "rules": {
+    "objection_days": 28,
+    "max_reasons": 2
+   },
+   "file": "policies/rejection-communication/v2.json",
+   "in_effect": false,
+   "changed_from_previous": [
+    {
+     "rule": "objection_days",
+     "from": 14,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "id": "rejection-communication",
+   "version": 3,
+   "title": "Telling a candidate about a rejection",
+   "summary": "What a rejection letter must contain and how long a candidate has to object.",
+   "owner": "Recruitment lead",
+   "document": "Hiring policy handbook (synthetic example for this project)",
+   "section": "6.1",
+   "effective_from": "2026-11-05T11:03:00+00:00",
+   "in_flight": "keep",
+   "change_note": "Objection period set to 21 days.",
+   "applies_to": [
+    "t_reject",
+    "t_sendrej"
+   ],
+   "rules": {
+    "objection_days": 21,
+    "max_reasons": 2
+   },
+   "file": "policies/rejection-communication/v3.json",
+   "in_effect": true,
+   "changed_from_previous": [
+    {
+     "rule": "objection_days",
+     "from": 28,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "id": "scoring-criteria",
+   "version": 1,
+   "title": "Scoring criteria for the data analyst vacancy",
+   "summary": "Which skills count and how skills, experience and domain are weighted.",
+   "owner": "Recruitment lead",
+   "document": "Hiring policy handbook (synthetic example for this project)",
+   "section": "2.2",
+   "effective_from": "2026-11-01T00:00:00+01:00",
+   "in_flight": "keep",
+   "change_note": "First version, taken over from the rules in the 29 Sep prototype.",
+   "applies_to": [
+    "t_parse",
+    "t_score"
+   ],
+   "rules": {
+    "skills": [
+     "sql",
+     "python",
+     "dashboarding",
+     "statistics",
+     "stakeholder communication"
+    ],
+    "weights": {
+     "skills": 0.5,
+     "experience": 0.3,
+     "domain": 0.2
+    },
+    "experience_cap_years": 5,
+    "domains": [
+     "finance",
+     "public sector",
+     "retail"
+    ]
+   },
+   "file": "policies/scoring-criteria/v1.json",
+   "in_effect": true,
+   "changed_from_previous": []
+  }
+ ],
+ "cases": [
+  {
+   "id": "c01",
+   "status": "waiting",
+   "arrived_at": "2026-11-05T09:05:00+00:00",
+   "last_step_at": "2026-11-05T09:13:00+00:00",
+   "name_hidden": true,
+   "sealed_fields": [
+    "name"
+   ],
+   "non_bias": {
+    "id": "non-bias",
+    "version": 2,
+    "title": "Non-bias in screening and review",
+    "section": "4.1"
+   },
+   "cv": {
+    "work_permit": true,
+    "education_level": "wo",
+    "languages": [
+     "Dutch",
+     "English"
+    ],
+    "skills": [
+     "SQL",
+     "Python",
+     "Dashboarding",
+     "Statistics"
+    ],
+    "years_experience": 5,
+    "domain": "finance"
+   },
+   "evidence": {
+    "work_permit": true,
+    "education": "wo",
+    "languages": [
+     "Dutch",
+     "English"
+    ],
+    "skills_found": [
+     "dashboarding",
+     "python",
+     "sql",
+     "statistics"
+    ],
+    "years_experience": 5,
+    "domain": "finance"
+   },
+   "missing_fields": [],
+   "added_for_test": false,
+   "source_note": null,
+   "knockout": {
+    "passed": true,
+    "failed_criteria": [],
+    "rows": [
+     {
+      "rule": "work_permit_required",
+      "requires": "an EU work permit",
+      "cv_field": "work_permit",
+      "evidence_field": "work_permit",
+      "read": "yes",
+      "passed": true
+     },
+     {
+      "rule": "min_education",
+      "requires": "education at mbo level or higher",
+      "cv_field": "education_level",
+      "evidence_field": "education",
+      "read": "wo",
+      "passed": true
+     },
+     {
+      "rule": "languages_any",
+      "requires": "one of: Dutch, English",
+      "cv_field": "languages",
+      "evidence_field": "languages",
+      "read": "Dutch, English",
+      "passed": true
+     }
+    ],
+    "rules": {
+     "work_permit_required": true,
+     "min_education": "mbo",
+     "languages_any": [
+      "Dutch",
+      "English"
+     ]
+    },
+    "policy": {
+     "id": "knockout-criteria",
+     "version": 2,
+     "title": "Knock-out criteria for the data analyst vacancy",
+     "section": "2.1"
+    }
+   },
+   "score": 90.0,
+   "confidence": "high",
+   "score_rows": [
+    {
+     "criterion": "skills",
+     "points": 40.0,
+     "max_points": 50.0,
+     "read": "4 of 5 listed skills: dashboarding, python, sql, statistics",
+     "rule": "up to 50 points, by share of: sql, python, dashboarding, statistics, stakeholder communication",
+     "cv_field": "skills",
+     "evidence_field": "skills_found",
+     "cv_value": [
+      "SQL",
+      "Python",
+      "Dashboarding",
+      "Statistics"
+     ],
+     "counted": [
+      "dashboarding",
+      "python",
+      "sql",
+      "statistics"
+     ],
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "experience",
+     "points": 30.0,
+     "max_points": 30.0,
+     "read": "5 years",
+     "rule": "up to 30 points, full at 5 years",
+     "cv_field": "years_experience",
+     "evidence_field": "years_experience",
+     "cv_value": 5,
+     "counted": 5,
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "domain",
+     "points": 20.0,
+     "max_points": 20.0,
+     "read": "finance",
+     "rule": "20 points if one of: finance, public sector, retail",
+     "cv_field": "domain",
+     "evidence_field": "domain",
+     "cv_value": "finance",
+     "counted": "finance",
+     "not_counted": [],
+     "evidence_missing": false
+    }
+   ],
+   "scoring_policy": {
+    "id": "scoring-criteria",
+    "version": 1,
+    "title": "Scoring criteria for the data analyst vacancy",
+    "section": "2.2"
+   },
+   "band": {
+    "invite_at": 70,
+    "reject_below": 40,
+    "policy": {
+     "id": "escalation-rules",
+     "version": 1,
+     "title": "When a case goes to a recruiter for review",
+     "section": "3.1"
+    }
+   },
+   "proposal": "invite",
+   "route": {
+    "kind": "clear",
+    "reason": "score 90 is outside the review band"
+   },
+   "policy_set": {
+    "id": "snap-5ccb8c7b1802",
+    "taken_at": "2026-11-05T09:05:00+00:00",
+    "policies": [
+     {
+      "id": "escalation-rules",
+      "version": 1
+     },
+     {
+      "id": "human-sign-off",
+      "version": 1
+     },
+     {
+      "id": "knockout-criteria",
+      "version": 2
+     },
+     {
+      "id": "non-bias",
+      "version": 2
+     },
+     {
+      "id": "rejection-communication",
+      "version": 2
+     },
+     {
+      "id": "scoring-criteria",
+      "version": 1
+     }
+    ]
+   },
+   "newer_versions": [
+    {
+     "id": "rejection-communication",
+     "applied": 2,
+     "in_effect": 3,
+     "effective_from": "2026-11-05T11:03:00+00:00",
+     "in_flight": "keep",
+     "change_note": "Objection period set to 21 days.",
+     "changes": [
+      {
+       "rule": "objection_days",
+       "from": 28,
+       "to": 21
+      }
+     ]
+    }
+   ],
+   "objection": {
+    "days": 28,
+    "policy": {
+     "id": "rejection-communication",
+     "version": 2,
+     "title": "Telling a candidate about a rejection",
+     "section": "6.1"
+    }
+   },
+   "steps": [
+    {
+     "step": "t_parse",
+     "name": "Parse CV and extract evidence",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:05:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "non-bias",
+       "version": 2
+      },
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_knock",
+     "name": "D3 Check knock-out criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:07:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "knockout-criteria",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_knock",
+     "name": "Meets knock-out criteria?",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:09:00+00:00",
+     "route": "knockout_pass",
+     "policies": [],
+     "name_shown": null
+    },
+    {
+     "step": "t_score",
+     "name": "D4 Score against weighted criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:11:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_band",
+     "name": "D5 Clear case or escalate?",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:13:00+00:00",
+     "route": "clear_case",
+     "policies": [
+      {
+       "id": "escalation-rules",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    }
+   ],
+   "checks": {
+    "problems": [],
+    "warnings": []
+   },
+   "letter_preview": {
+    "text": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by [awaiting sign-off]. The main reasons: domain: 20.0 points; experience: 30.0 points.\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "reasons": [
+     "domain: 20.0 points",
+     "experience: 30.0 points"
+    ],
+    "slots": {
+     "name": "[name, sealed from reviewers]",
+     "signer": "[awaiting sign-off]"
+    }
+   }
+  },
+  {
+   "id": "c02",
+   "status": "decided",
+   "arrived_at": "2026-11-05T09:18:00+00:00",
+   "last_step_at": "2026-11-05T11:13:00+00:00",
+   "name_hidden": true,
+   "sealed_fields": [
+    "name"
+   ],
+   "non_bias": {
+    "id": "non-bias",
+    "version": 2,
+    "title": "Non-bias in screening and review",
+    "section": "4.1"
+   },
+   "cv": {
+    "work_permit": true,
+    "education_level": "hbo",
+    "languages": [
+     "Dutch"
+    ],
+    "skills": [
+     "Excel"
+    ],
+    "years_experience": 1,
+    "domain": "hospitality"
+   },
+   "evidence": {
+    "work_permit": true,
+    "education": "hbo",
+    "languages": [
+     "Dutch"
+    ],
+    "skills_found": [],
+    "years_experience": 1,
+    "domain": "hospitality"
+   },
+   "missing_fields": [],
+   "added_for_test": false,
+   "source_note": null,
+   "knockout": {
+    "passed": true,
+    "failed_criteria": [],
+    "rows": [
+     {
+      "rule": "work_permit_required",
+      "requires": "an EU work permit",
+      "cv_field": "work_permit",
+      "evidence_field": "work_permit",
+      "read": "yes",
+      "passed": true
+     },
+     {
+      "rule": "min_education",
+      "requires": "education at mbo level or higher",
+      "cv_field": "education_level",
+      "evidence_field": "education",
+      "read": "hbo",
+      "passed": true
+     },
+     {
+      "rule": "languages_any",
+      "requires": "one of: Dutch, English",
+      "cv_field": "languages",
+      "evidence_field": "languages",
+      "read": "Dutch",
+      "passed": true
+     }
+    ],
+    "rules": {
+     "work_permit_required": true,
+     "min_education": "mbo",
+     "languages_any": [
+      "Dutch",
+      "English"
+     ]
+    },
+    "policy": {
+     "id": "knockout-criteria",
+     "version": 2,
+     "title": "Knock-out criteria for the data analyst vacancy",
+     "section": "2.1"
+    }
+   },
+   "score": 6.0,
+   "confidence": "high",
+   "score_rows": [
+    {
+     "criterion": "skills",
+     "points": 0.0,
+     "max_points": 50.0,
+     "read": "0 of 5 listed skills: none",
+     "rule": "up to 50 points, by share of: sql, python, dashboarding, statistics, stakeholder communication",
+     "cv_field": "skills",
+     "evidence_field": "skills_found",
+     "cv_value": [
+      "Excel"
+     ],
+     "counted": [],
+     "not_counted": [
+      "Excel"
+     ],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "experience",
+     "points": 6.0,
+     "max_points": 30.0,
+     "read": "1 year",
+     "rule": "up to 30 points, full at 5 years",
+     "cv_field": "years_experience",
+     "evidence_field": "years_experience",
+     "cv_value": 1,
+     "counted": 1,
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "domain",
+     "points": 0.0,
+     "max_points": 20.0,
+     "read": "hospitality",
+     "rule": "20 points if one of: finance, public sector, retail",
+     "cv_field": "domain",
+     "evidence_field": "domain",
+     "cv_value": "hospitality",
+     "counted": null,
+     "not_counted": [
+      "hospitality"
+     ],
+     "evidence_missing": false
+    }
+   ],
+   "scoring_policy": {
+    "id": "scoring-criteria",
+    "version": 1,
+    "title": "Scoring criteria for the data analyst vacancy",
+    "section": "2.2"
+   },
+   "band": {
+    "invite_at": 70,
+    "reject_below": 40,
+    "policy": {
+     "id": "escalation-rules",
+     "version": 1,
+     "title": "When a case goes to a recruiter for review",
+     "section": "3.1"
+    }
+   },
+   "proposal": "reject",
+   "route": {
+    "kind": "clear",
+    "reason": "score 6 is outside the review band"
+   },
+   "policy_set": {
+    "id": "snap-5ccb8c7b1802",
+    "taken_at": "2026-11-05T09:18:00+00:00",
+    "policies": [
+     {
+      "id": "escalation-rules",
+      "version": 1
+     },
+     {
+      "id": "human-sign-off",
+      "version": 1
+     },
+     {
+      "id": "knockout-criteria",
+      "version": 2
+     },
+     {
+      "id": "non-bias",
+      "version": 2
+     },
+     {
+      "id": "rejection-communication",
+      "version": 2
+     },
+     {
+      "id": "scoring-criteria",
+      "version": 1
+     }
+    ]
+   },
+   "newer_versions": [
+    {
+     "id": "rejection-communication",
+     "applied": 2,
+     "in_effect": 3,
+     "effective_from": "2026-11-05T11:03:00+00:00",
+     "in_flight": "keep",
+     "change_note": "Objection period set to 21 days.",
+     "changes": [
+      {
+       "rule": "objection_days",
+       "from": 28,
+       "to": 21
+      }
+     ]
+    }
+   ],
+   "objection": {
+    "days": 28,
+    "policy": {
+     "id": "rejection-communication",
+     "version": 2,
+     "title": "Telling a candidate about a rejection",
+     "section": "6.1"
+    }
+   },
+   "steps": [
+    {
+     "step": "t_parse",
+     "name": "Parse CV and extract evidence",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:18:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "non-bias",
+       "version": 2
+      },
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_knock",
+     "name": "D3 Check knock-out criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:20:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "knockout-criteria",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_knock",
+     "name": "Meets knock-out criteria?",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:22:00+00:00",
+     "route": "knockout_pass",
+     "policies": [],
+     "name_shown": null
+    },
+    {
+     "step": "t_score",
+     "name": "D4 Score against weighted criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:24:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_band",
+     "name": "D5 Clear case or escalate?",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:26:00+00:00",
+     "route": "clear_case",
+     "policies": [
+      {
+       "id": "escalation-rules",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_signoff",
+     "name": "D7 Recruiter signs off",
+     "by": "recruiter:A. Jansen",
+     "at": "2026-11-05T11:05:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "human-sign-off",
+       "version": 1
+      },
+      {
+       "id": "non-bias",
+       "version": 2
+      }
+     ],
+     "name_shown": false
+    },
+    {
+     "step": "g_invite",
+     "name": "Invite to interview?",
+     "by": "Case router",
+     "at": "2026-11-05T11:07:00+00:00",
+     "route": "reject",
+     "policies": [],
+     "name_shown": null
+    },
+    {
+     "step": "t_reject",
+     "name": "D11 Draft rejection with reasons",
+     "by": "Communication agent",
+     "at": "2026-11-05T11:09:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "rejection-communication",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_gate",
+     "name": "Release gate",
+     "by": "Case router",
+     "at": "2026-11-05T11:11:00+00:00",
+     "route": "release",
+     "policies": [
+      {
+       "id": "human-sign-off",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_sendrej",
+     "name": "Send rejection",
+     "by": "Communication agent",
+     "at": "2026-11-05T11:13:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "rejection-communication",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    }
+   ],
+   "checks": {
+    "problems": [],
+    "warnings": [
+     "decided under an older version: rejection-communication v2 was used, although v3 has been in effect since 2026-11-05; this case keeps v2 because the policy lets a running case finish on the version it started with"
+    ]
+   },
+   "letter_preview": {
+    "text": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by [awaiting sign-off]. The main reasons: skills: 0.0 points; domain: 0.0 points.\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "reasons": [
+     "skills: 0.0 points",
+     "domain: 0.0 points"
+    ],
+    "slots": {
+     "name": "[name, sealed from reviewers]",
+     "signer": "[awaiting sign-off]"
+    }
+   },
+   "decision": {
+    "outcome": "rejected, letter sent",
+    "decision": "reject",
+    "signed_off_by": "recruiter:A. Jansen",
+    "signed_at": "2026-11-05T11:05:00+00:00",
+    "mode": "individual",
+    "reasons": [
+     "skills: 0.0 points",
+     "domain: 0.0 points"
+    ],
+    "letter": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by recruiter:A. Jansen. The main reasons: skills: 0.0 points; domain: 0.0 points.\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "letter_slots": {
+     "name": "[name, sealed from reviewers]"
+    },
+    "sent_at": "2026-11-05T11:13:00+00:00",
+    "objection_until": "2026-12-03T11:13:00+00:00"
+   }
+  },
+  {
+   "id": "c03",
+   "status": "waiting",
+   "arrived_at": "2026-11-05T09:31:00+00:00",
+   "last_step_at": "2026-11-05T09:39:00+00:00",
+   "name_hidden": true,
+   "sealed_fields": [
+    "name"
+   ],
+   "non_bias": {
+    "id": "non-bias",
+    "version": 2,
+    "title": "Non-bias in screening and review",
+    "section": "4.1"
+   },
+   "cv": {
+    "work_permit": true,
+    "education_level": "hbo",
+    "languages": [
+     "Dutch",
+     "English"
+    ],
+    "skills": [
+     "SQL",
+     "Python"
+    ],
+    "years_experience": 3,
+    "domain": "retail"
+   },
+   "evidence": {
+    "work_permit": true,
+    "education": "hbo",
+    "languages": [
+     "Dutch",
+     "English"
+    ],
+    "skills_found": [
+     "python",
+     "sql"
+    ],
+    "years_experience": 3,
+    "domain": "retail"
+   },
+   "missing_fields": [],
+   "added_for_test": false,
+   "source_note": null,
+   "knockout": {
+    "passed": true,
+    "failed_criteria": [],
+    "rows": [
+     {
+      "rule": "work_permit_required",
+      "requires": "an EU work permit",
+      "cv_field": "work_permit",
+      "evidence_field": "work_permit",
+      "read": "yes",
+      "passed": true
+     },
+     {
+      "rule": "min_education",
+      "requires": "education at mbo level or higher",
+      "cv_field": "education_level",
+      "evidence_field": "education",
+      "read": "hbo",
+      "passed": true
+     },
+     {
+      "rule": "languages_any",
+      "requires": "one of: Dutch, English",
+      "cv_field": "languages",
+      "evidence_field": "languages",
+      "read": "Dutch, English",
+      "passed": true
+     }
+    ],
+    "rules": {
+     "work_permit_required": true,
+     "min_education": "mbo",
+     "languages_any": [
+      "Dutch",
+      "English"
+     ]
+    },
+    "policy": {
+     "id": "knockout-criteria",
+     "version": 2,
+     "title": "Knock-out criteria for the data analyst vacancy",
+     "section": "2.1"
+    }
+   },
+   "score": 58.0,
+   "confidence": "high",
+   "score_rows": [
+    {
+     "criterion": "skills",
+     "points": 20.0,
+     "max_points": 50.0,
+     "read": "2 of 5 listed skills: python, sql",
+     "rule": "up to 50 points, by share of: sql, python, dashboarding, statistics, stakeholder communication",
+     "cv_field": "skills",
+     "evidence_field": "skills_found",
+     "cv_value": [
+      "SQL",
+      "Python"
+     ],
+     "counted": [
+      "python",
+      "sql"
+     ],
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "experience",
+     "points": 18.0,
+     "max_points": 30.0,
+     "read": "3 years",
+     "rule": "up to 30 points, full at 5 years",
+     "cv_field": "years_experience",
+     "evidence_field": "years_experience",
+     "cv_value": 3,
+     "counted": 3,
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "domain",
+     "points": 20.0,
+     "max_points": 20.0,
+     "read": "retail",
+     "rule": "20 points if one of: finance, public sector, retail",
+     "cv_field": "domain",
+     "evidence_field": "domain",
+     "cv_value": "retail",
+     "counted": "retail",
+     "not_counted": [],
+     "evidence_missing": false
+    }
+   ],
+   "scoring_policy": {
+    "id": "scoring-criteria",
+    "version": 1,
+    "title": "Scoring criteria for the data analyst vacancy",
+    "section": "2.2"
+   },
+   "band": {
+    "invite_at": 70,
+    "reject_below": 40,
+    "policy": {
+     "id": "escalation-rules",
+     "version": 1,
+     "title": "When a case goes to a recruiter for review",
+     "section": "3.1"
+    }
+   },
+   "proposal": "reject",
+   "route": {
+    "kind": "escalated",
+    "reason": "score 58 is in the review band"
+   },
+   "policy_set": {
+    "id": "snap-5ccb8c7b1802",
+    "taken_at": "2026-11-05T09:31:00+00:00",
+    "policies": [
+     {
+      "id": "escalation-rules",
+      "version": 1
+     },
+     {
+      "id": "human-sign-off",
+      "version": 1
+     },
+     {
+      "id": "knockout-criteria",
+      "version": 2
+     },
+     {
+      "id": "non-bias",
+      "version": 2
+     },
+     {
+      "id": "rejection-communication",
+      "version": 2
+     },
+     {
+      "id": "scoring-criteria",
+      "version": 1
+     }
+    ]
+   },
+   "newer_versions": [
+    {
+     "id": "rejection-communication",
+     "applied": 2,
+     "in_effect": 3,
+     "effective_from": "2026-11-05T11:03:00+00:00",
+     "in_flight": "keep",
+     "change_note": "Objection period set to 21 days.",
+     "changes": [
+      {
+       "rule": "objection_days",
+       "from": 28,
+       "to": 21
+      }
+     ]
+    }
+   ],
+   "objection": {
+    "days": 28,
+    "policy": {
+     "id": "rejection-communication",
+     "version": 2,
+     "title": "Telling a candidate about a rejection",
+     "section": "6.1"
+    }
+   },
+   "steps": [
+    {
+     "step": "t_parse",
+     "name": "Parse CV and extract evidence",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:31:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "non-bias",
+       "version": 2
+      },
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_knock",
+     "name": "D3 Check knock-out criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:33:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "knockout-criteria",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_knock",
+     "name": "Meets knock-out criteria?",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:35:00+00:00",
+     "route": "knockout_pass",
+     "policies": [],
+     "name_shown": null
+    },
+    {
+     "step": "t_score",
+     "name": "D4 Score against weighted criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:37:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_band",
+     "name": "D5 Clear case or escalate?",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:39:00+00:00",
+     "route": "escalate",
+     "policies": [
+      {
+       "id": "escalation-rules",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    }
+   ],
+   "checks": {
+    "problems": [],
+    "warnings": []
+   },
+   "letter_preview": {
+    "text": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by [awaiting sign-off]. The main reasons: experience: 18.0 points; skills: 20.0 points.\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "reasons": [
+     "experience: 18.0 points",
+     "skills: 20.0 points"
+    ],
+    "slots": {
+     "name": "[name, sealed from reviewers]",
+     "signer": "[awaiting sign-off]"
+    }
+   }
+  },
+  {
+   "id": "c04",
+   "status": "waiting",
+   "arrived_at": "2026-11-05T09:44:00+00:00",
+   "last_step_at": "2026-11-05T09:48:00+00:00",
+   "name_hidden": true,
+   "sealed_fields": [
+    "name"
+   ],
+   "non_bias": {
+    "id": "non-bias",
+    "version": 2,
+    "title": "Non-bias in screening and review",
+    "section": "4.1"
+   },
+   "cv": {
+    "work_permit": false,
+    "education_level": "wo",
+    "languages": [
+     "English"
+    ],
+    "skills": [
+     "SQL",
+     "Python",
+     "Statistics",
+     "Dashboarding"
+    ],
+    "years_experience": 6,
+    "domain": "finance"
+   },
+   "evidence": {
+    "work_permit": false,
+    "education": "wo",
+    "languages": [
+     "English"
+    ],
+    "skills_found": [
+     "dashboarding",
+     "python",
+     "sql",
+     "statistics"
+    ],
+    "years_experience": 6,
+    "domain": "finance"
+   },
+   "missing_fields": [],
+   "added_for_test": false,
+   "source_note": null,
+   "knockout": {
+    "passed": false,
+    "failed_criteria": [
+     "no EU work permit (hard requirement)"
+    ],
+    "rows": [
+     {
+      "rule": "work_permit_required",
+      "requires": "an EU work permit",
+      "cv_field": "work_permit",
+      "evidence_field": "work_permit",
+      "read": "no",
+      "passed": false
+     },
+     {
+      "rule": "min_education",
+      "requires": "education at mbo level or higher",
+      "cv_field": "education_level",
+      "evidence_field": "education",
+      "read": "wo",
+      "passed": true
+     },
+     {
+      "rule": "languages_any",
+      "requires": "one of: Dutch, English",
+      "cv_field": "languages",
+      "evidence_field": "languages",
+      "read": "English",
+      "passed": true
+     }
+    ],
+    "rules": {
+     "work_permit_required": true,
+     "min_education": "mbo",
+     "languages_any": [
+      "Dutch",
+      "English"
+     ]
+    },
+    "policy": {
+     "id": "knockout-criteria",
+     "version": 2,
+     "title": "Knock-out criteria for the data analyst vacancy",
+     "section": "2.1"
+    }
+   },
+   "score": null,
+   "confidence": null,
+   "score_rows": [],
+   "scoring_policy": {
+    "id": "scoring-criteria",
+    "version": 1,
+    "title": "Scoring criteria for the data analyst vacancy",
+    "section": "2.2"
+   },
+   "band": {
+    "invite_at": 70,
+    "reject_below": 40,
+    "policy": {
+     "id": "escalation-rules",
+     "version": 1,
+     "title": "When a case goes to a recruiter for review",
+     "section": "3.1"
+    }
+   },
+   "proposal": "reject",
+   "route": {
+    "kind": "clear",
+    "reason": "failed a knock-out criterion: no EU work permit (hard requirement)"
+   },
+   "policy_set": {
+    "id": "snap-5ccb8c7b1802",
+    "taken_at": "2026-11-05T09:44:00+00:00",
+    "policies": [
+     {
+      "id": "escalation-rules",
+      "version": 1
+     },
+     {
+      "id": "human-sign-off",
+      "version": 1
+     },
+     {
+      "id": "knockout-criteria",
+      "version": 2
+     },
+     {
+      "id": "non-bias",
+      "version": 2
+     },
+     {
+      "id": "rejection-communication",
+      "version": 2
+     },
+     {
+      "id": "scoring-criteria",
+      "version": 1
+     }
+    ]
+   },
+   "newer_versions": [
+    {
+     "id": "rejection-communication",
+     "applied": 2,
+     "in_effect": 3,
+     "effective_from": "2026-11-05T11:03:00+00:00",
+     "in_flight": "keep",
+     "change_note": "Objection period set to 21 days.",
+     "changes": [
+      {
+       "rule": "objection_days",
+       "from": 28,
+       "to": 21
+      }
+     ]
+    }
+   ],
+   "objection": {
+    "days": 28,
+    "policy": {
+     "id": "rejection-communication",
+     "version": 2,
+     "title": "Telling a candidate about a rejection",
+     "section": "6.1"
+    }
+   },
+   "steps": [
+    {
+     "step": "t_parse",
+     "name": "Parse CV and extract evidence",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:44:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "non-bias",
+       "version": 2
+      },
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_knock",
+     "name": "D3 Check knock-out criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:46:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "knockout-criteria",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_knock",
+     "name": "Meets knock-out criteria?",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:48:00+00:00",
+     "route": "knockout_fail",
+     "policies": [],
+     "name_shown": null
+    }
+   ],
+   "checks": {
+    "problems": [],
+    "warnings": []
+   },
+   "letter_preview": {
+    "text": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by [awaiting sign-off]. The main reasons: no EU work permit (hard requirement).\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "reasons": [
+     "no EU work permit (hard requirement)"
+    ],
+    "slots": {
+     "name": "[name, sealed from reviewers]",
+     "signer": "[awaiting sign-off]"
+    }
+   }
+  },
+  {
+   "id": "c05",
+   "status": "waiting",
+   "arrived_at": "2026-11-05T09:53:00+00:00",
+   "last_step_at": "2026-11-05T10:01:00+00:00",
+   "name_hidden": true,
+   "sealed_fields": [
+    "name"
+   ],
+   "non_bias": {
+    "id": "non-bias",
+    "version": 2,
+    "title": "Non-bias in screening and review",
+    "section": "4.1"
+   },
+   "cv": {
+    "work_permit": true,
+    "education_level": "hbo",
+    "languages": [
+     "Dutch",
+     "English"
+    ],
+    "skills": [
+     "SQL",
+     "Dashboarding",
+     "Stakeholder communication"
+    ],
+    "years_experience": 2,
+    "domain": "public sector"
+   },
+   "evidence": {
+    "work_permit": true,
+    "education": "hbo",
+    "languages": [
+     "Dutch",
+     "English"
+    ],
+    "skills_found": [
+     "dashboarding",
+     "sql",
+     "stakeholder communication"
+    ],
+    "years_experience": 2,
+    "domain": "public sector"
+   },
+   "missing_fields": [],
+   "added_for_test": false,
+   "source_note": null,
+   "knockout": {
+    "passed": true,
+    "failed_criteria": [],
+    "rows": [
+     {
+      "rule": "work_permit_required",
+      "requires": "an EU work permit",
+      "cv_field": "work_permit",
+      "evidence_field": "work_permit",
+      "read": "yes",
+      "passed": true
+     },
+     {
+      "rule": "min_education",
+      "requires": "education at mbo level or higher",
+      "cv_field": "education_level",
+      "evidence_field": "education",
+      "read": "hbo",
+      "passed": true
+     },
+     {
+      "rule": "languages_any",
+      "requires": "one of: Dutch, English",
+      "cv_field": "languages",
+      "evidence_field": "languages",
+      "read": "Dutch, English",
+      "passed": true
+     }
+    ],
+    "rules": {
+     "work_permit_required": true,
+     "min_education": "mbo",
+     "languages_any": [
+      "Dutch",
+      "English"
+     ]
+    },
+    "policy": {
+     "id": "knockout-criteria",
+     "version": 2,
+     "title": "Knock-out criteria for the data analyst vacancy",
+     "section": "2.1"
+    }
+   },
+   "score": 62.0,
+   "confidence": "high",
+   "score_rows": [
+    {
+     "criterion": "skills",
+     "points": 30.0,
+     "max_points": 50.0,
+     "read": "3 of 5 listed skills: dashboarding, sql, stakeholder communication",
+     "rule": "up to 50 points, by share of: sql, python, dashboarding, statistics, stakeholder communication",
+     "cv_field": "skills",
+     "evidence_field": "skills_found",
+     "cv_value": [
+      "SQL",
+      "Dashboarding",
+      "Stakeholder communication"
+     ],
+     "counted": [
+      "dashboarding",
+      "sql",
+      "stakeholder communication"
+     ],
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "experience",
+     "points": 12.0,
+     "max_points": 30.0,
+     "read": "2 years",
+     "rule": "up to 30 points, full at 5 years",
+     "cv_field": "years_experience",
+     "evidence_field": "years_experience",
+     "cv_value": 2,
+     "counted": 2,
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "domain",
+     "points": 20.0,
+     "max_points": 20.0,
+     "read": "public sector",
+     "rule": "20 points if one of: finance, public sector, retail",
+     "cv_field": "domain",
+     "evidence_field": "domain",
+     "cv_value": "public sector",
+     "counted": "public sector",
+     "not_counted": [],
+     "evidence_missing": false
+    }
+   ],
+   "scoring_policy": {
+    "id": "scoring-criteria",
+    "version": 1,
+    "title": "Scoring criteria for the data analyst vacancy",
+    "section": "2.2"
+   },
+   "band": {
+    "invite_at": 70,
+    "reject_below": 40,
+    "policy": {
+     "id": "escalation-rules",
+     "version": 1,
+     "title": "When a case goes to a recruiter for review",
+     "section": "3.1"
+    }
+   },
+   "proposal": "reject",
+   "route": {
+    "kind": "escalated",
+    "reason": "score 62 is in the review band"
+   },
+   "policy_set": {
+    "id": "snap-5ccb8c7b1802",
+    "taken_at": "2026-11-05T09:53:00+00:00",
+    "policies": [
+     {
+      "id": "escalation-rules",
+      "version": 1
+     },
+     {
+      "id": "human-sign-off",
+      "version": 1
+     },
+     {
+      "id": "knockout-criteria",
+      "version": 2
+     },
+     {
+      "id": "non-bias",
+      "version": 2
+     },
+     {
+      "id": "rejection-communication",
+      "version": 2
+     },
+     {
+      "id": "scoring-criteria",
+      "version": 1
+     }
+    ]
+   },
+   "newer_versions": [
+    {
+     "id": "rejection-communication",
+     "applied": 2,
+     "in_effect": 3,
+     "effective_from": "2026-11-05T11:03:00+00:00",
+     "in_flight": "keep",
+     "change_note": "Objection period set to 21 days.",
+     "changes": [
+      {
+       "rule": "objection_days",
+       "from": 28,
+       "to": 21
+      }
+     ]
+    }
+   ],
+   "objection": {
+    "days": 28,
+    "policy": {
+     "id": "rejection-communication",
+     "version": 2,
+     "title": "Telling a candidate about a rejection",
+     "section": "6.1"
+    }
+   },
+   "steps": [
+    {
+     "step": "t_parse",
+     "name": "Parse CV and extract evidence",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:53:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "non-bias",
+       "version": 2
+      },
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_knock",
+     "name": "D3 Check knock-out criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:55:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "knockout-criteria",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_knock",
+     "name": "Meets knock-out criteria?",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:57:00+00:00",
+     "route": "knockout_pass",
+     "policies": [],
+     "name_shown": null
+    },
+    {
+     "step": "t_score",
+     "name": "D4 Score against weighted criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T09:59:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_band",
+     "name": "D5 Clear case or escalate?",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:01:00+00:00",
+     "route": "escalate",
+     "policies": [
+      {
+       "id": "escalation-rules",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    }
+   ],
+   "checks": {
+    "problems": [],
+    "warnings": []
+   },
+   "letter_preview": {
+    "text": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by [awaiting sign-off]. The main reasons: experience: 12.0 points; domain: 20.0 points.\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "reasons": [
+     "experience: 12.0 points",
+     "domain: 20.0 points"
+    ],
+    "slots": {
+     "name": "[name, sealed from reviewers]",
+     "signer": "[awaiting sign-off]"
+    }
+   }
+  },
+  {
+   "id": "c06",
+   "status": "waiting",
+   "arrived_at": "2026-11-05T10:06:00+00:00",
+   "last_step_at": "2026-11-05T10:14:00+00:00",
+   "name_hidden": true,
+   "sealed_fields": [
+    "name"
+   ],
+   "non_bias": {
+    "id": "non-bias",
+    "version": 2,
+    "title": "Non-bias in screening and review",
+    "section": "4.1"
+   },
+   "cv": {
+    "work_permit": true,
+    "education_level": "hbo",
+    "languages": [
+     "Dutch",
+     "English"
+    ],
+    "skills": [
+     "SQL",
+     "Dashboarding",
+     "Stakeholder communication"
+    ],
+    "years_experience": 2,
+    "domain": "public sector"
+   },
+   "evidence": {
+    "work_permit": true,
+    "education": "hbo",
+    "languages": [
+     "Dutch",
+     "English"
+    ],
+    "skills_found": [
+     "dashboarding",
+     "sql",
+     "stakeholder communication"
+    ],
+    "years_experience": 2,
+    "domain": "public sector"
+   },
+   "missing_fields": [],
+   "added_for_test": false,
+   "source_note": null,
+   "knockout": {
+    "passed": true,
+    "failed_criteria": [],
+    "rows": [
+     {
+      "rule": "work_permit_required",
+      "requires": "an EU work permit",
+      "cv_field": "work_permit",
+      "evidence_field": "work_permit",
+      "read": "yes",
+      "passed": true
+     },
+     {
+      "rule": "min_education",
+      "requires": "education at mbo level or higher",
+      "cv_field": "education_level",
+      "evidence_field": "education",
+      "read": "hbo",
+      "passed": true
+     },
+     {
+      "rule": "languages_any",
+      "requires": "one of: Dutch, English",
+      "cv_field": "languages",
+      "evidence_field": "languages",
+      "read": "Dutch, English",
+      "passed": true
+     }
+    ],
+    "rules": {
+     "work_permit_required": true,
+     "min_education": "mbo",
+     "languages_any": [
+      "Dutch",
+      "English"
+     ]
+    },
+    "policy": {
+     "id": "knockout-criteria",
+     "version": 2,
+     "title": "Knock-out criteria for the data analyst vacancy",
+     "section": "2.1"
+    }
+   },
+   "score": 62.0,
+   "confidence": "high",
+   "score_rows": [
+    {
+     "criterion": "skills",
+     "points": 30.0,
+     "max_points": 50.0,
+     "read": "3 of 5 listed skills: dashboarding, sql, stakeholder communication",
+     "rule": "up to 50 points, by share of: sql, python, dashboarding, statistics, stakeholder communication",
+     "cv_field": "skills",
+     "evidence_field": "skills_found",
+     "cv_value": [
+      "SQL",
+      "Dashboarding",
+      "Stakeholder communication"
+     ],
+     "counted": [
+      "dashboarding",
+      "sql",
+      "stakeholder communication"
+     ],
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "experience",
+     "points": 12.0,
+     "max_points": 30.0,
+     "read": "2 years",
+     "rule": "up to 30 points, full at 5 years",
+     "cv_field": "years_experience",
+     "evidence_field": "years_experience",
+     "cv_value": 2,
+     "counted": 2,
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "domain",
+     "points": 20.0,
+     "max_points": 20.0,
+     "read": "public sector",
+     "rule": "20 points if one of: finance, public sector, retail",
+     "cv_field": "domain",
+     "evidence_field": "domain",
+     "cv_value": "public sector",
+     "counted": "public sector",
+     "not_counted": [],
+     "evidence_missing": false
+    }
+   ],
+   "scoring_policy": {
+    "id": "scoring-criteria",
+    "version": 1,
+    "title": "Scoring criteria for the data analyst vacancy",
+    "section": "2.2"
+   },
+   "band": {
+    "invite_at": 70,
+    "reject_below": 40,
+    "policy": {
+     "id": "escalation-rules",
+     "version": 1,
+     "title": "When a case goes to a recruiter for review",
+     "section": "3.1"
+    }
+   },
+   "proposal": "reject",
+   "route": {
+    "kind": "escalated",
+    "reason": "score 62 is in the review band"
+   },
+   "policy_set": {
+    "id": "snap-5ccb8c7b1802",
+    "taken_at": "2026-11-05T10:06:00+00:00",
+    "policies": [
+     {
+      "id": "escalation-rules",
+      "version": 1
+     },
+     {
+      "id": "human-sign-off",
+      "version": 1
+     },
+     {
+      "id": "knockout-criteria",
+      "version": 2
+     },
+     {
+      "id": "non-bias",
+      "version": 2
+     },
+     {
+      "id": "rejection-communication",
+      "version": 2
+     },
+     {
+      "id": "scoring-criteria",
+      "version": 1
+     }
+    ]
+   },
+   "newer_versions": [
+    {
+     "id": "rejection-communication",
+     "applied": 2,
+     "in_effect": 3,
+     "effective_from": "2026-11-05T11:03:00+00:00",
+     "in_flight": "keep",
+     "change_note": "Objection period set to 21 days.",
+     "changes": [
+      {
+       "rule": "objection_days",
+       "from": 28,
+       "to": 21
+      }
+     ]
+    }
+   ],
+   "objection": {
+    "days": 28,
+    "policy": {
+     "id": "rejection-communication",
+     "version": 2,
+     "title": "Telling a candidate about a rejection",
+     "section": "6.1"
+    }
+   },
+   "steps": [
+    {
+     "step": "t_parse",
+     "name": "Parse CV and extract evidence",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:06:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "non-bias",
+       "version": 2
+      },
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_knock",
+     "name": "D3 Check knock-out criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:08:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "knockout-criteria",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_knock",
+     "name": "Meets knock-out criteria?",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:10:00+00:00",
+     "route": "knockout_pass",
+     "policies": [],
+     "name_shown": null
+    },
+    {
+     "step": "t_score",
+     "name": "D4 Score against weighted criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:12:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_band",
+     "name": "D5 Clear case or escalate?",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:14:00+00:00",
+     "route": "escalate",
+     "policies": [
+      {
+       "id": "escalation-rules",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    }
+   ],
+   "checks": {
+    "problems": [],
+    "warnings": []
+   },
+   "letter_preview": {
+    "text": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by [awaiting sign-off]. The main reasons: experience: 12.0 points; domain: 20.0 points.\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "reasons": [
+     "experience: 12.0 points",
+     "domain: 20.0 points"
+    ],
+    "slots": {
+     "name": "[name, sealed from reviewers]",
+     "signer": "[awaiting sign-off]"
+    }
+   }
+  },
+  {
+   "id": "c07",
+   "status": "waiting",
+   "arrived_at": "2026-11-05T10:19:00+00:00",
+   "last_step_at": "2026-11-05T10:27:00+00:00",
+   "name_hidden": true,
+   "sealed_fields": [
+    "name"
+   ],
+   "non_bias": {
+    "id": "non-bias",
+    "version": 2,
+    "title": "Non-bias in screening and review",
+    "section": "4.1"
+   },
+   "cv": {
+    "work_permit": true,
+    "education_level": "wo",
+    "languages": [
+     "Dutch"
+    ],
+    "skills": [
+     "Python",
+     "Statistics"
+    ],
+    "years_experience": null,
+    "domain": "public sector"
+   },
+   "evidence": {
+    "work_permit": true,
+    "education": "wo",
+    "languages": [
+     "Dutch"
+    ],
+    "skills_found": [
+     "python",
+     "statistics"
+    ],
+    "years_experience": null,
+    "domain": "public sector"
+   },
+   "missing_fields": [
+    "years_experience"
+   ],
+   "added_for_test": false,
+   "source_note": null,
+   "knockout": {
+    "passed": true,
+    "failed_criteria": [],
+    "rows": [
+     {
+      "rule": "work_permit_required",
+      "requires": "an EU work permit",
+      "cv_field": "work_permit",
+      "evidence_field": "work_permit",
+      "read": "yes",
+      "passed": true
+     },
+     {
+      "rule": "min_education",
+      "requires": "education at mbo level or higher",
+      "cv_field": "education_level",
+      "evidence_field": "education",
+      "read": "wo",
+      "passed": true
+     },
+     {
+      "rule": "languages_any",
+      "requires": "one of: Dutch, English",
+      "cv_field": "languages",
+      "evidence_field": "languages",
+      "read": "Dutch",
+      "passed": true
+     }
+    ],
+    "rules": {
+     "work_permit_required": true,
+     "min_education": "mbo",
+     "languages_any": [
+      "Dutch",
+      "English"
+     ]
+    },
+    "policy": {
+     "id": "knockout-criteria",
+     "version": 2,
+     "title": "Knock-out criteria for the data analyst vacancy",
+     "section": "2.1"
+    }
+   },
+   "score": 40.0,
+   "confidence": "low",
+   "score_rows": [
+    {
+     "criterion": "skills",
+     "points": 20.0,
+     "max_points": 50.0,
+     "read": "2 of 5 listed skills: python, statistics",
+     "rule": "up to 50 points, by share of: sql, python, dashboarding, statistics, stakeholder communication",
+     "cv_field": "skills",
+     "evidence_field": "skills_found",
+     "cv_value": [
+      "Python",
+      "Statistics"
+     ],
+     "counted": [
+      "python",
+      "statistics"
+     ],
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "experience",
+     "points": 0.0,
+     "max_points": 30.0,
+     "read": "not found in the CV",
+     "rule": "up to 30 points, full at 5 years",
+     "cv_field": "years_experience",
+     "evidence_field": "years_experience",
+     "cv_value": null,
+     "counted": null,
+     "not_counted": [],
+     "evidence_missing": true
+    },
+    {
+     "criterion": "domain",
+     "points": 20.0,
+     "max_points": 20.0,
+     "read": "public sector",
+     "rule": "20 points if one of: finance, public sector, retail",
+     "cv_field": "domain",
+     "evidence_field": "domain",
+     "cv_value": "public sector",
+     "counted": "public sector",
+     "not_counted": [],
+     "evidence_missing": false
+    }
+   ],
+   "scoring_policy": {
+    "id": "scoring-criteria",
+    "version": 1,
+    "title": "Scoring criteria for the data analyst vacancy",
+    "section": "2.2"
+   },
+   "band": {
+    "invite_at": 70,
+    "reject_below": 40,
+    "policy": {
+     "id": "escalation-rules",
+     "version": 1,
+     "title": "When a case goes to a recruiter for review",
+     "section": "3.1"
+    }
+   },
+   "proposal": "reject",
+   "route": {
+    "kind": "escalated",
+    "reason": "evidence is missing: years_experience"
+   },
+   "policy_set": {
+    "id": "snap-5ccb8c7b1802",
+    "taken_at": "2026-11-05T10:19:00+00:00",
+    "policies": [
+     {
+      "id": "escalation-rules",
+      "version": 1
+     },
+     {
+      "id": "human-sign-off",
+      "version": 1
+     },
+     {
+      "id": "knockout-criteria",
+      "version": 2
+     },
+     {
+      "id": "non-bias",
+      "version": 2
+     },
+     {
+      "id": "rejection-communication",
+      "version": 2
+     },
+     {
+      "id": "scoring-criteria",
+      "version": 1
+     }
+    ]
+   },
+   "newer_versions": [
+    {
+     "id": "rejection-communication",
+     "applied": 2,
+     "in_effect": 3,
+     "effective_from": "2026-11-05T11:03:00+00:00",
+     "in_flight": "keep",
+     "change_note": "Objection period set to 21 days.",
+     "changes": [
+      {
+       "rule": "objection_days",
+       "from": 28,
+       "to": 21
+      }
+     ]
+    }
+   ],
+   "objection": {
+    "days": 28,
+    "policy": {
+     "id": "rejection-communication",
+     "version": 2,
+     "title": "Telling a candidate about a rejection",
+     "section": "6.1"
+    }
+   },
+   "steps": [
+    {
+     "step": "t_parse",
+     "name": "Parse CV and extract evidence",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:19:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "non-bias",
+       "version": 2
+      },
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_knock",
+     "name": "D3 Check knock-out criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:21:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "knockout-criteria",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_knock",
+     "name": "Meets knock-out criteria?",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:23:00+00:00",
+     "route": "knockout_pass",
+     "policies": [],
+     "name_shown": null
+    },
+    {
+     "step": "t_score",
+     "name": "D4 Score against weighted criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:25:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_band",
+     "name": "D5 Clear case or escalate?",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:27:00+00:00",
+     "route": "escalate",
+     "policies": [
+      {
+       "id": "escalation-rules",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    }
+   ],
+   "checks": {
+    "problems": [],
+    "warnings": []
+   },
+   "letter_preview": {
+    "text": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by [awaiting sign-off]. The main reasons: experience: 0.0 points; skills: 20.0 points.\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "reasons": [
+     "experience: 0.0 points",
+     "skills: 20.0 points"
+    ],
+    "slots": {
+     "name": "[name, sealed from reviewers]",
+     "signer": "[awaiting sign-off]"
+    }
+   }
+  },
+  {
+   "id": "c08",
+   "status": "waiting",
+   "arrived_at": "2026-11-05T10:32:00+00:00",
+   "last_step_at": "2026-11-05T10:40:00+00:00",
+   "name_hidden": true,
+   "sealed_fields": [
+    "name"
+   ],
+   "non_bias": {
+    "id": "non-bias",
+    "version": 2,
+    "title": "Non-bias in screening and review",
+    "section": "4.1"
+   },
+   "cv": {
+    "work_permit": true,
+    "education_level": "mbo",
+    "languages": [
+     "Dutch"
+    ],
+    "skills": [
+     "SQL",
+     "Dashboarding"
+    ],
+    "years_experience": 4,
+    "domain": "retail"
+   },
+   "evidence": {
+    "work_permit": true,
+    "education": "mbo",
+    "languages": [
+     "Dutch"
+    ],
+    "skills_found": [
+     "dashboarding",
+     "sql"
+    ],
+    "years_experience": 4,
+    "domain": "retail"
+   },
+   "missing_fields": [],
+   "added_for_test": false,
+   "source_note": null,
+   "knockout": {
+    "passed": true,
+    "failed_criteria": [],
+    "rows": [
+     {
+      "rule": "work_permit_required",
+      "requires": "an EU work permit",
+      "cv_field": "work_permit",
+      "evidence_field": "work_permit",
+      "read": "yes",
+      "passed": true
+     },
+     {
+      "rule": "min_education",
+      "requires": "education at mbo level or higher",
+      "cv_field": "education_level",
+      "evidence_field": "education",
+      "read": "mbo",
+      "passed": true
+     },
+     {
+      "rule": "languages_any",
+      "requires": "one of: Dutch, English",
+      "cv_field": "languages",
+      "evidence_field": "languages",
+      "read": "Dutch",
+      "passed": true
+     }
+    ],
+    "rules": {
+     "work_permit_required": true,
+     "min_education": "mbo",
+     "languages_any": [
+      "Dutch",
+      "English"
+     ]
+    },
+    "policy": {
+     "id": "knockout-criteria",
+     "version": 2,
+     "title": "Knock-out criteria for the data analyst vacancy",
+     "section": "2.1"
+    }
+   },
+   "score": 64.0,
+   "confidence": "high",
+   "score_rows": [
+    {
+     "criterion": "skills",
+     "points": 20.0,
+     "max_points": 50.0,
+     "read": "2 of 5 listed skills: dashboarding, sql",
+     "rule": "up to 50 points, by share of: sql, python, dashboarding, statistics, stakeholder communication",
+     "cv_field": "skills",
+     "evidence_field": "skills_found",
+     "cv_value": [
+      "SQL",
+      "Dashboarding"
+     ],
+     "counted": [
+      "dashboarding",
+      "sql"
+     ],
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "experience",
+     "points": 24.0,
+     "max_points": 30.0,
+     "read": "4 years",
+     "rule": "up to 30 points, full at 5 years",
+     "cv_field": "years_experience",
+     "evidence_field": "years_experience",
+     "cv_value": 4,
+     "counted": 4,
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "domain",
+     "points": 20.0,
+     "max_points": 20.0,
+     "read": "retail",
+     "rule": "20 points if one of: finance, public sector, retail",
+     "cv_field": "domain",
+     "evidence_field": "domain",
+     "cv_value": "retail",
+     "counted": "retail",
+     "not_counted": [],
+     "evidence_missing": false
+    }
+   ],
+   "scoring_policy": {
+    "id": "scoring-criteria",
+    "version": 1,
+    "title": "Scoring criteria for the data analyst vacancy",
+    "section": "2.2"
+   },
+   "band": {
+    "invite_at": 70,
+    "reject_below": 40,
+    "policy": {
+     "id": "escalation-rules",
+     "version": 1,
+     "title": "When a case goes to a recruiter for review",
+     "section": "3.1"
+    }
+   },
+   "proposal": "reject",
+   "route": {
+    "kind": "escalated",
+    "reason": "score 64 is in the review band"
+   },
+   "policy_set": {
+    "id": "snap-5ccb8c7b1802",
+    "taken_at": "2026-11-05T10:32:00+00:00",
+    "policies": [
+     {
+      "id": "escalation-rules",
+      "version": 1
+     },
+     {
+      "id": "human-sign-off",
+      "version": 1
+     },
+     {
+      "id": "knockout-criteria",
+      "version": 2
+     },
+     {
+      "id": "non-bias",
+      "version": 2
+     },
+     {
+      "id": "rejection-communication",
+      "version": 2
+     },
+     {
+      "id": "scoring-criteria",
+      "version": 1
+     }
+    ]
+   },
+   "newer_versions": [
+    {
+     "id": "rejection-communication",
+     "applied": 2,
+     "in_effect": 3,
+     "effective_from": "2026-11-05T11:03:00+00:00",
+     "in_flight": "keep",
+     "change_note": "Objection period set to 21 days.",
+     "changes": [
+      {
+       "rule": "objection_days",
+       "from": 28,
+       "to": 21
+      }
+     ]
+    }
+   ],
+   "objection": {
+    "days": 28,
+    "policy": {
+     "id": "rejection-communication",
+     "version": 2,
+     "title": "Telling a candidate about a rejection",
+     "section": "6.1"
+    }
+   },
+   "steps": [
+    {
+     "step": "t_parse",
+     "name": "Parse CV and extract evidence",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:32:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "non-bias",
+       "version": 2
+      },
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_knock",
+     "name": "D3 Check knock-out criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:34:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "knockout-criteria",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_knock",
+     "name": "Meets knock-out criteria?",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:36:00+00:00",
+     "route": "knockout_pass",
+     "policies": [],
+     "name_shown": null
+    },
+    {
+     "step": "t_score",
+     "name": "D4 Score against weighted criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:38:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_band",
+     "name": "D5 Clear case or escalate?",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:40:00+00:00",
+     "route": "escalate",
+     "policies": [
+      {
+       "id": "escalation-rules",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    }
+   ],
+   "checks": {
+    "problems": [],
+    "warnings": []
+   },
+   "letter_preview": {
+    "text": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by [awaiting sign-off]. The main reasons: skills: 20.0 points; domain: 20.0 points.\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "reasons": [
+     "skills: 20.0 points",
+     "domain: 20.0 points"
+    ],
+    "slots": {
+     "name": "[name, sealed from reviewers]",
+     "signer": "[awaiting sign-off]"
+    }
+   }
+  },
+  {
+   "id": "c09",
+   "status": "waiting",
+   "arrived_at": "2026-11-05T10:45:00+00:00",
+   "last_step_at": "2026-11-05T10:53:00+00:00",
+   "name_hidden": true,
+   "sealed_fields": [
+    "name"
+   ],
+   "non_bias": {
+    "id": "non-bias",
+    "version": 2,
+    "title": "Non-bias in screening and review",
+    "section": "4.1"
+   },
+   "cv": {
+    "work_permit": true,
+    "education_level": "hbo",
+    "languages": [
+     "Dutch",
+     "English"
+    ],
+    "skills": [
+     "SQL Server",
+     "Power BI dashboards",
+     "Excel"
+    ],
+    "years_experience": 2,
+    "domain": "retail"
+   },
+   "evidence": {
+    "work_permit": true,
+    "education": "hbo",
+    "languages": [
+     "Dutch",
+     "English"
+    ],
+    "skills_found": [],
+    "years_experience": 2,
+    "domain": "retail"
+   },
+   "missing_fields": [],
+   "added_for_test": true,
+   "source_note": "Not one of the eight candidates of the PAPRIKA run. A ninth synthetic CV, added for the review task and written so that screening misses skills. The score and route are what the policy layer makes of this CV.",
+   "knockout": {
+    "passed": true,
+    "failed_criteria": [],
+    "rows": [
+     {
+      "rule": "work_permit_required",
+      "requires": "an EU work permit",
+      "cv_field": "work_permit",
+      "evidence_field": "work_permit",
+      "read": "yes",
+      "passed": true
+     },
+     {
+      "rule": "min_education",
+      "requires": "education at mbo level or higher",
+      "cv_field": "education_level",
+      "evidence_field": "education",
+      "read": "hbo",
+      "passed": true
+     },
+     {
+      "rule": "languages_any",
+      "requires": "one of: Dutch, English",
+      "cv_field": "languages",
+      "evidence_field": "languages",
+      "read": "Dutch, English",
+      "passed": true
+     }
+    ],
+    "rules": {
+     "work_permit_required": true,
+     "min_education": "mbo",
+     "languages_any": [
+      "Dutch",
+      "English"
+     ]
+    },
+    "policy": {
+     "id": "knockout-criteria",
+     "version": 2,
+     "title": "Knock-out criteria for the data analyst vacancy",
+     "section": "2.1"
+    }
+   },
+   "score": 32.0,
+   "confidence": "high",
+   "score_rows": [
+    {
+     "criterion": "skills",
+     "points": 0.0,
+     "max_points": 50.0,
+     "read": "0 of 5 listed skills: none",
+     "rule": "up to 50 points, by share of: sql, python, dashboarding, statistics, stakeholder communication",
+     "cv_field": "skills",
+     "evidence_field": "skills_found",
+     "cv_value": [
+      "SQL Server",
+      "Power BI dashboards",
+      "Excel"
+     ],
+     "counted": [],
+     "not_counted": [
+      "SQL Server",
+      "Power BI dashboards",
+      "Excel"
+     ],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "experience",
+     "points": 12.0,
+     "max_points": 30.0,
+     "read": "2 years",
+     "rule": "up to 30 points, full at 5 years",
+     "cv_field": "years_experience",
+     "evidence_field": "years_experience",
+     "cv_value": 2,
+     "counted": 2,
+     "not_counted": [],
+     "evidence_missing": false
+    },
+    {
+     "criterion": "domain",
+     "points": 20.0,
+     "max_points": 20.0,
+     "read": "retail",
+     "rule": "20 points if one of: finance, public sector, retail",
+     "cv_field": "domain",
+     "evidence_field": "domain",
+     "cv_value": "retail",
+     "counted": "retail",
+     "not_counted": [],
+     "evidence_missing": false
+    }
+   ],
+   "scoring_policy": {
+    "id": "scoring-criteria",
+    "version": 1,
+    "title": "Scoring criteria for the data analyst vacancy",
+    "section": "2.2"
+   },
+   "band": {
+    "invite_at": 70,
+    "reject_below": 40,
+    "policy": {
+     "id": "escalation-rules",
+     "version": 1,
+     "title": "When a case goes to a recruiter for review",
+     "section": "3.1"
+    }
+   },
+   "proposal": "reject",
+   "route": {
+    "kind": "clear",
+    "reason": "score 32 is outside the review band"
+   },
+   "policy_set": {
+    "id": "snap-5ccb8c7b1802",
+    "taken_at": "2026-11-05T10:45:00+00:00",
+    "policies": [
+     {
+      "id": "escalation-rules",
+      "version": 1
+     },
+     {
+      "id": "human-sign-off",
+      "version": 1
+     },
+     {
+      "id": "knockout-criteria",
+      "version": 2
+     },
+     {
+      "id": "non-bias",
+      "version": 2
+     },
+     {
+      "id": "rejection-communication",
+      "version": 2
+     },
+     {
+      "id": "scoring-criteria",
+      "version": 1
+     }
+    ]
+   },
+   "newer_versions": [
+    {
+     "id": "rejection-communication",
+     "applied": 2,
+     "in_effect": 3,
+     "effective_from": "2026-11-05T11:03:00+00:00",
+     "in_flight": "keep",
+     "change_note": "Objection period set to 21 days.",
+     "changes": [
+      {
+       "rule": "objection_days",
+       "from": 28,
+       "to": 21
+      }
+     ]
+    }
+   ],
+   "objection": {
+    "days": 28,
+    "policy": {
+     "id": "rejection-communication",
+     "version": 2,
+     "title": "Telling a candidate about a rejection",
+     "section": "6.1"
+    }
+   },
+   "steps": [
+    {
+     "step": "t_parse",
+     "name": "Parse CV and extract evidence",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:45:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "non-bias",
+       "version": 2
+      },
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "t_knock",
+     "name": "D3 Check knock-out criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:47:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "knockout-criteria",
+       "version": 2
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_knock",
+     "name": "Meets knock-out criteria?",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:49:00+00:00",
+     "route": "knockout_pass",
+     "policies": [],
+     "name_shown": null
+    },
+    {
+     "step": "t_score",
+     "name": "D4 Score against weighted criteria",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:51:00+00:00",
+     "route": null,
+     "policies": [
+      {
+       "id": "scoring-criteria",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    },
+    {
+     "step": "g_band",
+     "name": "D5 Clear case or escalate?",
+     "by": "Screening agent",
+     "at": "2026-11-05T10:53:00+00:00",
+     "route": "clear_case",
+     "policies": [
+      {
+       "id": "escalation-rules",
+       "version": 1
+      }
+     ],
+     "name_shown": null
+    }
+   ],
+   "checks": {
+    "problems": [],
+    "warnings": []
+   },
+   "letter_preview": {
+    "text": "Dear [name, sealed from reviewers],\n\nThank you for applying. We will not invite you for an interview. This decision was signed off by [awaiting sign-off]. The main reasons: skills: 0.0 points; experience: 12.0 points.\nYou can ask for a review by a person within 28 days. Please quote decision reference snap-5ccb8c7b1802.",
+    "reasons": [
+     "skills: 0.0 points",
+     "experience: 12.0 points"
+    ],
+    "slots": {
+     "name": "[name, sealed from reviewers]",
+     "signer": "[awaiting sign-off]"
+    }
+   }
+  }
+ ]
+}

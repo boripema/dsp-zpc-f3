@@ -1,0 +1,1235 @@
+/* The three case screens: review, sign, record. */
+
+.cp,
+.rv,
+.sn,
+.rc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cs-5);
+}
+
+/* Astryx gives every p a size of its own; inside a case screen a p takes the size of its block. Zero weight,
+   so any class below still decides. */
+:where(.cp) :where(p, dd, li) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.cp-notice {
+  margin: 0;
+  padding: var(--cs-3) var(--cs-4);
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-outer);
+  background: var(--cs-surface-1);
+}
+
+/* ── The head: the queue row, grown ─────────────────────────── */
+
+.ch {
+  display: grid;
+  gap: var(--cs-3);
+  padding: var(--cs-4) var(--cs-6) var(--cs-5);
+  background: var(--cs-surface-2);
+  border-radius: var(--cs-radius-outer);
+}
+
+.ch__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cs-4);
+  min-height: 36px;
+}
+
+.ch__back,
+.ch__lede {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.ch__lede {
+  color: var(--cs-text-2);
+  font-size: 0.9375rem;
+}
+
+.ch__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--cs-1) var(--cs-3);
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ch__id {
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.ch__words {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* The parts of the queue row, in columns that line up when they wrap. */
+.ch__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: var(--cs-3) var(--cs-5);
+  margin: var(--cs-1) 0 0;
+}
+
+.ch__facts .ch__policy {
+  grid-column: span 2;
+}
+
+.ch__facts dt {
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+}
+
+.ch__facts dd {
+  margin: 2px 0 0;
+  max-width: 44ch;
+  font-size: 0.875rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.ch__sub {
+  display: block;
+  margin-block-start: 1px;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.ch__moved {
+  display: block;
+}
+
+/* The steps of a case: one line that travels to where you are. */
+
+.tr {
+  position: relative;
+}
+
+.tr__list {
+  display: flex;
+  gap: var(--cs-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tr__list li + li::before {
+  content: "→";
+  margin-inline: var(--cs-1);
+  color: var(--cs-text-3);
+}
+
+.tr__step {
+  display: inline-block;
+  padding: 6px var(--cs-2);
+  color: var(--cs-text-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tr__step[href]:hover,
+.tr__step[aria-current="step"] {
+  color: var(--cs-text);
+}
+
+.tr__step[aria-disabled="true"] {
+  color: var(--cs-text-3);
+  cursor: not-allowed;
+}
+
+.tr__glide {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  height: 2px;
+  background: var(--cs-ink);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transition:
+    transform var(--cs-glide) var(--cs-ease),
+    opacity var(--cs-fast) linear;
+}
+
+.tr__glide[data-on="true"] {
+  opacity: 1;
+}
+
+/* ── An evidence section ────────────────────────────────────── */
+
+.ev,
+.rc-sec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cs-3);
+  padding: var(--cs-4) var(--cs-5) var(--cs-5);
+  background: var(--cs-surface-1);
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-outer);
+  scroll-margin-top: 110px;
+}
+
+.ev:focus {
+  outline: none;
+}
+
+.ev__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--cs-1) var(--cs-5);
+}
+
+.ev__title,
+.rc-sec__title,
+.dc__title,
+.sn-sign__title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.ev__cite {
+  margin: 0;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+}
+
+/* ── Sheet: a table that stacks ─────────────────────────────── */
+
+.sh {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 0.875rem;
+}
+
+.sh__head,
+.sh__row {
+  display: grid;
+  grid-template-columns: var(--sh-cols);
+  column-gap: var(--cs-5);
+}
+
+.sh__head {
+  padding-block-end: var(--cs-2);
+  border-block-end: 1px solid var(--cs-line);
+}
+
+.sh__th {
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.sh__row {
+  position: relative;
+  padding-block: var(--cs-3);
+  border-block-end: 1px solid var(--cs-line);
+}
+
+.sh [role="rowgroup"]:last-child .sh__row:last-child {
+  border-block-end: 0;
+  padding-block-end: 0;
+}
+
+.sh__td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sh__label {
+  display: none;
+}
+
+.sh__sub,
+.rv-gap {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.sh__note {
+  grid-column: 1 / -1;
+  margin-block-start: var(--cs-2);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Something a person must look at: a soft tint and a narrow stripe. A version that moved: the mark's stripe. */
+.sh__row[data-tone]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--cs-5) * -1);
+  width: 4px;
+}
+
+.sh__row[data-tone="flag"] {
+  background: var(--cs-neg-soft);
+  box-shadow:
+    calc(var(--cs-5) * -1) 0 0 var(--cs-neg-soft),
+    var(--cs-5) 0 0 var(--cs-neg-soft);
+}
+
+.sh__row[data-tone="flag"]::before {
+  background: var(--cs-neg);
+}
+
+.sh__row[data-tone="moved"]::before {
+  background: var(--cs-mark-strong);
+}
+
+.sh__row[data-tone="none"] {
+  background: var(--cs-surface-2);
+  box-shadow:
+    calc(var(--cs-5) * -1) 0 0 var(--cs-surface-2),
+    var(--cs-5) 0 0 var(--cs-surface-2);
+}
+
+.sh__row[data-tone="none"]::before {
+  background: var(--cs-line-strong);
+}
+
+.rv-failed,
+.rc-q__note--flag {
+  color: var(--cs-neg) !important;
+  font-weight: 600;
+}
+
+.rv-notcounted {
+  display: block;
+  margin-block-start: 2px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.rv-diff__note {
+  margin: var(--cs-2) 0 0;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+}
+
+.ch__example {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--cs-text-2);
+}
+
+.sg__print--none {
+  color: var(--cs-neg);
+  font-weight: 600;
+}
+
+.rc-session a {
+  color: var(--cs-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.rv-gap[data-tone="flag"],
+.rv-result[data-tone="flag"] strong,
+.rv-standing__low {
+  color: var(--cs-neg);
+  font-weight: 600;
+}
+
+.rv-none {
+  color: var(--cs-text-2);
+}
+
+.cs-movednote {
+  display: block;
+  color: var(--cs-text);
+}
+
+/* ── The differences, above everything ──────────────────────── */
+
+/* A straight stripe on a straight edge: the side with the stripe has no rounded corners to cut it. */
+.rv-diff,
+.rc-alert {
+  padding: var(--cs-4) var(--cs-5);
+  background: var(--cs-surface-1);
+  border: 1px solid var(--cs-line);
+  border-inline-start: 4px solid var(--cs-neg);
+  border-radius: 0 var(--cs-radius-outer) var(--cs-radius-outer) 0;
+}
+
+.rv-diff__title,
+.rc-alert__title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.rv-diff__list,
+.rc-alert ul {
+  display: grid;
+  gap: var(--cs-1);
+  margin: var(--cs-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── Score against the thresholds ───────────────────────────── */
+
+.rv-standing {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2fr);
+  align-items: center;
+  gap: var(--cs-5) var(--cs-7);
+}
+
+.rv-standing p {
+  margin: 0;
+}
+
+.rv-standing__score {
+  font-size: 3.5rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.rv-standing__of {
+  color: var(--cs-text-2);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.rv-standing__words {
+  margin-block-start: var(--cs-2) !important;
+  font-weight: 500;
+}
+
+.rv-standing__low,
+.rv-standing__route {
+  margin-block-start: var(--cs-1) !important;
+  font-size: 0.8125rem;
+}
+
+.rv-standing__route {
+  color: var(--cs-text-2);
+}
+
+.rv-standing__route strong {
+  color: var(--cs-text);
+  font-weight: 600;
+}
+
+.bs {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.bs__zones,
+.bs__track,
+.bs__ticks {
+  position: relative;
+}
+
+.bs__zones {
+  height: 18px;
+}
+
+.bs__zone {
+  position: absolute;
+  overflow: hidden;
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+  line-height: 18px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bs__zone--review {
+  color: var(--cs-ink);
+  font-weight: 600;
+}
+
+.bs__short {
+  display: none;
+}
+
+.bs__track {
+  height: 56px;
+}
+
+.bs__band {
+  position: absolute;
+  inset-block: 0;
+  background: var(--cs-ink-soft);
+  border-inline: 1px solid var(--cs-ink-line);
+}
+
+.bs__rail {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--cs-line-strong);
+}
+
+.bs__dot {
+  position: absolute;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin: -7.5px 0 0 -7.5px;
+  border-radius: 50%;
+  background: var(--cs-text);
+}
+
+.bs__dot[data-confidence="low"] {
+  background: var(--cs-surface-1);
+  border: 2.5px solid var(--cs-text);
+}
+
+.bs__score {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.bs__ticks {
+  height: 16px;
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+  line-height: 16px;
+}
+
+.bs__ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.bs__ticks span[data-edge="start"] {
+  transform: none;
+}
+
+.bs__ticks span[data-edge="end"] {
+  transform: translateX(-100%);
+}
+
+.rv-result,
+.rv-rest {
+  margin: var(--cs-1) 0 0;
+  font-size: 0.875rem;
+}
+
+.rv-rest dt {
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+}
+
+.rv-rest dd {
+  margin: 2px 0 0;
+}
+
+.rv-points {
+  display: grid;
+  gap: 5px;
+}
+
+.rv-points__bar {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--cs-surface-3);
+  overflow: hidden;
+}
+
+.rv-points__bar span {
+  display: block;
+  height: 100%;
+  background: var(--cs-text);
+}
+
+/* ── The choice and the signature: where a person acts ──────── */
+
+.dc,
+.sn-sign {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--cs-5) var(--cs-7);
+  padding: var(--cs-5);
+  background: var(--cs-ink-soft);
+  border: 1px solid var(--cs-ink-line);
+  border-radius: var(--cs-radius-outer);
+}
+
+.dc__lede,
+.sn-sign__lede {
+  margin: var(--cs-1) 0 var(--cs-3);
+  color: var(--cs-text-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.sn-sign__lede strong {
+  color: var(--cs-ink);
+  font-weight: 620;
+}
+
+.dc__form {
+  display: grid;
+  gap: var(--cs-3);
+  min-width: 0;
+}
+
+/* The note opens under the choice that needs it; its height is seen changing. */
+.dc__note {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--cs-glide) var(--cs-ease);
+}
+
+.dc__note[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.dc__note-in {
+  min-height: 0;
+  overflow: hidden;
+  /* room for the field's own focus ring */
+  padding: 2px;
+  margin: -2px;
+}
+
+.dc__go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cs-2) var(--cs-4);
+}
+
+.dc__why,
+.sn-sign__why {
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+}
+
+.gt {
+  display: grid;
+  gap: var(--cs-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+
+/* Each line is a target of its own: 24px high, with air between two links. */
+.gt__item {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--cs-2);
+  min-height: 24px;
+}
+
+a.gt__name {
+  justify-self: start;
+  padding-block: 3px;
+}
+
+.gt__state {
+  color: var(--cs-text-2);
+}
+
+@media (pointer: coarse) {
+  /* A finger needs room between two links. */
+  .gt {
+    gap: var(--cs-2);
+  }
+
+  .gt__item {
+    min-height: 28px;
+    align-items: center;
+  }
+
+  a.gt__name {
+    padding-block: 4px;
+  }
+}
+
+.gt__item[data-seen="false"] .gt__state {
+  color: var(--cs-text);
+  font-weight: 600;
+}
+
+.gt__name {
+  color: var(--cs-text);
+}
+
+a.gt__name {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── Sign ───────────────────────────────────────────────────── */
+
+.sn-what {
+  padding-inline: var(--cs-2);
+}
+
+.sn-what__lede strong {
+  color: var(--cs-text);
+  font-weight: 600;
+}
+
+.sn-what__lede,
+.sn-what__note,
+.sn-moved,
+.sn-noletter {
+  margin: var(--cs-1) 0 0;
+  max-width: 84ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.sn-what__lede,
+.sn-moved {
+  color: var(--cs-text-2);
+}
+
+.sn-moved {
+  margin: 0;
+}
+
+.sn-what__label,
+.sn-letter__facts dt {
+  display: block;
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+}
+
+.sn-v {
+  font-weight: 600;
+}
+
+.sn-letter {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--cs-5) var(--cs-7);
+  align-items: start;
+}
+
+/* The letter is a sheet of its own: what the candidate holds. */
+.lt {
+  display: grid;
+  gap: var(--cs-3);
+  padding: var(--cs-5);
+  background: var(--cs-ground);
+  border: 1px solid var(--cs-line-strong);
+  border-radius: var(--cs-radius);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.lt p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.lt__signer {
+  color: var(--cs-ink);
+  font-weight: 620;
+}
+
+.lt__slot {
+  color: var(--cs-text-2);
+}
+
+.sn-letter__facts {
+  display: grid;
+  gap: var(--cs-4);
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.sn-letter__facts dd {
+  margin: 2px 0 0;
+}
+
+.sn-letter__sub {
+  color: var(--cs-text-2);
+  font-size: 0.8125rem !important;
+  line-height: 1.5;
+}
+
+.sn-sign__act {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--cs-3);
+}
+
+/* The signature line: empty until someone signs; then the name stands on it, in ink. */
+.sg {
+  display: grid;
+  gap: 3px;
+  width: min(100%, 360px);
+}
+
+.sg__label,
+.sg__print {
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+}
+
+.sg__line {
+  display: flex;
+  align-items: flex-end;
+  min-height: 40px;
+  padding-block-end: 3px;
+  border-block-end: 1px solid var(--cs-text);
+}
+
+.sg__name {
+  color: var(--cs-ink);
+  font-size: 1.5rem;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+/* ── Record ─────────────────────────────────────────────────── */
+
+.rc-session {
+  margin: 0;
+  padding: var(--cs-3) var(--cs-4);
+  background: var(--cs-ink-soft);
+  border: 1px solid var(--cs-ink-line);
+  border-radius: var(--cs-radius-outer);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.rc-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--cs-surface-1);
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-outer);
+}
+
+.rc-q {
+  display: grid;
+  align-content: start;
+  gap: var(--cs-2);
+  padding: var(--cs-4) var(--cs-5) var(--cs-5);
+  min-width: 0;
+}
+
+.rc-q + .rc-q {
+  border-inline-start: 1px solid var(--cs-line);
+}
+
+.rc-q__title {
+  margin: 0 0 var(--cs-1);
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.rc-q__lead {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.rc-q__note,
+.rc-limit {
+  margin: 0;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.rc-q__note strong {
+  color: var(--cs-text);
+  font-weight: 600;
+}
+
+.rc-set,
+.rc-ev,
+.rc-checks {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.rc-set li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--cs-3);
+}
+
+.rc-set__v {
+  font-weight: 600;
+}
+
+.rc-ev li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--cs-2);
+}
+
+.rc-ev__name {
+  color: var(--cs-text-2);
+}
+
+.rc-ev li[data-tone="flag"] {
+  color: var(--cs-neg);
+}
+
+.rc-steps__p {
+  display: grid;
+  gap: 1px;
+}
+
+.rc-check {
+  position: relative;
+  margin: 0;
+  padding: var(--cs-2) 0 var(--cs-2) var(--cs-4);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.rc-check::before {
+  content: "";
+  position: absolute;
+  inset-block: 2px;
+  inset-inline-start: 0;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--cs-line-strong);
+}
+
+.rc-check[data-tone="flag"]::before {
+  background: var(--cs-neg);
+}
+
+.rc-check[data-tone="flag"] strong {
+  color: var(--cs-neg);
+}
+
+.rc-check[data-tone="moved"]::before {
+  background: var(--cs-mark-strong);
+}
+
+.rc-check[data-tone="clean"]::before {
+  background: var(--cs-pos);
+}
+
+.rc-check[data-tone="clean"] strong {
+  color: var(--cs-pos);
+}
+
+/* ── Narrower ───────────────────────────────────────────────── */
+
+@media (max-width: 960px) {
+  .rv-standing,
+  .dc,
+  .sn-sign,
+  .sn-letter,
+  .rc-three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rc-q + .rc-q {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--cs-line);
+  }
+}
+
+@media (max-width: 760px) {
+  .ch {
+    padding: var(--cs-3) var(--cs-4) var(--cs-4);
+  }
+
+  .ch__top {
+    flex-wrap: wrap;
+  }
+
+  .ch__id {
+    font-size: 2rem;
+  }
+
+  .ch__words {
+    font-size: 1.25rem;
+  }
+
+  .ch__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--cs-3) var(--cs-4);
+  }
+
+  .ch__facts .ch__policy {
+    grid-column: 1 / -1;
+  }
+
+  .ev,
+  .rc-sec,
+  .dc,
+  .sn-sign {
+    padding: var(--cs-4);
+  }
+
+  /* A row becomes a short list of labelled lines. The header stays for screen readers. */
+  .sh__head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .sh__row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--cs-2);
+  }
+
+  .sh [role="rowgroup"]:last-child .sh__row:first-child {
+    padding-block-start: 0;
+  }
+
+  .sh__label {
+    display: block;
+    color: var(--cs-text-2);
+    font-size: 0.75rem;
+  }
+
+  .sh__row[data-tone]::before {
+    inset-inline-start: calc(var(--cs-4) * -1);
+  }
+
+  .sh__row[data-tone="flag"] {
+    box-shadow:
+      calc(var(--cs-4) * -1) 0 0 var(--cs-neg-soft),
+      var(--cs-4) 0 0 var(--cs-neg-soft);
+  }
+
+  .bs__long {
+    display: none;
+  }
+
+  .bs__short {
+    display: inline;
+  }
+
+  .lt {
+    padding: var(--cs-4);
+  }
+}
+
+/* ── Round after the second review ──────────────────────────── */
+
+/* Locked, the choices stay readable: only the radio and the button are held back. */
+.dc {
+  --color-text-disabled: var(--cs-text-2);
+}
+
+.dc input[type="radio"]:focus-visible {
+  outline: 2px solid var(--cs-ink);
+  outline-offset: 2px;
+}
+
+.dc .rv-diff {
+  margin-block-end: var(--cs-1);
+}
+
+.sn-equal,
+.rc-kept {
+  margin: 0;
+  max-width: 100ch;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* A record is one sheet with rules, not a pile of boxes. */
+.rc-sheet {
+  background: var(--cs-surface-1);
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-outer);
+}
+
+.rc-sheet .rc-three {
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.rc-sheet .rc-sec {
+  background: none;
+  border: 0;
+  border-block-start: 1px solid var(--cs-line);
+  border-radius: 0;
+}
+
+.rc-check__kind {
+  margin-inline-start: 6px;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+}
+
+.rc-check__found {
+  display: block;
+}
+
+.rv-diff,
+.rc-alert {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── Finishing round ────────────────────────────────────────── */
+
+/* The notice on the review screen: red words, no stripe. The stripe belongs to the row that is flagged. */
+.rv-diff {
+  border-inline-start: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-outer);
+}
+
+.rv-diff__title {
+  color: var(--cs-neg);
+}
+
+/* Folded on a phone; it opens by growing where the browser can do that. */
+.rc-fold > summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--cs-2);
+}
+
+.rc-fold > summary h2 {
+  display: inline;
+}
+
+.rc-fold {
+  interpolate-size: allow-keywords;
+}
+
+.rc-fold::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--cs-glide) var(--cs-ease),
+    content-visibility var(--cs-glide) allow-discrete;
+}
+
+.rc-fold[open]::details-content {
+  block-size: auto;
+}
+
+@media (pointer: coarse) {
+  .cp .astryx-link,
+  .q .astryx-link,
+  .pg .astryx-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (pointer: coarse) {
+  /* Measured on a 390px phone: these were 32 to 43px. */
+  .dc__go button,
+  .sn-sign__act button,
+  .q-failed button,
+  .cs-nav__item,
+  .cs-find input {
+    min-height: 44px;
+  }
+}
+
+/* In the document the heading comes first; on screen the way back and the trail stay above it. */
+.ch__top {
+  order: -1;
+}
+
+/* ── Last round ─────────────────────────────────────────────── */
+
+/* A notice is calm unless evidence is missing: red is for missing evidence and failed checks. */
+.rv-diff__title {
+  color: var(--cs-text);
+}
+
+.rv-diff[data-tone="flag"] .rv-diff__title {
+  color: var(--cs-neg);
+}
+
+/* Locked, the choices keep their full reading contrast: only the radio and the button are held back. */
+.dc__form :where(*) {
+  opacity: 1 !important;
+}
+
+.rv-notcounted {
+  color: var(--cs-text);
+}
+
+/* A folded part says that it opens. */
+.rc-fold > summary {
+  justify-content: space-between;
+  list-style: none;
+}
+
+.rc-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.rc-fold > summary::after {
+  content: "Show";
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.rc-fold[open] > summary::after {
+  content: "Hide";
+}

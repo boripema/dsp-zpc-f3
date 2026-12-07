@@ -1,0 +1,77 @@
+.kd {
+  width: min(440px, calc(100vw - 32px));
+  padding: var(--cs-5);
+  background: var(--cs-surface-1);
+  border: 1px solid var(--cs-line-strong);
+  border-radius: var(--cs-radius-outer);
+  color: var(--cs-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.kd::backdrop {
+  background: rgb(11 14 23 / 45%);
+}
+
+.kd__title {
+  margin: 0 0 var(--cs-3);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.kd__list {
+  display: grid;
+  gap: var(--cs-2);
+  margin: 0;
+}
+
+.kd__list > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--cs-3);
+  align-items: baseline;
+}
+
+.kd__list dd {
+  margin: 0;
+  font-size: inherit;
+}
+
+.kd kbd {
+  font-family: var(--cs-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.kd__note {
+  margin: var(--cs-3) 0;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+}
+
+.kd__close,
+.cs-foot__keys {
+  min-height: 32px;
+  padding: 4px 12px;
+  background: var(--cs-surface-2);
+  border: 1px solid var(--cs-line-strong);
+  border-radius: var(--cs-radius);
+  color: var(--cs-text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.kd__close:focus-visible,
+.cs-foot__keys:focus-visible {
+  outline: 2px solid var(--cs-ink);
+  outline-offset: 2px;
+}
+
+/* A block of evidence that has the focus from the keyboard shows it. */
+.ev:focus-visible,
+.dc:focus-visible,
+.sn-sign:focus-visible {
+  outline: 2px solid var(--cs-ink);
+  outline-offset: 3px;
+}

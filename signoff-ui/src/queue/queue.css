@@ -1,0 +1,802 @@
+/* Screen 1, the sign-off queue. */
+
+.q {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cs-5);
+}
+
+/* ── Head: one figure on a tinted band ──────────────────────── */
+
+.q-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--cs-5) var(--cs-7);
+  padding: var(--cs-5) var(--cs-6);
+  background: var(--cs-surface-2);
+  border-radius: var(--cs-radius-outer);
+}
+
+.q-head__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--cs-3);
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.q-head__figure {
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.q-head__words {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.q-head__lede {
+  margin: var(--cs-2) 0 0;
+  max-width: 62ch;
+  color: var(--cs-text-2);
+  font-size: 0.9375rem;
+}
+
+/* Who signs, next to what is to be signed: in ink. */
+.q-head__signer {
+  color: var(--cs-ink);
+  font-weight: 620;
+}
+
+.q-head__signed {
+  margin: var(--cs-2) 0 0;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.q-facts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  gap: var(--cs-6);
+  margin: 0;
+}
+
+.q-facts dt {
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+}
+
+.q-facts dd {
+  margin: 2px 0 0;
+  max-width: 30ch;
+  font-weight: 500;
+}
+
+.q-cite {
+  font-weight: inherit;
+}
+
+/* ── What holds for every row: the policy set, and the version these cases keep ── */
+
+.q-change {
+  display: grid;
+  gap: var(--cs-2);
+  padding: var(--cs-4) var(--cs-5);
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-outer);
+  background: var(--cs-surface-1);
+}
+
+.q-change__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.q-change__list:empty {
+  display: none;
+}
+
+.q-change__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--cs-2) var(--cs-5);
+}
+
+.q-change__item + .q-change__item {
+  margin-block-start: var(--cs-3);
+  padding-block-start: var(--cs-3);
+  border-block-start: 1px solid var(--cs-line);
+}
+
+.q-change__text {
+  display: grid;
+  gap: 6px;
+  max-width: 104ch;
+  min-width: 0;
+}
+
+.q-change p,
+.q-change__title {
+  margin: 0;
+}
+
+.q-change__title {
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* The conclusion: which version these cases keep. */
+.q-change__policy {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.q-change__policy strong {
+  font-weight: 600;
+}
+
+.q-change__what {
+  color: var(--cs-text-2);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.q-change__rule {
+  color: var(--cs-text);
+  font-weight: 600;
+}
+
+.q-change__link {
+  align-self: start;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.q-change__link a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+/* ── The list ───────────────────────────────────────────────── */
+
+.q-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cs-3);
+}
+
+.q-glidebox {
+  position: relative;
+  isolation: isolate;
+  background: var(--cs-surface-1);
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-outer);
+  /* clip, not hidden: the header of the table has to be able to stick to the window */
+  overflow: clip;
+}
+
+/* One highlight for the whole list: it travels to the row under the pointer or the focus. */
+.q-glide {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 0;
+  /* a 1px square, moved and stretched to the row it is on */
+  width: 1px;
+  height: 1px;
+  background: var(--cs-surface-2);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition:
+    transform var(--cs-glide) var(--cs-ease),
+    opacity var(--cs-fast) linear;
+}
+
+.q-glide[data-on="true"] {
+  opacity: 1;
+}
+
+/* Astryx sizes columns itself (max-width: 0 on every cell); here the widths are set by hand on the header row. */
+.q-table {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  table-layout: fixed;
+  background: transparent;
+}
+
+.q-th,
+.q-td {
+  max-width: none;
+}
+
+.q-th {
+  padding: var(--cs-3) var(--cs-4);
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: start;
+  vertical-align: bottom;
+  white-space: nowrap;
+  background: transparent;
+}
+
+.q-td {
+  padding: 14px var(--cs-4);
+  vertical-align: top;
+  background: transparent;
+}
+
+/* The header stays under the top bar while the list scrolls, so the scale keeps its legend. */
+.q-table thead .q-th {
+  position: sticky;
+  top: calc(var(--cs-synthetic-h, 28px) + 57px);
+  z-index: 2;
+  background: var(--cs-surface-1);
+  box-shadow: inset 0 -1px 0 var(--cs-line);
+}
+
+.q-th--case {
+  width: 144px;
+}
+
+.q-th--proposal {
+  width: 124px;
+}
+
+.q-th--score,
+.q-td--score {
+  width: 48px;
+  padding-inline: 0;
+  text-align: end;
+}
+
+/* The version of the policy a number comes from, right where the number stands. */
+.q-by {
+  display: block;
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.q-scale__by .q-by {
+  display: inline;
+  margin-inline-start: 5px;
+}
+
+.q-th--track,
+.q-td--track {
+  position: relative;
+  width: 216px;
+  padding: 0;
+}
+
+.q-th--sign {
+  width: 196px;
+}
+
+/* A row is two lines at most in each cell: what it is, and a quieter line under it. */
+.q-sub {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.q-case {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cs-2);
+}
+
+.q-case__id {
+  display: block;
+  color: var(--cs-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+
+.q-proposal {
+  font-weight: 600;
+}
+
+.q-score {
+  display: block;
+}
+
+.q-score__n {
+  font-weight: 600;
+}
+
+.q-score--none {
+  color: var(--cs-text-2);
+}
+
+/* ── The scale: every row on the same line, and the band where a person reviews ── */
+
+.q-track {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--cs-4);
+  display: block;
+}
+
+.q-track__band {
+  position: absolute;
+  inset-block: 0;
+  background: var(--cs-ink-soft);
+}
+
+.q-track__rail {
+  position: absolute;
+  inset-inline: 0;
+  top: 24px;
+  height: 1px;
+  background: var(--cs-line-strong);
+}
+
+.q-track__dot {
+  position: absolute;
+  top: 24px;
+  width: 11px;
+  height: 11px;
+  margin: -5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: var(--cs-text);
+  box-shadow: 0 0 0 3px var(--cs-surface-1);
+}
+
+.q-track[data-standing="review"] .q-track__dot {
+  box-shadow: 0 0 0 3px var(--cs-ink-soft);
+}
+
+/* Low confidence: the score rests on evidence that was not found, so the dot is open. */
+.q-track__dot[data-confidence="low"] {
+  background: var(--cs-surface-1);
+  border: 2px solid var(--cs-text);
+}
+
+.q-track__note {
+  position: absolute;
+  top: 34px;
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.q-track__note[data-side="start"] {
+  transform: translateX(-6px);
+}
+
+.q-track__note[data-side="end"] {
+  transform: translateX(calc(-100% + 6px));
+}
+
+.q-track__none {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 0;
+  padding-inline-end: var(--cs-2);
+  background: var(--cs-surface-1);
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  line-height: 20px;
+}
+
+.q-track__at {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+}
+
+.q-scale {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--cs-4);
+  display: block;
+}
+
+.q-scale__zones {
+  position: absolute;
+  inset: 0;
+}
+
+.q-scale__by {
+  position: absolute;
+  inset: var(--cs-2) 0 auto 0;
+  z-index: 1;
+  line-height: 1.4;
+}
+
+.q-scale__zone {
+  position: absolute;
+  inset-block: 0;
+  padding-block-start: 30px;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: clip;
+}
+
+.q-scale__zone--review {
+  background: var(--cs-ink-soft);
+  color: var(--cs-ink);
+  font-weight: 600;
+}
+
+.q-scale__at {
+  position: absolute;
+  bottom: 5px;
+  transform: translateX(-50%);
+  padding-inline: 3px;
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.q-th--track {
+  height: 74px;
+}
+
+/* Cases on different thresholds: the header says so, and every row carries its own two figures. */
+.q-th--track-plain {
+  padding: var(--cs-3) var(--cs-4);
+  white-space: normal;
+}
+
+.q-td--track .q-track__at {
+  top: 32px;
+  bottom: auto;
+}
+
+.q-td--track .q-track[data-labelled] .q-track__note {
+  top: 50px;
+}
+
+/* ── Why, policy set, signature ─────────────────────────────── */
+
+.q-why__kind {
+  display: block;
+  font-weight: 600;
+}
+
+.q-why__reason {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-block-start: 2px;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+
+.q-why__by {
+  color: var(--cs-text-2);
+}
+
+/* Only what makes this row differ from the rest. */
+.q-why__differs {
+  display: block;
+  margin-block-start: 3px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.q-sign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cs-3);
+}
+
+/* The button keeps its word whole; the state next to it gives way first. */
+.q-sign > :not(.q-sign__state) {
+  flex: none;
+}
+
+.q-sign__state {
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+/* Under the list: how to read the scale, and what is not here. */
+.q-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cs-3) var(--cs-7);
+  padding-inline: var(--cs-4);
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.q-notes p {
+  margin: 0;
+  max-width: 72ch;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.q-notes strong {
+  color: var(--cs-text);
+  font-weight: 600;
+}
+
+.q-legend {
+  display: grid;
+  gap: var(--cs-1);
+  margin: 0;
+  padding: 0;
+  max-width: 72ch;
+  list-style: none;
+}
+
+.q-legend li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: var(--cs-2);
+  align-items: start;
+}
+
+.q-key {
+  display: block;
+  justify-self: center;
+  margin-block-start: 4px;
+}
+
+.q-key--band {
+  width: 18px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--cs-ink-soft);
+  box-shadow: inset 0 0 0 1px var(--cs-ink-line);
+}
+
+.q-key--open {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--cs-text);
+}
+
+/* ── Narrow: the same parts, stacked ────────────────────────── */
+
+/* One case under the other, so "oldest first" reads straight down. */
+.q-cards {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.q-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: var(--cs-3) var(--cs-4);
+  padding: var(--cs-4);
+}
+
+.q-card + .q-card {
+  border-block-start: 1px solid var(--cs-line);
+}
+
+.q-card .q-by {
+  display: inline;
+  margin-inline-start: 5px;
+}
+
+.q-card__top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--cs-3);
+}
+
+.q-card__top .q-sub {
+  margin: 0;
+}
+
+.q-label {
+  display: block;
+  color: var(--cs-text-2);
+  font-size: 0.75rem;
+}
+
+.q-card__score {
+  text-align: end;
+}
+
+.q-card__track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 44px;
+}
+
+.q-card__track .q-track {
+  inset-inline: 0;
+}
+
+.q-card__track .q-track__band {
+  inset-block: 0 16px;
+  border-radius: 2px;
+}
+
+.q-card__track .q-track__rail,
+.q-card__track .q-track__dot {
+  top: 14px;
+}
+
+.q-card__track .q-track__none {
+  top: 4px;
+}
+
+.q-card__why,
+.q-card__sign {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 999px) {
+  .q-head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .q-facts {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--cs-3) var(--cs-5);
+  }
+}
+
+@media (max-width: 640px) {
+  .q {
+    gap: var(--cs-4);
+  }
+
+  .q-head {
+    padding: var(--cs-4);
+  }
+
+  .q-head__title {
+    flex-wrap: wrap;
+    row-gap: var(--cs-1);
+  }
+
+  .q-head__figure {
+    font-size: 2.75rem;
+  }
+
+  .q-head__words {
+    font-size: 1.25rem;
+  }
+
+  .q-notes {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0;
+  }
+
+  .q-change {
+    padding: var(--cs-4);
+  }
+
+  .q-change__item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (pointer: coarse) {
+  /* A finger needs 44px; the row keeps its look. */
+  .q-sign a,
+  .q-sign button {
+    min-height: 44px;
+  }
+}
+
+/* ── The queue did not load: never a figure, never "0" ──────── */
+
+.q-failed {
+  display: grid;
+  gap: var(--cs-3);
+  padding: var(--cs-5) var(--cs-6);
+  background: var(--cs-surface-1);
+  border: 1px solid var(--cs-line);
+  border-inline-start: 4px solid var(--cs-neg);
+  border-radius: 0 var(--cs-radius-outer) var(--cs-radius-outer) 0;
+}
+
+.q-failed__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.q-failed p {
+  margin: 0;
+  max-width: 72ch;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.q-why__added {
+  color: var(--cs-text-2);
+}
+
+.q-why__flag {
+  color: var(--cs-neg);
+  font-weight: 600;
+}
+
+/* ── Round after the second review ──────────────────────────── */
+
+/* Which policy and version the figures in the list come from: once, above the list. */
+p.q-by {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin: 0;
+  padding: var(--cs-3) var(--cs-4) 0;
+  color: var(--cs-text-2);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* The scale takes the room that is left, so the reason and "Review" stand together. */
+.q-th--why {
+  width: 400px;
+}
+
+.q-th--track,
+.q-td--track {
+  width: auto;
+  min-width: 216px;
+}
+
+.q-th--track {
+  height: 58px;
+}
+
+.q-scale__zone {
+  padding-block-start: var(--cs-3);
+}
+
+.q-change__rule .cs-num {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  /* On a phone the first case comes sooner: the three facts are the list in summary. */
+  .q-facts {
+    display: none;
+  }
+}
+
+.q-why__counted {
+  color: var(--cs-text);
+}

@@ -1,0 +1,33 @@
+{
+  "name": "countersign",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Countersign: the sign-off console for hiring decisions proposed by agents (DSP group F3, on the PAPRIKA policy layer). Synthetic data only.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "snapshot": "cd ../policy-layer && python3 experiments/export_snapshot.py",
+    "build:single": "tsc --noEmit && vite build --config vite.single.config.ts && node scripts/single.mjs"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.12",
+    "@astryxdesign/theme-neutral": "0.7.12",
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "@stylexjs/stylex": "0.19.0",
+    "lucide-react": "1.88.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}

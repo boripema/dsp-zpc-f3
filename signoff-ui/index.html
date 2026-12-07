@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <title>Countersign · sign-off queue</title>
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <style>
+      /* First paint in the right ground, before the stylesheet and React arrive. */
+      html { background: #f9fafd; }
+      @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #0b0e17; } }
+      html[data-theme="dark"] { background: #0b0e17; }
+    </style>
+    <script>
+      // The stored choice wins over the system setting; set before paint so nothing flashes.
+      try {
+        var m = localStorage.getItem("countersign.mode");
+        if (m === "light" || m === "dark") document.documentElement.setAttribute("data-theme", m);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

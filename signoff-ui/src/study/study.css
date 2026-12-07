@@ -1,0 +1,144 @@
+/* The moderator's panel: plain, out of the way, and clearly not part of the product. */
+
+.st {
+  position: fixed;
+  inset: auto var(--cs-4) var(--cs-4) auto;
+  z-index: 60;
+  display: grid;
+  gap: var(--cs-3);
+  width: min(360px, calc(100vw - 2 * var(--cs-4)));
+  max-height: calc(100dvh - 2 * var(--cs-4));
+  overflow-y: auto;
+  padding: var(--cs-4);
+  background: var(--cs-surface-1);
+  border: 1px solid var(--cs-line-strong);
+  border-radius: var(--cs-radius-outer);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
+  color: var(--cs-text);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.st__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cs-3);
+}
+
+.st__title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.st p,
+.st small,
+.st label span,
+.st legend {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.st__state,
+.st__where,
+.st small {
+  color: var(--cs-text-2);
+}
+
+.st__field {
+  display: grid;
+  gap: 4px;
+}
+
+.st select,
+.st textarea {
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 8px;
+  background: var(--cs-surface-1);
+  border: 1px solid var(--cs-line-control);
+  border-radius: var(--cs-radius);
+  color: var(--cs-text);
+  font: inherit;
+}
+
+.st__check {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--cs-2);
+  align-items: start;
+}
+
+.st__check input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--cs-ink);
+}
+
+.st__tasks {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.st__tasks legend {
+  padding: 0;
+  margin-block-end: 4px;
+  font-weight: 600;
+}
+
+.st__tasks:disabled {
+  opacity: 0.55;
+}
+
+.st__task {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--cs-2);
+}
+
+.st__time {
+  font-variant-numeric: tabular-nums;
+  color: var(--cs-text-2);
+}
+
+.st__marks,
+.st__out {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-2);
+}
+
+.st__btn {
+  min-height: 28px;
+  padding: 4px 10px;
+  background: var(--cs-surface-2);
+  border: 1px solid var(--cs-line-strong);
+  border-radius: var(--cs-radius);
+  color: var(--cs-text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.st__btn--on {
+  background: var(--cs-ink);
+  border-color: var(--cs-ink);
+  color: var(--cs-on-ink);
+}
+
+.st__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.st :is(button, select, textarea, input):focus-visible {
+  outline: 2px solid var(--cs-ink);
+  outline-offset: 2px;
+}

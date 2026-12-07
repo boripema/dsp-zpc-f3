@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.DS_Store
+
+# The one-file build is tracked, so teammates can download it and open it without a server.
+dist-single/*
+!dist-single/countersign.html
+
+# Screenshots of every design round stay on the laptop; the final set is tracked.
+shots/*
+!shots/before-prototype-1400.png
+!shots/queue-v5-light-1440.png
+!shots/queue-v5-dark-1440.png
+!shots/queue-v5-light-375.png
+!shots/review-v4-light-1440.png
+!shots/sign-v4-light-1440.png
+!shots/record-v4-light-1440.png
+!shots/record-fails-checks-light-1440.png
+!shots/policies-light-1440.png
+!shots/study-panel-light-1440.png
