@@ -1,5 +1,7 @@
 # Collected data belongs on SURFdrive / UvA Research Drive, never in git
 data/
+# Exception: the invented test set of the Laya pilot (40 policy changes, 14 steps). Nothing in it comes from a person.
+!policy-layer/impact/data/
 .env
 .DS_Store
 __pycache__/

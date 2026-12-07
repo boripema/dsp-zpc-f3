@@ -1,0 +1,72 @@
+[
+  {
+    "id": "t_parse",
+    "name": "Parse CV and extract evidence",
+    "description": "Reads the CV, extracts the evidence for each criterion and seals fields that screening may not use, such as the name."
+  },
+  {
+    "id": "t_knock",
+    "name": "Check knock-out criteria",
+    "description": "Checks the hard requirements of the vacancy: work permit, education level and languages."
+  },
+  {
+    "id": "g_knock",
+    "name": "Meets knock-out criteria?",
+    "description": "Routes the case: on to scoring if it passed the knock-out check, otherwise to sign-off."
+  },
+  {
+    "id": "t_score",
+    "name": "Score against weighted criteria",
+    "description": "Scores skills, experience and domain with their weights and gives the points per criterion."
+  },
+  {
+    "id": "g_band",
+    "name": "Clear case or escalate?",
+    "description": "Uses the score bands to decide whether a case is clear or goes to a recruiter, and escalates cases with missing data."
+  },
+  {
+    "id": "t_review",
+    "name": "Recruiter reviews escalated case",
+    "description": "A recruiter looks at an escalated case on the review screen and gives a judgement and a note."
+  },
+  {
+    "id": "t_signoff",
+    "name": "Recruiter signs off",
+    "description": "A named recruiter confirms or changes the proposal. Who may sign and what the signer sees are decided here."
+  },
+  {
+    "id": "g_invite",
+    "name": "Invite to interview?",
+    "description": "Routes the case according to the signed decision: invite, or continue to the rejection."
+  },
+  {
+    "id": "t_reject",
+    "name": "Draft rejection with reasons",
+    "description": "Writes the rejection letter from the logged reasons and states how to ask for a review."
+  },
+  {
+    "id": "g_gate",
+    "name": "Release gate",
+    "description": "The last check before a letter leaves: is there a valid sign-off, and did a policy change that must reach this case?"
+  },
+  {
+    "id": "t_notify",
+    "name": "Tell the recruiter a case is on hold",
+    "description": "Sends the recruiter a notice with the reason when a case is stopped."
+  },
+  {
+    "id": "t_rebase",
+    "name": "Move case to the policies now in effect",
+    "description": "Moves a running case to the current policies, keeps the earlier decision on file and restarts screening."
+  },
+  {
+    "id": "t_sendrej",
+    "name": "Send rejection",
+    "description": "Sends the letter to the candidate and sets the date until which the candidate can object."
+  },
+  {
+    "id": "t_humanreview",
+    "name": "Independent reviewer decides",
+    "description": "A reviewer who did not sign the rejection decides on a candidate's objection."
+  }
+]

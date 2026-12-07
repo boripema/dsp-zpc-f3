@@ -1,0 +1,340 @@
+{
+  "labels": "draft by Claude, not yet checked by the team",
+  "changes": [
+    {
+      "id": "d01",
+      "split": "dev",
+      "text": "Candidates must now hold a valid work permit on the day they apply, not on their start date.",
+      "affected": [
+        "t_knock"
+      ]
+    },
+    {
+      "id": "d02",
+      "split": "dev",
+      "text": "Python is no longer a required skill for this vacancy; R counts instead.",
+      "affected": [
+        "t_parse",
+        "t_score"
+      ]
+    },
+    {
+      "id": "d03",
+      "split": "dev",
+      "text": "Scores between 30 and 40 must now also go to a recruiter.",
+      "affected": [
+        "g_band"
+      ]
+    },
+    {
+      "id": "d04",
+      "split": "dev",
+      "text": "Recruiters may not see a candidate's photo during review.",
+      "affected": [
+        "t_parse",
+        "t_review",
+        "t_signoff",
+        "t_humanreview"
+      ]
+    },
+    {
+      "id": "d05",
+      "split": "dev",
+      "text": "Rejected applicants now get 30 days to object.",
+      "affected": [
+        "t_reject",
+        "t_sendrej"
+      ]
+    },
+    {
+      "id": "d06",
+      "split": "dev",
+      "text": "Only senior recruiters may sign off a rejection.",
+      "affected": [
+        "t_signoff",
+        "g_gate"
+      ]
+    },
+    {
+      "id": "d07",
+      "split": "dev",
+      "text": "A contested rejection must be reviewed by someone from another department.",
+      "affected": [
+        "t_humanreview"
+      ]
+    },
+    {
+      "id": "d08",
+      "split": "dev",
+      "text": "When a case is put on hold, the hiring manager must also be told.",
+      "affected": [
+        "t_notify"
+      ]
+    },
+    {
+      "id": "d09",
+      "split": "dev",
+      "text": "Letters must name at most one reason.",
+      "affected": [
+        "t_reject"
+      ]
+    },
+    {
+      "id": "d10",
+      "split": "dev",
+      "text": "Experience beyond ten years now counts towards the score.",
+      "affected": [
+        "t_score"
+      ]
+    },
+    {
+      "id": "t01",
+      "split": "test",
+      "text": "We will sponsor visas, so lacking the right to work in the EU no longer ends an application.",
+      "affected": [
+        "t_knock"
+      ]
+    },
+    {
+      "id": "t02",
+      "split": "test",
+      "text": "Applicants with a completed mbo diploma can now apply for this role.",
+      "affected": [
+        "t_knock"
+      ]
+    },
+    {
+      "id": "t03",
+      "split": "test",
+      "text": "English alone is no longer sufficient: candidates must also speak Dutch.",
+      "affected": [
+        "t_knock"
+      ]
+    },
+    {
+      "id": "t04",
+      "split": "test",
+      "text": "Domain knowledge of healthcare now counts as relevant background.",
+      "affected": [
+        "t_score"
+      ]
+    },
+    {
+      "id": "t05",
+      "split": "test",
+      "text": "Work experience should weigh more heavily than skills when we rank people.",
+      "affected": [
+        "t_score"
+      ]
+    },
+    {
+      "id": "t06",
+      "split": "test",
+      "text": "Add machine learning to the list of skills we look for in a CV.",
+      "affected": [
+        "t_parse",
+        "t_score"
+      ]
+    },
+    {
+      "id": "t07",
+      "split": "test",
+      "text": "Stop ignoring years of experience after five; the cap is raised to eight years.",
+      "affected": [
+        "t_score"
+      ]
+    },
+    {
+      "id": "t08",
+      "split": "test",
+      "text": "Anyone scoring 65 or more may now be treated as a clear case.",
+      "affected": [
+        "g_band"
+      ]
+    },
+    {
+      "id": "t09",
+      "split": "test",
+      "text": "When a CV lacks some information, it no longer has to go to a person as long as the score is high.",
+      "affected": [
+        "g_band"
+      ]
+    },
+    {
+      "id": "t10",
+      "split": "test",
+      "text": "Nobody reviewing an application may learn the applicant's name until after the decision.",
+      "affected": [
+        "t_review",
+        "t_signoff",
+        "t_humanreview"
+      ]
+    },
+    {
+      "id": "t11",
+      "split": "test",
+      "text": "Date of birth must be hidden from screening.",
+      "affected": [
+        "t_parse"
+      ]
+    },
+    {
+      "id": "t12",
+      "split": "test",
+      "text": "A postcode can say something about origin, so the agents may not use it.",
+      "affected": [
+        "t_parse"
+      ]
+    },
+    {
+      "id": "t13",
+      "split": "test",
+      "text": "The person who turned someone down can never handle that person's objection.",
+      "affected": [
+        "t_humanreview"
+      ]
+    },
+    {
+      "id": "t14",
+      "split": "test",
+      "text": "A rejection needs two signatures from now on.",
+      "affected": [
+        "t_signoff",
+        "g_gate"
+      ]
+    },
+    {
+      "id": "t15",
+      "split": "test",
+      "text": "Temporary staff are no longer allowed to approve rejections.",
+      "affected": [
+        "t_signoff",
+        "g_gate"
+      ]
+    },
+    {
+      "id": "t16",
+      "split": "test",
+      "text": "Candidates must be told about their right to a human review in the first paragraph.",
+      "affected": [
+        "t_reject"
+      ]
+    },
+    {
+      "id": "t17",
+      "split": "test",
+      "text": "People have six weeks instead of two to challenge our decision.",
+      "affected": [
+        "t_reject",
+        "t_sendrej"
+      ]
+    },
+    {
+      "id": "t18",
+      "split": "test",
+      "text": "Every rejection letter must list all reasons, not just the main ones.",
+      "affected": [
+        "t_reject"
+      ]
+    },
+    {
+      "id": "t19",
+      "split": "test",
+      "text": "Letters may only go out on working days.",
+      "affected": [
+        "t_sendrej"
+      ]
+    },
+    {
+      "id": "t20",
+      "split": "test",
+      "text": "Send the letter by registered post as well as by e-mail.",
+      "affected": [
+        "t_sendrej"
+      ]
+    },
+    {
+      "id": "t21",
+      "split": "test",
+      "text": "If a case is stopped before the letter goes out, the recruiter must be told within one hour.",
+      "affected": [
+        "t_notify"
+      ]
+    },
+    {
+      "id": "t22",
+      "split": "test",
+      "text": "Cases that are stopped must also be reported to the data protection officer.",
+      "affected": [
+        "t_notify"
+      ]
+    },
+    {
+      "id": "t23",
+      "split": "test",
+      "text": "A running case must restart from the CV when a rule that protects candidates changes.",
+      "affected": [
+        "g_gate",
+        "t_rebase"
+      ]
+    },
+    {
+      "id": "t24",
+      "split": "test",
+      "text": "When we move a case to new rules, the earlier rejection must be deleted from the file.",
+      "affected": [
+        "t_rebase"
+      ]
+    },
+    {
+      "id": "t25",
+      "split": "test",
+      "text": "An interview invitation may only be made after a second recruiter has agreed.",
+      "affected": [
+        "t_signoff"
+      ]
+    },
+    {
+      "id": "t26",
+      "split": "test",
+      "text": "Knock-out failures may no longer be approved in a batch; each one needs its own look.",
+      "affected": [
+        "t_signoff"
+      ]
+    },
+    {
+      "id": "t27",
+      "split": "test",
+      "text": "A recruiter must give a written reason when overturning an agent's proposal.",
+      "affected": [
+        "t_review",
+        "t_signoff"
+      ]
+    },
+    {
+      "id": "t28",
+      "split": "test",
+      "text": "The final check before a letter leaves must also confirm that the letter states at least one reason.",
+      "affected": [
+        "g_gate"
+      ]
+    },
+    {
+      "id": "t29",
+      "split": "test",
+      "text": "Reviewers must see the evidence for each criterion next to the score.",
+      "affected": [
+        "t_review",
+        "t_signoff"
+      ]
+    },
+    {
+      "id": "t30",
+      "split": "test",
+      "text": "Screening must record which parts of a CV it could not read.",
+      "affected": [
+        "t_parse"
+      ]
+    }
+  ]
+}
