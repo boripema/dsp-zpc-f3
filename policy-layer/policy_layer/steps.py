@@ -5,7 +5,14 @@ gets `rules` (policy id -> rule values) for exactly the policies bound to it, so
 use a rule its policy does not cover. Screening is rule-based, as in Deliverable 1.
 """
 
+import json
+import os
+import urllib.request
 from datetime import timedelta
+
+from .registry import PolicyError
+
+OLLAMA = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 
 EDU_RANK = {"mbo": 1, "hbo": 2, "wo": 3}  # Dutch education levels, a fact and not a policy
 
@@ -104,7 +111,28 @@ def draft_rejection(case, rules, ctx):
         f"You can ask for a review by a person within {policy['objection_days']} days. "
         f"Please quote decision reference {case['policy_snapshot']['id']}."
     )
-    return {**case, "letter": letter, "letter_reasons": reasons}, f"Drafted letter citing {reasons}."
+    model = os.environ.get("LETTER_MODEL")
+    if not model:
+        return {**case, "letter": letter, "letter_reasons": reasons}, f"Drafted letter citing {reasons}."
+    opening = write_with_model(model)
+    if any(ch.isdigit() for ch in opening):
+        raise PolicyError(f"t_reject: opening by {model} contains a number, which only the policy may set")
+    letter = letter.replace("\n\n", f"\n\n{opening}\n\n", 1)
+    out = {**case, "letter": letter, "letter_reasons": reasons, "letter_written_by": f"ollama:{model}"}
+    return out, f"Opening written by {model}; facts fixed by policy, citing {reasons}."
+
+
+def write_with_model(model):
+    """A local language model writes the friendly opening. Facts stay in the fixed part of the letter."""
+    prompt = ("Write two warm, plain sentences that open a letter telling a job applicant they were not "
+              "selected after screening; they had no interview. Mention no reasons, names, dates or numbers. Reply with the two sentences only.")
+    req = urllib.request.Request(f"{OLLAMA}/api/generate", json.dumps(
+        {"model": model, "prompt": prompt, "stream": False, "options": {"temperature": 0}}).encode())
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.load(r)["response"].strip()
+    except OSError as e:
+        raise ValueError(f"letter model {model} unreachable at {OLLAMA}: {e}") from e
 
 
 def send(case, rules, ctx):

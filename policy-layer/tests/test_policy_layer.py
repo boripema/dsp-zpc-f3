@@ -1,10 +1,12 @@
 """Unit tests. They need no Paprika. Run: python3 -m unittest discover -s tests"""
 
 import json
+import os
 import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -221,6 +223,19 @@ class Rules(unittest.TestCase):
         self.assertEqual(out["letter_reasons"], ["a", "b"])
         self.assertIn("14 days", out["letter"])
         self.assertIn("snap-1", out["letter"])
+
+    def test_model_letter_that_drops_a_fact_is_refused(self):
+        case = {"candidate_id": "x1", "failed_criteria": ["a", "b"], "sealed": {"name": "T"},
+                "policy_snapshot": {"id": "snap-1"}, "signed_off_by": "recruiter:A"}
+        with mock.patch.dict(os.environ, {"LETTER_MODEL": "m"}):
+            with mock.patch.object(steps, "write_with_model", lambda m: "We met on 3 May."):
+                with self.assertRaises(PolicyError):
+                    steps.draft_rejection(case, self.rules, self.ctx)
+            with mock.patch.object(steps, "write_with_model", lambda m: "Kind words."):
+                out = steps.draft_rejection(case, self.rules, self.ctx)[0]
+        self.assertEqual(out["letter_written_by"], "ollama:m")
+        self.assertIn("Kind words.", out["letter"])
+        self.assertIn("14 days", out["letter"])
 
     def test_send_sets_the_objection_deadline(self):
         out = steps.send({"candidate_id": "x1"}, self.rules, self.ctx)[0]

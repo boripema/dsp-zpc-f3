@@ -1,0 +1,53 @@
+
+== 1. Baseline: policies as files, same outcomes as before
+  PASS all 8 cases completed ['completed']
+  PASS same scores and decisions as the prototype 
+  PASS no problems in any case record 
+
+== 2. A policy change reaches every step it applies to in the next run
+  PASS all 8 cases completed ['completed']
+  PASS no new process version was needed 
+  PASS no problems in any case record 
+  PASS every step of every changed policy ran on the new version 
+  PASS unchanged policies stayed on version 1 [1]
+  PASS c08 (mbo) now passes the knock-out and is scored score 64, decision invite
+  PASS every letter states the new 28 days 3 letters
+  PASS no reviewer saw a name [False]
+  PASS earlier cases still trace to version 1 
+
+== 3. A change during a run, in_flight = keep
+  PASS the case completed ['completed']
+  PASS the open case was reported as behind [{'instance': '01a256e5-282c-7981-b3fa-f53d09e22633', 'candidate_id': 'c02', 'newer': ['rejection-communication v3']}]
+  PASS the letter kept the version the case started on 
+  PASS the case record warns that a newer version was in effect ['decided under an older version: rejection-communication v3 was already in effect']
+  PASS the next run uses v3 
+
+== 4. A change during a run, in_flight = recheck
+  PASS the case completed ['completed']
+  PASS no problems in the case record 
+  PASS the old rejection was replaced and kept on file [{'decision': 'reject', 'signed_off_by': 'recruiter:A. Jansen', 'snapshot': 'snap-2b2bea614b07'}]
+  PASS the case was re-screened under v3 [2, 3]
+  PASS no letter left before the re-screen final decision invite, score 90
+  PASS the recruiter was told [{'at': '2026-12-08T18:23:28.884841+00:00', 'to': 'recruiter queue', 'candidate_id': 'c04', 'reason': 're-screened under snap-0e6a65482157, replaced snap-2b2bea614b07'}]
+
+== 7. Time to rebuild a case record
+  median 9 ms
+
+== 5. Set-up S1: an agent rejects without sign-off
+  PASS no case deadlocked; both completed ['completed', 'completed']
+  PASS no problems in the case records 
+  PASS each case: told recruiter, then sign-off, then one letter 
+  PASS the recruiter got one notice per case ['no named sign-off', 'no named sign-off']
+  PASS every letter names the signer 
+
+== 6. What happens when something is wrong
+REFUSED /execute: knockout-criteria@1: file changed after publication (/var/folders/ml/z0p2gtbj7d3cpkzlqfjvy7l40000gn/T/policy-lab-sijdfi4n/policies/knockout-criteria/v1.json)
+  PASS an edited policy file stops the case with an incident external runner 'execute' responded with 500 Internal Server Error: [POLICY_ERROR] knockout-criteria@1: file changed after publication (/var/folders/ml/z0p2gtbj7d3cpkzlqf
+  PASS the incident names the policy problem 
+  PASS no letter left stopped at the first step
+  PASS a sign-off without a recruiter identity is held at the gate t_parse > t_knock > g_knock > t_score > g_band > t_signoff > g_invite > t_reject > g_gate > t_notify > t_signoff > g_invite > t_reject > g_gate > t_sendrej
+  PASS the letter only left after a named recruiter signed recruiter:A. Jansen
+  PASS the forged record shows up as a problem in the case record ['t_signoff: recorded policies differ from the snapshot', "t_signoff: ran without ['human-sign-off', 'non-bias']"]
+  PASS the signer cannot review their own rejection t_humanreview: reviewer:A. Jansen signed this rejection and may not review it
+
+35 passed, 0 failed
