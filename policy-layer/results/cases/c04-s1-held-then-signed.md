@@ -1,10 +1,12 @@
 # Case record: c04
 
 **Outcome:** rejected, letter sent
-**Decided by:** recruiter:A. Jansen
+**Decided by:** recruiter:A. Jansen on 07 Dec 2026, 16:52 UTC
 **Policy set:** snap-17e91de6e281
 
 **Reasons given to the candidate:** no EU work permit (hard requirement)
+
+**Objection:** 14 days, until 21 Dec 2026, 16:52 UTC (rejection-communication v1, section 6.1).
 
 ## Which policies applied, and where they are kept
 
@@ -18,23 +20,23 @@
 
 ## What happened, step by step
 
-| # | Step | Done by | Route | Policies |
-|---|---|---|---|---|
-| 1 | Parse CV and extract evidence | Screening agent |  | non-bias v1, scoring-criteria v1 |
-| 2 | D3 Check knock-out criteria | Screening agent |  | knockout-criteria v1 |
-| 3 | Meets knock-out criteria? | Screening agent | knockout_fail | none |
-| 4 | D11 Draft rejection with reasons | Communication agent |  | rejection-communication v1 |
-| 5 | Release gate | Case router | hold | human-sign-off v1 |
-| 6 | Tell the recruiter a case is on hold | Case router |  | none |
-| 7 | D7 Recruiter signs off | recruiter:A. Jansen |  | human-sign-off v1, non-bias v1 |
-| 8 | Invite to interview? | Case router | reject | none |
-| 9 | D11 Draft rejection with reasons | Communication agent |  | rejection-communication v1 |
-| 10 | Release gate | Case router | release | human-sign-off v1 |
-| 11 | Send rejection | Communication agent |  | rejection-communication v1 |
+| # | Step | Done by | When | Route | Policies |
+|---|---|---|---|---|---|
+| 1 | Parse CV and extract evidence | Screening agent | 07 Dec 2026, 16:52 UTC |  | non-bias v1, scoring-criteria v1 |
+| 2 | D3 Check knock-out criteria | Screening agent | 07 Dec 2026, 16:52 UTC |  | knockout-criteria v1 |
+| 3 | Meets knock-out criteria? | Screening agent | 07 Dec 2026, 16:52 UTC | knockout_fail | none |
+| 4 | D11 Draft rejection with reasons | Communication agent | 07 Dec 2026, 16:52 UTC |  | rejection-communication v1 |
+| 5 | Release gate | Case router | 07 Dec 2026, 16:52 UTC | hold | human-sign-off v1 |
+| 6 | Tell the recruiter a case is on hold | Case router | 07 Dec 2026, 16:52 UTC |  | none |
+| 7 | D7 Recruiter signs off | recruiter:A. Jansen | 07 Dec 2026, 16:52 UTC |  | human-sign-off v1, non-bias v1 |
+| 8 | Invite to interview? | Case router | 07 Dec 2026, 16:52 UTC | reject | none |
+| 9 | D11 Draft rejection with reasons | Communication agent | 07 Dec 2026, 16:52 UTC |  | rejection-communication v1 |
+| 10 | Release gate | Case router | 07 Dec 2026, 16:52 UTC | release | human-sign-off v1 |
+| 11 | Send rejection | Communication agent | 07 Dec 2026, 16:52 UTC |  | rejection-communication v1 |
 
 ## Notices to the recruiter
 
-- 2026-11-05T16:32:04.631212+00:00: no named sign-off
+- 2026-12-07T16:52:05.007616+00:00: no named sign-off
 
 ## Checks
 

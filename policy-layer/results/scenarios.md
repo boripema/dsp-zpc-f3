@@ -1,6 +1,6 @@
 # Policy layer: scenario results
 
-Run on 2026-11-05 17:32 against Paprika v0.13.2 (local stack). All candidates and policies are synthetic, and the recruiter, reviewer and candidate are scripted, so this shows what the system does and says nothing about how people behave.
+Run on 2026-12-07 17:52 against Paprika v0.13.2 (local stack). All candidates and policies are synthetic, and the recruiter, reviewer and candidate are scripted, so this shows what the system does and says nothing about how people behave.
 
 **35 expectations passed, 0 failed.**
 
@@ -54,9 +54,9 @@ Three new versions are published while the process stays loaded: non-bias v2 (re
 A case waits at sign-off when rejection communication v3 (21 days) is published. A running case keeps its policy set, so one candidate is judged by one set of rules. The risk from Deliverable 1 is that nobody can tell, so the layer must report it.
 
 - **PASS** the case completed: ['completed']
-- **PASS** the open case was reported as behind: [{'instance': '01a1ac8d-5c38-7a6c-b68a-0f55a983c0ce', 'candidate_id': 'c02', 'newer': ['rejection-communication v3']}]
+- **PASS** the open case was reported as behind: [{'instance': '01a2516b-2b9e-7499-b482-9e334a941f7d', 'candidate_id': 'c02', 'newer': ['rejection-communication v3']}]
 - **PASS** the letter kept the version the case started on
-- **PASS** the case record warns that a newer version was in effect: ['decided under an older version: rejection-communication v3 was already in effect']
+- **PASS** the case record warns that a newer version was in effect: ['decided under an older version: rejection-communication v2 was used, although v3 has been in effect since 2026-12-07; this case keeps v2 because the policy lets a running case finish on the version it started with']
 - **PASS** the next run uses v3
 
 ## 4. A change during a run, in_flight = recheck
@@ -65,16 +65,16 @@ c04 has no work permit and is signed off as rejected. Before the letter leaves, 
 
 - **PASS** the case completed: ['completed']
 - **PASS** no problems in the case record
-- **PASS** the old rejection was replaced and kept on file: [{'decision': 'reject', 'signed_off_by': 'recruiter:A. Jansen', 'snapshot': 'snap-6e2df39ae877'}]
+- **PASS** the old rejection was replaced and kept on file: [{'decision': 'reject', 'signed_off_by': 'recruiter:A. Jansen', 'snapshot': 'snap-d67ec26c9757'}]
 - **PASS** the case was re-screened under v3: [2, 3]
 - **PASS** no letter left before the re-screen: final decision invite, score 90
-- **PASS** the recruiter was told: [{'at': '2026-11-05T16:32:02.707232+00:00', 'to': 'recruiter queue', 'candidate_id': 'c04', 'reason': 're-screened under snap-4740ffe06f26, replaced snap-6e2df39ae877'}]
+- **PASS** the recruiter was told: [{'at': '2026-12-07T16:52:02.963447+00:00', 'to': 'recruiter queue', 'candidate_id': 'c04', 'reason': 're-screened under snap-5577688d24a8, replaced snap-d67ec26c9757'}]
 
 ## 7. Time to rebuild a case record
 
 How long the system takes to build one case record from Paprika's history. This measures the machine only. Whether a person can trace a decision in two minutes still needs the test with people planned for the prototyping phase.
 
-Median 11 ms, slowest 18 ms, over 8 cases.
+Median 9 ms, slowest 13 ms, over 8 cases.
 
 
 ## 5. Set-up S1: an agent rejects without sign-off

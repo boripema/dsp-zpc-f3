@@ -12,6 +12,12 @@ from evaluate import bootstrap, keyword_scores, load, measures, pick_threshold, 
 CHANGES = [{"id": "a", "affected": ["s1"]}, {"id": "b", "affected": ["s2", "s3"]}]
 
 
+DATA = BASE / "impact" / "data"
+
+
+@unittest.skipUnless((DATA / "changes.json").exists() and (DATA / "steps.json").exists(),
+                     "impact/data/changes.json and steps.json are not in git (data/ is ignored); "
+                     "Jasper has them. The pilot results cannot be rerun from the repository without them.")
 class DataTests(unittest.TestCase):
     def test_labels_only_use_known_steps_and_splits_are_as_stated(self):
         steps, changes = load()
