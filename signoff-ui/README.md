@@ -19,6 +19,20 @@ npm run dev          # http://127.0.0.1:5190
 | `npm run preview` | Serves `dist/` on `127.0.0.1:5191` |
 | `npm run snapshot` | Rewrites `src/snapshot.json` from the policy layer |
 
+## Live on PAPRIKA
+
+With the local PAPRIKA running (see `../policy-layer/README.md`), Countersign can read its cases from PAPRIKA and send
+each signature back to it, instead of reading `src/snapshot.json`:
+
+```bash
+cd policy-layer && python3 experiments/live.py                     # wipes the local PAPRIKA, starts 9 cases
+cd signoff-ui && VITE_PAPRIKA_LIVE=http://127.0.0.1:8093 npm run dev
+cd policy-layer && python3 experiments/live_check.py               # optional, on a fresh start: 11 checks
+```
+
+The page loads the cases once; after a signature it reloads and shows PAPRIKA's own record. If the connector is
+down, the page says so instead of showing old data.
+
 ## Data
 
 Everything on screen is read from `src/snapshot.json`: the real output of the policy layer for eight synthetic

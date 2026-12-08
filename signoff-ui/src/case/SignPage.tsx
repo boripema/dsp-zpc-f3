@@ -7,7 +7,8 @@ import { href, navigate } from "../frame/router";
 import { actor, humanize, plainPoints, ruleValue, v } from "../model/format";
 import { notCounted, notCountedSentence } from "../model/evidence";
 import { sign, type Choice } from "../model/session";
-import { meta, policyVersion, prototypeNow } from "../model/snapshot";
+import { useState } from "react";
+import { live, meta, policyVersion, prototypeNow } from "../model/snapshot";
 import type { Case } from "../model/types";
 import { Cite } from "../parts/policy";
 import {
@@ -48,10 +49,24 @@ export function SignPage({ c, choice }: { c: Case; choice: Choice }) {
   const rows = versionRows(c);
   const moved = rows.filter((r) => r.newer);
 
+  const [failed, setFailed] = useState("");
   const why = refused ?? (gate.open ? "" : "Opens when the versions and the letter have been in view.");
 
-  function signNow() {
+  async function signNow() {
     if (why !== "") return;
+    if (live) {
+      // Live: the signature goes to PAPRIKA first. Nothing is recorded here unless PAPRIKA took it.
+      const body = JSON.stringify({ id: c.id, decision: choice.decision, by: signer, note: choice.note });
+      const r = await fetch(`${live}/signoff`, { method: "POST", headers: { "Content-Type": "application/json" }, body }).catch((e: unknown) => e);
+      if (!(r instanceof Response) || !r.ok) {
+        setFailed(`PAPRIKA did not take the signature: ${r instanceof Response ? await r.text() : String(r)}`);
+        return;
+      }
+      // Show PAPRIKA's own record of this case, not a copy kept in the browser.
+      window.location.hash = href.record(c.id);
+      window.location.reload();
+      return;
+    }
     const signature = {
       decision: choice.decision,
       changed,
@@ -213,7 +228,9 @@ export function SignPage({ c, choice }: { c: Case; choice: Choice }) {
           </h2>
           <p className="sn-sign__lede">
             {gate.open
-              ? "The record is written in this session only: it is not added to the exported run."
+              ? live
+                ? "Your signature goes to PAPRIKA. The release gate checks it, and only then does the letter leave."
+                : "The record is written in this session only: it is not added to the exported run."
               : "The signature opens when both blocks above have been on screen from first line to last, long enough to read them."}
           </p>
           <GateList sections={SECTIONS} seen={gate.seen} />
@@ -229,7 +246,7 @@ export function SignPage({ c, choice }: { c: Case; choice: Choice }) {
             onClick={signNow}
           />
           <p className="sn-sign__why" role="status">
-            {why}
+            {failed || why}
           </p>
         </div>
       </section>

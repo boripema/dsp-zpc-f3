@@ -51,6 +51,7 @@ TAMPERED = [
 PERSON_STEPS = {"t_review", "t_signoff", "t_humanreview"}
 SYSTEM_STEPS = {"t_notify", "t_rebase"}
 NAME = "[name, sealed from reviewers]"
+OFFLINE = "Offline replay of the F3 policy layer: the real runner, console and record code, without Paprika."
 
 
 def cite(policy):
@@ -138,6 +139,89 @@ def all_policies(root, in_effect):
     return out
 
 
+def build(root, now, waiting, decided, source=OFFLINE, generated_by="policy-layer/experiments/export_snapshot.py"):
+    """What the interface shows, from case files that are waiting for sign-off or decided."""
+    registry = PolicyRegistry(root)
+    now_set = {p["id"]: p["version"] for p in registry.snapshot(now)["policies"]}
+    policies = all_policies(root, now_set)
+    by_key = {(p["id"], p["version"]): p for p in policies}
+    names = process_steps()
+
+    def view(cid, case, status):
+        rec = oc.record(root, case)
+        snap = case["policy_snapshot"]
+        bound = {s: registry.bind(s, snap) for s in ("g_band", "t_score", "t_reject", "t_signoff")}
+        band, scoring = bound["g_band"]["escalation-rules"], bound["t_score"]["scoring-criteria"]
+        letter_policy = bound["t_reject"]["rejection-communication"]
+        newer = [{"id": r["id"], "applied": r["version"], "in_effect": now_set[r["id"]],
+                  "effective_from": by_key[(r["id"], now_set[r["id"]])]["effective_from"],
+                  "in_flight": by_key[(r["id"], now_set[r["id"]])]["in_flight"],
+                  "change_note": by_key[(r["id"], now_set[r["id"]])]["change_note"],
+                  "changes": rule_changes(by_key[(r["id"], r["version"])]["rules"], by_key[(r["id"], now_set[r["id"]])]["rules"])}
+                 for r in snap["policies"] if now_set[r["id"]] != r["version"]]
+        out = {
+            "id": cid, "status": status, "arrived_at": case["policy_trail"][0]["at"], "last_step_at": case["policy_trail"][-1]["at"],
+            "name_hidden": not bound["t_signoff"]["non-bias"].rules["reviewer_sees_name"], "sealed_fields": sorted(case["sealed"]),
+            "non_bias": cite(bound["t_signoff"]["non-bias"]),
+            "cv": case["cv"], "evidence": case["evidence"], "missing_fields": case["missing_fields"],
+            "added_for_test": cid in ADDED, "source_note": ADDED_NOTE if cid in ADDED else None,
+            "knockout": {"passed": case["knockout_pass"], "failed_criteria": case["failed_criteria"],
+                         "rows": knockout_rows(case, registry.bind("t_knock", snap)["knockout-criteria"]),
+                         "rules": registry.bind("t_knock", snap)["knockout-criteria"].rules,
+                         "policy": cite(registry.bind("t_knock", snap)["knockout-criteria"])},
+            "score": case.get("score"), "confidence": case.get("confidence"),
+            "score_rows": score_rows(case, scoring), "scoring_policy": cite(scoring),
+            "band": {"invite_at": band.rules["pass_score"], "reject_below": band.rules["fail_score"], "policy": cite(band)},
+            "proposal": case["proposal"], "route": route_of(case, band),
+            "policy_set": {"id": snap["id"], "taken_at": snap["taken_at"],
+                           "policies": [{"id": r["id"], "version": r["version"]} for r in snap["policies"]]},
+            "newer_versions": newer,
+            "objection": {"days": letter_policy.rules["objection_days"], "policy": cite(letter_policy)},
+            "steps": [{"step": s["step"], "name": s["name"], "by": s["by"], "at": s["at"], "route": s["route"],
+                       "policies": [{"id": r["id"], "version": r["version"]} for r in s["policies"]],
+                       "name_shown": s["name_shown"]} for s in rec["steps"]],
+            "checks": {"problems": rec["problems"], "warnings": rec["warnings"]},
+        }
+        # The letter the candidate gets if the case is rejected, drafted by the layer with the rule of the applied
+        # version. The slice ends at the invitation, so there is no letter for an invite.
+        unsigned = {k: v for k, v in case.items() if k != "signed_off_by"}
+        draft, _ = steps.draft_rejection({**unsigned, "sealed": {"name": NAME}}, {"rejection-communication": letter_policy.rules}, None)
+        out["letter_preview"] = {"text": draft["letter"], "reasons": draft["letter_reasons"],
+                                 "slots": {"name": NAME, "signer": "[awaiting sign-off]"}}
+        if status == "decided":
+            signed = [s for s in rec["steps"] if s["step"] == "t_signoff"][-1]
+            out["decision"] = {
+                "outcome": outcome(case), "decision": case["decision"], "signed_off_by": case.get("signed_off_by"),
+                "signed_at": signed["at"], "mode": case["signoff_mode"], "reasons": case.get("letter_reasons", []),
+                "letter": case["letter"].replace(case["sealed"]["name"], NAME) if case.get("letter") else None,
+                "letter_slots": {"name": NAME},
+                "sent_at": case.get("sent_at"), "objection_until": case.get("objection_until"),
+            }
+        return out
+
+    def tampered(key, what, change):
+        case = json.loads(json.dumps(decided["c02"]))
+        change(case)
+        return {**view("c02", case, "decided"), "id": key, "tampered": {"based_on": "c02", "what_was_changed": what}}
+
+    cases = [view(cid, case, "waiting") for cid, case in waiting.items()] + [view(cid, case, "decided") for cid, case in decided.items()]
+    return {
+        "meta": {
+            "source": source,
+            "synthetic": "All candidates, policies and decisions are synthetic.",
+            "vacancy": "Data analyst", "recruiter": "recruiter:A. Jansen", "now": now.isoformat(),
+            "generated_by": generated_by,
+            "added_cases": sorted(ADDED), "added_note": ADDED_NOTE,
+        },
+        "tampered_records": [tampered(*t) for t in TAMPERED] if "c02" in decided else [],
+        "steps": [{"id": k, "name": v, "kind": "decision" if k.startswith("g_") else "person" if k in PERSON_STEPS
+                   else "system" if k in SYSTEM_STEPS else "agent",
+                   "policies": sorted(p["id"] for p in policies if p["in_effect"] and k in p["applies_to"])} for k, v in names.items()],
+        "policies": policies,
+        "cases": sorted(cases, key=lambda c: c["arrived_at"]),
+    }
+
+
 def export():
     tmp = Path(tempfile.mkdtemp())
     try:
@@ -188,85 +272,7 @@ def export():
         decided = {"c02": task("t_sendrej", case)}
         tick(25)
 
-        registry = PolicyRegistry(root)
-        now_set = {p["id"]: p["version"] for p in registry.snapshot(clock["now"])["policies"]}
-        policies = all_policies(root, now_set)
-        by_key = {(p["id"], p["version"]): p for p in policies}
-        names = process_steps()
-
-        def view(cid, case, status):
-            rec = oc.record(root, case)
-            snap = case["policy_snapshot"]
-            bound = {s: registry.bind(s, snap) for s in ("g_band", "t_score", "t_reject", "t_signoff")}
-            band, scoring = bound["g_band"]["escalation-rules"], bound["t_score"]["scoring-criteria"]
-            letter_policy = bound["t_reject"]["rejection-communication"]
-            newer = [{"id": r["id"], "applied": r["version"], "in_effect": now_set[r["id"]],
-                      "effective_from": by_key[(r["id"], now_set[r["id"]])]["effective_from"],
-                      "in_flight": by_key[(r["id"], now_set[r["id"]])]["in_flight"],
-                      "change_note": by_key[(r["id"], now_set[r["id"]])]["change_note"],
-                      "changes": rule_changes(by_key[(r["id"], r["version"])]["rules"], by_key[(r["id"], now_set[r["id"]])]["rules"])}
-                     for r in snap["policies"] if now_set[r["id"]] != r["version"]]
-            out = {
-                "id": cid, "status": status, "arrived_at": case["policy_trail"][0]["at"], "last_step_at": case["policy_trail"][-1]["at"],
-                "name_hidden": not bound["t_signoff"]["non-bias"].rules["reviewer_sees_name"], "sealed_fields": sorted(case["sealed"]),
-                "non_bias": cite(bound["t_signoff"]["non-bias"]),
-                "cv": case["cv"], "evidence": case["evidence"], "missing_fields": case["missing_fields"],
-                "added_for_test": cid in ADDED, "source_note": ADDED_NOTE if cid in ADDED else None,
-                "knockout": {"passed": case["knockout_pass"], "failed_criteria": case["failed_criteria"],
-                             "rows": knockout_rows(case, registry.bind("t_knock", snap)["knockout-criteria"]),
-                             "rules": registry.bind("t_knock", snap)["knockout-criteria"].rules,
-                             "policy": cite(registry.bind("t_knock", snap)["knockout-criteria"])},
-                "score": case.get("score"), "confidence": case.get("confidence"),
-                "score_rows": score_rows(case, scoring), "scoring_policy": cite(scoring),
-                "band": {"invite_at": band.rules["pass_score"], "reject_below": band.rules["fail_score"], "policy": cite(band)},
-                "proposal": case["proposal"], "route": route_of(case, band),
-                "policy_set": {"id": snap["id"], "taken_at": snap["taken_at"],
-                               "policies": [{"id": r["id"], "version": r["version"]} for r in snap["policies"]]},
-                "newer_versions": newer,
-                "objection": {"days": letter_policy.rules["objection_days"], "policy": cite(letter_policy)},
-                "steps": [{"step": s["step"], "name": s["name"], "by": s["by"], "at": s["at"], "route": s["route"],
-                           "policies": [{"id": r["id"], "version": r["version"]} for r in s["policies"]],
-                           "name_shown": s["name_shown"]} for s in rec["steps"]],
-                "checks": {"problems": rec["problems"], "warnings": rec["warnings"]},
-            }
-            # The letter the candidate gets if the case is rejected, drafted by the layer with the rule of the applied
-            # version. The slice ends at the invitation, so there is no letter for an invite.
-            unsigned = {k: v for k, v in case.items() if k != "signed_off_by"}
-            draft, _ = steps.draft_rejection({**unsigned, "sealed": {"name": NAME}}, {"rejection-communication": letter_policy.rules}, None)
-            out["letter_preview"] = {"text": draft["letter"], "reasons": draft["letter_reasons"],
-                                     "slots": {"name": NAME, "signer": "[awaiting sign-off]"}}
-            if status == "decided":
-                signed = [s for s in rec["steps"] if s["step"] == "t_signoff"][-1]
-                out["decision"] = {
-                    "outcome": outcome(case), "decision": case["decision"], "signed_off_by": case.get("signed_off_by"),
-                    "signed_at": signed["at"], "mode": case["signoff_mode"], "reasons": case.get("letter_reasons", []),
-                    "letter": case["letter"].replace(case["sealed"]["name"], NAME) if case.get("letter") else None,
-                    "letter_slots": {"name": NAME},
-                    "sent_at": case.get("sent_at"), "objection_until": case.get("objection_until"),
-                }
-            return out
-
-        def tampered(key, what, change):
-            case = json.loads(json.dumps(decided["c02"]))
-            change(case)
-            return {**view("c02", case, "decided"), "id": key, "tampered": {"based_on": "c02", "what_was_changed": what}}
-
-        cases = [view(cid, case, "waiting") for cid, case in waiting.items()] + [view(cid, case, "decided") for cid, case in decided.items()]
-        return {
-            "meta": {
-                "source": "Offline replay of the F3 policy layer: the real runner, console and record code, without Paprika.",
-                "synthetic": "All candidates, policies and decisions are synthetic.",
-                "vacancy": "Data analyst", "recruiter": "recruiter:A. Jansen", "now": clock["now"].isoformat(),
-                "generated_by": "policy-layer/experiments/export_snapshot.py",
-                "added_cases": sorted(ADDED), "added_note": ADDED_NOTE,
-            },
-            "tampered_records": [tampered(*t) for t in TAMPERED],
-            "steps": [{"id": k, "name": v, "kind": "decision" if k.startswith("g_") else "person" if k in PERSON_STEPS
-                       else "system" if k in SYSTEM_STEPS else "agent",
-                       "policies": sorted(p["id"] for p in policies if p["in_effect"] and k in p["applies_to"])} for k, v in names.items()],
-            "policies": policies,
-            "cases": sorted(cases, key=lambda c: c["arrived_at"]),
-        }
+        return build(root, clock["now"], waiting, decided)
     finally:
         shutil.rmtree(tmp)
 

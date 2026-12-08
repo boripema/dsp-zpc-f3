@@ -1,10 +1,25 @@
 // The one place the interface reads data from. Selectors only: no value is added here that is not in snapshot.json.
 
-import raw from "../snapshot.json";
+import offline from "../snapshot.json";
 import { actor } from "./format";
 import type { Case, NewerVersion, PolicyVersion, ProcessStep, Snapshot } from "./types";
 
-export const snapshot = raw as unknown as Snapshot;
+/** The PAPRIKA connector's address (policy-layer/experiments/live.py). Unset: read the exported file. */
+export const live: string | undefined = import.meta.env.VITE_PAPRIKA_LIVE;
+
+async function load(): Promise<unknown> {
+  if (!live) return offline;
+  try {
+    const r = await fetch(`${live}/snapshot`);
+    if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+    return await r.json();
+  } catch (e) {
+    document.body.textContent = `Countersign live: no cases from the PAPRIKA connector at ${live} (${e}). Start it: cd policy-layer && python3 experiments/live.py`;
+    throw e;
+  }
+}
+
+export const snapshot = (await load()) as Snapshot;
 
 export const meta = snapshot.meta;
 export const now = new Date(meta.now);
