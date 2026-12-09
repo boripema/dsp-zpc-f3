@@ -25,6 +25,8 @@ The pages were built as claude.ai artifacts. Saving answers works only on the li
 - Prototype: https://claude.ai/artifact/Ettz7Ubee2hf3rsaSyBQqr
 - Usability session: https://claude.ai/artifact/K31oNPKsNqckTdHpeFcAMi
 
+`usability-session/F3-usability-task3-notes.docx` is a blank, printable note sheet for Task 3 of the F3 Usability Test Script Version 2 (reconstruct the c02 decision): the four checkpoints with their answers, time and help given, observations, the follow-up question, problems with a 0–4 severity, and the evidence reference for the report. Keep the filled-in sheets and their scans on UvA Research Drive, not in this repository.
+
 The usability-session page names case c07 in tasks 1–2 and candidate c02 in task 3, so the participant knows which case to use; otherwise the task text, follow-up questions, ratings and closing questions are those of the F3 Usability Test Script Version 1.
 
 Both are owned by Alexis; ask for access.
