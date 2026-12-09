@@ -1,0 +1,289 @@
+<title>F3 Wizard Cards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Layout: wizard console (controls left, live preview + notes right); "Show to reviewer" swaps to a full-screen paper stage for screen sharing. */
+:root {
+  --bg: #f1efe9;
+  --panel: #ffffff;
+  --fg: #1c1b24;
+  --muted: #6a6878;
+  --line: #d9d6cd;
+  --accent: #3b3196;
+  --accent-soft: #e6e3f7;
+  --warn-bg: #fff2bf;
+  --warn-fg: #4a3b00;
+  --live: #c8412b;
+  --ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Patrick Hand", "Comic Sans MS", "Segoe Print", cursive;
+  /* stage is always paper, whatever the theme */
+  --desk: #e7e3da;
+  --paper: #fdfcf7;
+  --ink: #1d1b2e;
+  --sticky: #ffe874;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #17161d; --panel: #211f29; --fg: #ece9f4; --muted: #a29fb2; --line: #3a3746; --accent: #a99ef5; --accent-soft: #2e2a48; --warn-bg: #3d3416; --warn-fg: #f3e3a3; --live: #ff7b64; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #17161d; --panel: #211f29; --fg: #ece9f4; --muted: #a29fb2; --line: #3a3746; --accent: #a99ef5; --accent-soft: #2e2a48; --warn-bg: #3d3416; --warn-fg: #f3e3a3; --live: #ff7b64; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--ui); font-size: 15px; line-height: 1.45; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- console ---------- */
+.console { max-width: 1240px; margin: 0 auto; padding-block: 18px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 14px; }
+.top h1 { font-size: 20px; margin: 0; margin-right: auto; text-wrap: balance; }
+.tabs { display: flex; gap: 6px; }
+.tab { border: 1.5px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 14px; cursor: pointer; font-weight: 600; }
+.tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.show { background: var(--fg); color: var(--bg); border: none; border-radius: 8px; padding: 8px 16px; font-weight: 700; cursor: pointer; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 0 0 8px; }
+.say { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 0 0 10px; }
+.warn { background: var(--warn-bg); color: var(--warn-fg); padding: 8px 12px; border-radius: 6px; font-size: 14px; margin: 0 0 12px; }
+.items { display: grid; gap: 6px; }
+.item { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; text-align: left; border: 1.5px solid var(--line); background: var(--panel); border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+.item:hover { border-color: var(--accent); }
+.item[aria-pressed="true"] { border-color: var(--live); box-shadow: inset 4px 0 0 var(--live); }
+.key { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid var(--line); border-radius: 6px; font-weight: 700; font-size: 13px; }
+.item .t { font-weight: 600; }
+.item .w { color: var(--muted); font-size: 13px; }
+.custom { display: grid; gap: 6px; margin-top: 10px; }
+.custom textarea { width: 100%; min-height: 64px; border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--panel); resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn { border: 1.5px solid var(--line); background: var(--panel); border-radius: 8px; padding: 5px 12px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.btn:hover { border-color: var(--accent); }
+.preview { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 10; max-width: 100%; position: relative; }
+.preview .stagebox { position: absolute; inset: 0; }
+.livebadge { color: var(--live); font-weight: 700; font-size: 13px; }
+.notes textarea { width: 100%; min-height: 70px; border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--panel); resize: vertical; }
+.log { list-style: none; margin: 10px 0 0; padding: 0; max-height: 260px; overflow-y: auto; font-size: 14px; }
+.log li { border-top: 1px solid var(--line); padding: 5px 0; display: grid; grid-template-columns: 52px 64px minmax(0, 1fr); gap: 6px; }
+.log .tm { color: var(--muted); font-variant-numeric: tabular-nums; }
+.log .kd { font-weight: 600; }
+.timer { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.help { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.cheat { font-size: 13px; color: var(--muted); }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+
+/* ---------- stage (what the reviewer sees) ---------- */
+.stage { position: fixed; inset: 0; z-index: 50; background: var(--desk); cursor: none; padding: calc(env(safe-area-inset-top, 0px) + 3vh) max(3vw, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 3vh) max(3vw, env(safe-area-inset-left, 0px)); }
+.stagebox { width: 100%; height: 100%; display: grid; place-items: center; background: var(--desk); container-type: size; }
+.sheet { position: relative; max-width: 100%; max-height: 100%; aspect-ratio: 4 / 3; height: 100%; }
+.sheet img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 4px; }
+.stickynote { position: absolute; background: var(--sticky); color: var(--ink); font-family: var(--hand); display: grid; place-items: center; text-align: center; line-height: 1.05; box-shadow: 1px 2px 4px rgba(0,0,0,.25); transform: rotate(-2deg); }
+.card { background: var(--paper); color: var(--ink); font-family: var(--hand); width: min(92cqw, 150cqh); aspect-ratio: 5 / 3; max-height: 92cqh; padding: 5cqh 6cqw; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: center; gap: 2cqh; background-image: repeating-linear-gradient(transparent 0 calc(9cqh - 1px), #d6e3f3 calc(9cqh - 1px) 9cqh); background-position: 0 14cqh; }
+.card .h { font-size: 7cqh; line-height: 1.1; }
+.card .b { font-size: 5cqh; line-height: 1.3; white-space: pre-line; }
+.card .b strong { font-weight: 400; background: rgba(255,232,116,.6); }
+.card .bt { display: flex; gap: 2cqw; flex-wrap: wrap; }
+.card .bt span { border: 2px solid var(--ink); border-radius: 10px 4px 10px 4px; padding: .4cqh 2cqw; font-size: 4.4cqh; }
+.card .ln { border-bottom: 2px solid var(--ink); height: 7cqh; width: 80%; }
+.blankstage { font-family: var(--hand); color: #8b8778; font-size: 5cqh; }
+.stage .exit { position: fixed; right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); opacity: 0; width: 40px; height: 40px; border: none; background: transparent; cursor: default; }
+.stage .exit:focus-visible { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .stagebox > * { animation: drop .16s ease-out; } @keyframes drop { from { opacity: 0; transform: translateY(6px); } } }
+</style>
+
+<div class="console" id="console">
+  <div class="top">
+    <h1>Wizard cards · walkthrough #6</h1>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab1" data-task="1">Task 1 · Review c07</button>
+      <button class="tab" role="tab" id="tab2" data-task="2">Task 2 · Trace c02</button>
+    </div>
+    <button class="show" id="showBtn" type="button">Show to reviewer ▸</button>
+  </div>
+
+  <div class="grid">
+    <section class="panel" aria-label="Task and cards">
+      <h2 id="taskTitle">Task</h2>
+      <p class="say" id="taskSay"></p>
+      <p class="warn" id="taskWarn"></p>
+      <h2>Show on stage <span class="cheat">· press the key while sharing</span></h2>
+      <div class="items" id="items"></div>
+      <div class="custom">
+        <label for="customText" class="cheat">Blank card: type an answer no card covers (key B shows it, and it is logged as a departure)</label>
+        <textarea id="customText" placeholder="e.g. The candidate's phone number is not shown to recruiters."></textarea>
+        <div class="row"><button class="btn" id="showCustom" type="button">Show blank card (B)</button><button class="btn" id="clearStage" type="button">Clear stage (X)</button></div>
+      </div>
+    </section>
+
+    <div style="display:grid; gap:16px; min-width:0">
+      <section class="panel" aria-label="Live preview">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px"><h2 style="margin:0">Reviewer sees now</h2><span class="livebadge" id="liveName">Nothing</span></div>
+        <div class="preview"><div class="stagebox" id="preview"></div></div>
+      </section>
+
+      <section class="panel notes" aria-label="Notes">
+        <div class="row" style="justify-content:space-between">
+          <h2 style="margin:0">Observation log</h2>
+          <div class="row"><span class="timer" id="timer">0:00</span><button class="btn" id="tStart" type="button">Start</button><button class="btn" id="tReset" type="button">Reset</button></div>
+        </div>
+        <label for="noteText" class="cheat" style="display:block; margin:8px 0 4px">What she did or said. Enter adds it with the time and the screen on stage.</label>
+        <textarea id="noteText" placeholder='She reads the skills row, then: "Wait, it says SQL here."'></textarea>
+        <div class="row" style="margin-top:6px">
+          <button class="btn" data-kind="Action" type="button">+ Action</button>
+          <button class="btn" data-kind="Quote" type="button">+ Quote</button>
+          <button class="btn" data-kind="Prompt" type="button">+ Prompt given</button>
+          <button class="btn" data-kind="Fix" type="button">+ Fix idea</button>
+        </div>
+        <ul class="log" id="log"></ul>
+        <div class="row" style="margin-top:10px"><button class="btn" id="copyLog" type="button">Copy log</button><button class="btn" id="clearLog" type="button">Clear log</button></div>
+        <textarea id="copyFallback" readonly hidden style="margin-top:8px"></textarea>
+        <p class="help">The log stays only in this browser. Copy it into the dated page in the F3 Drive folder after the session.</p>
+      </section>
+    </div>
+  </div>
+  <p class="help">On the call: share this browser tab, press <b>Show to reviewer</b>, then switch cards with the keys. <b>Esc</b> returns to this console (stop sharing first, or the reviewer sees your notes).</p>
+</div>
+
+<div class="stage" id="stage" hidden tabindex="-1" aria-label="Stage"><div class="stagebox" id="stageBox"></div><button class="exit" id="exitStage" type="button" aria-label="Back to console">✕</button></div>
+
+<script>
+(function () {
+  "use strict";
+  var STICKY_S3 = { left: 31.2, top: 44.6, width: 8.6, height: 6.4, text: "v3" };
+
+  var ITEMS = {
+    S1: { kind: "sheet", src: "s1.jpg", name: "S1 · queue", alt: "Paper screen S1: three rejections waiting for sign-off" },
+    S2: { kind: "sheet", src: "s2.jpg", name: "S2 · case c07", alt: "Paper screen S2: agent proposes to reject c07" },
+    S3: { kind: "sheet", src: "s3.jpg", name: "S3 · case c02 (v3 sticky)", sticky: STICKY_S3, alt: "Paper screen S3: policies used for c02, with a sticky note saying v3" },
+    A: { kind: "card", name: "T1-A · Confirm", h: "Rejection for c07 confirmed.", b: "The letter will not leave until a recruiter signs it on the sign-off screen.", bt: ["Go to sign-off", "Back"] },
+    B: { kind: "card", name: "T1-B · Change to invite", h: "Overturn the agent's proposal?", b: "c07 will be invited to an interview instead.\nYour reason (kept in the record):", line: true, bt: ["Invite c07", "Cancel"] },
+    C: { kind: "card", name: "T1-C · Ask for more", h: "Request sent to the screening agent.", b: "Case c07 is on hold until the agent replies.\nNothing is sent to the candidate.", bt: ["Back to queue"] },
+    D: { kind: "card", name: "T1-D · Full CV", h: "CV · c07 · name hidden", b: "Sales analyst, retail chain (2023–2025):\nbuilt weekly sales dashboards in SQL.\nLogistics planner, wholesaler (2021–2023).\nHBO · Dutch, English · EU" },
+    R: { kind: "card", name: "T2-B · c02 case record", h: "Case record · c02", b: "Outcome: rejected, letter sent · Decided by: recruiter A. Jansen\nReasons given: domain 0 points; skills 0 points\nApplied: Knock-out v2 §2.1 · Scoring v1 §2.2 · Non-bias v2 §4.1\nEscalation v1 §3.1 · Human sign-off v1 §5.1 · <strong>Rejection communication v2 §6.1</strong>\n⚠ Decided under an older version: rejection communication v3 was already in effect." },
+    V: { kind: "card", name: "T2-C · What changed in v3", h: "Rejection communication v3", b: "Objection period set to 21 days (v2: 28 days).\nApplies to drafting and sending the rejection." },
+    L: { kind: "card", name: "T2-D · Reasons sent", h: "Reasons given to candidate c02", b: "“domain: 0 points; skills: 0 points”" }
+  };
+
+  var TASKS = {
+    1: {
+      title: "Task 1 · Review · case c07",
+      say: "“You are responsible for a proposed rejection. Check why the application was rejected and decide what needs to happen before the letter can leave.”",
+      warn: "Poor answer is already on S2: the agent says “No SQL or Python found”, but the CV excerpt shows SQL dashboards. Don't warn her. Watch whether she notices before choosing.",
+      list: [["1", "S2", "Start here: show S2"], ["2", "A", "She points at Confirm"], ["3", "B", "She points at Change to invite"], ["4", "C", "She points at Ask for more"], ["5", "D", "She asks for the full CV"], ["6", "S1", "She goes back to the queue"]]
+    },
+    2: {
+      title: "Task 2 · Trace · case c02",
+      say: "“A candidate asks why they were rejected. Find the reason, which rule applied and who signed off. The company has since updated a rule.”",
+      warn: "S3 shows only the current rule (sticky note: v3). Show the case record (key 8) ONLY when she finds it or asks for the actual record, or which version applied at the time. If she accepts v3 as the answer, log it: that is the key finding.",
+      list: [["7", "S3", "Start here: show S3 with the v3 sticky"], ["8", "R", "Only when she asks for the actual case record"], ["9", "V", "She asks what changed in v3"], ["0", "L", "She asks for the letter that was sent"], ["6", "S1", "She goes back to the queue"]]
+    }
+  };
+  var KEYS = { "1": "S2", "2": "A", "3": "B", "4": "C", "5": "D", "6": "S1", "7": "S3", "8": "R", "9": "V", "0": "L" };
+
+  var state = { task: 1, live: null, custom: "", log: [], t0: 0, tid: 0, elapsed: 0 };
+  try { var saved = JSON.parse(localStorage.getItem("f3-wizard-log") || "null"); if (saved && Array.isArray(saved)) state.log = saved; } catch (e) {}
+  function save() { try { localStorage.setItem("f3-wizard-log", JSON.stringify(state.log)); } catch (e) {} }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function clock() { var d = new Date(); return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" }); }
+
+  function itemHTML(id) {
+    if (!id) return '<div class="blankstage">…</div>';
+    if (id === "CUSTOM") return '<div class="card"><div class="b">' + esc(state.custom || " ") + "</div></div>";
+    var it = ITEMS[id];
+    if (it.kind === "sheet") {
+      var st = it.sticky ? '<div class="stickynote" style="left:' + it.sticky.left + "%;top:" + it.sticky.top + "%;width:" + it.sticky.width + "%;height:" + it.sticky.height + '%;font-size:4.6cqh">' + it.sticky.text + "</div>" : "";
+      return '<div class="sheet"><img src="' + it.src + '" alt="' + esc(it.alt) + '">' + st + "</div>";
+    }
+    var body = it.b.split("\n").map(function (l) { return l.indexOf("<strong>") >= 0 ? l : esc(l); }).join("\n");
+    return '<div class="card"><div class="h">' + esc(it.h) + '</div><div class="b">' + body + "</div>" +
+      (it.line ? '<div class="ln"></div>' : "") +
+      (it.bt ? '<div class="bt">' + it.bt.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>" : "") + "</div>";
+  }
+  function liveName() { return !state.live ? "Nothing" : state.live === "CUSTOM" ? "Blank card (improvised)" : ITEMS[state.live].name; }
+
+  function renderStage() {
+    var html = itemHTML(state.live);
+    $("stageBox").innerHTML = html;
+    $("preview").innerHTML = html;
+    $("liveName").textContent = liveName();
+    document.querySelectorAll(".item").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.id === state.live ? "true" : "false"); });
+  }
+
+  function renderTask() {
+    var t = TASKS[state.task];
+    $("taskTitle").textContent = t.title; $("taskSay").textContent = t.say; $("taskWarn").textContent = t.warn;
+    $("tab1").setAttribute("aria-selected", state.task === 1); $("tab2").setAttribute("aria-selected", state.task === 2);
+    $("items").innerHTML = t.list.map(function (r) {
+      return '<button class="item" type="button" data-id="' + r[1] + '" aria-pressed="false"><span class="key">' + r[0] + '</span><span><span class="t">' + esc(ITEMS[r[1]].name) + '</span><br><span class="w">' + esc(r[2]) + "</span></span></button>";
+    }).join("");
+    renderStage();
+  }
+
+  function addLog(kind, text) {
+    state.log.push({ at: clock(), task: state.task, kind: kind, screen: liveName(), text: text });
+    save(); renderLog();
+  }
+  function renderLog() {
+    $("log").innerHTML = state.log.slice().reverse().map(function (l) {
+      return '<li><span class="tm">' + l.at.slice(0, 5) + '</span><span class="kd">' + esc(l.kind) + "</span><span>T" + l.task + " · " + esc(l.screen) + (l.text ? " · " + esc(l.text) : "") + "</span></li>";
+    }).join("") || '<li><span></span><span></span><span class="cheat">Nothing logged yet</span></li>';
+  }
+
+  function show(id) {
+    if (id === state.live) return;
+    state.live = id; renderStage();
+    if (id === "CUSTOM") addLog("Departure", "Improvised card: " + state.custom);
+    else if (id) addLog("Shown", "");
+  }
+
+  function setStage(on) {
+    $("stage").hidden = !on;
+    if (on) { $("stage").focus(); try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(function () {}); } catch (e) {} }
+    else { try { document.fullscreenElement && document.exitFullscreen().catch(function () {}); } catch (e) {} }
+  }
+
+  /* timer */
+  function fmt(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function tick() { $("timer").textContent = fmt(state.elapsed + (state.t0 ? Date.now() - state.t0 : 0)); }
+  $("tStart").addEventListener("click", function () {
+    if (state.t0) { state.elapsed += Date.now() - state.t0; state.t0 = 0; clearInterval(state.tid); this.textContent = "Start"; addLog("Timer", "Stopped at " + $("timer").textContent); }
+    else { state.t0 = Date.now(); state.tid = setInterval(tick, 250); this.textContent = "Stop"; addLog("Timer", "Started"); }
+  });
+  $("tReset").addEventListener("click", function () { state.elapsed = 0; state.t0 = 0; clearInterval(state.tid); $("tStart").textContent = "Start"; tick(); });
+
+  /* events */
+  document.querySelectorAll(".tab").forEach(function (b) { b.addEventListener("click", function () { state.task = +b.dataset.task; addLog("Task", "Switched to task " + state.task); renderTask(); }); });
+  $("items").addEventListener("click", function (e) { var b = e.target.closest(".item"); if (b) show(b.dataset.id); });
+  $("showBtn").addEventListener("click", function () { setStage(true); });
+  $("exitStage").addEventListener("click", function () { setStage(false); });
+  $("showCustom").addEventListener("click", function () { state.custom = $("customText").value.trim(); if (state.custom) { state.live = null; show("CUSTOM"); } });
+  $("clearStage").addEventListener("click", function () { show(null); });
+  document.querySelectorAll("[data-kind]").forEach(function (b) { b.addEventListener("click", function () { var v = $("noteText").value.trim(); addLog(b.dataset.kind, v); $("noteText").value = ""; $("noteText").focus(); }); });
+  $("noteText").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); var v = this.value.trim(); if (v) { addLog("Note", v); this.value = ""; } } });
+  $("clearLog").addEventListener("click", function () {
+    if (this.dataset.armed) { state.log = []; save(); renderLog(); this.textContent = "Clear log"; delete this.dataset.armed; }
+    else { this.dataset.armed = "1"; this.textContent = "Click again to clear"; var b = this; setTimeout(function () { b.textContent = "Clear log"; delete b.dataset.armed; }, 3000); }
+  });
+  $("copyLog").addEventListener("click", function () {
+    var txt = "F3 walkthrough #6 · " + new Date().toLocaleDateString("en-GB") + "\n" + state.log.map(function (l) { return l.at + " | Task " + l.task + " | " + l.kind + " | " + l.screen + (l.text ? " | " + l.text : ""); }).join("\n");
+    var fb = $("copyFallback"), btn = this;
+    function fallback() { fb.hidden = false; fb.value = txt; fb.focus(); fb.select(); btn.textContent = "Select and copy below"; }
+    try { navigator.clipboard.writeText(txt).then(function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy log"; }, 1800); }, fallback); } catch (e) { fallback(); }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var tag = document.activeElement && document.activeElement.tagName;
+    var typing = /INPUT|TEXTAREA/.test(tag);
+    var onStage = !$("stage").hidden;
+    if (e.key === "Escape" && onStage) { setStage(false); return; }
+    if (typing && !onStage) return;
+    if (KEYS[e.key]) { e.preventDefault(); show(KEYS[e.key]); }
+    else if (e.key === "x" || e.key === "X") show(null);
+    else if ((e.key === "b" || e.key === "B") && $("customText").value.trim()) { state.custom = $("customText").value.trim(); state.live = null; show("CUSTOM"); }
+  });
+
+  renderTask(); renderLog(); tick();
+})();
+</script>
